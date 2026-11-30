@@ -237,7 +237,7 @@ body { top: 0 !important; }
 .bio-line + .bio-line { margin-top: 8px; }
 
 
-/* Formation : frise chronologique de gauche à droite */
+/* Formation : frise chronologique, du plus récent (à gauche) au plus ancien ; la flèche pointe vers le plus récent */
 .edu-scroll { overflow-x: auto; margin: 8px 0 16px; }
 .edu { --edu-head: 92px; position: relative; display: flex; gap: 0; min-width: 540px; padding-bottom: 4px; }
 .edu-group { flex-basis: 0; min-width: 0; }
@@ -272,13 +272,13 @@ body { top: 0 !important; }
 .edu-item { display: flex; flex-direction: column; gap: 2px; }
 .edu-item em { color: #444; line-height: 1.45; }
 .edu-track { position: absolute; left: 0; right: 0; top: calc(var(--edu-head) + 11.5px); height: 2px; }
-.edu-track-line { display: block; height: 100%; background: #3a3a3a; transform-origin: 0 50%; }
+.edu-track-line { display: block; height: 100%; background: #3a3a3a; transform-origin: 100% 50%; }
 .edu-track-line::after {
   content: '';
   position: absolute;
-  right: -1px;
+  left: -1px;
   top: -4px;
-  border-left: 8px solid #3a3a3a;
+  border-right: 8px solid #3a3a3a;
   border-top: 5px solid transparent;
   border-bottom: 5px solid transparent;
 }
@@ -615,11 +615,26 @@ a.paper-title:hover { color: var(--link); }
 @media (max-width: 860px) {
   .layout { grid-template-columns: minmax(0, 1fr); gap: 32px; padding: 28px 20px; }
   .sidebar { position: static; max-height: none; overflow: visible; text-align: center; }
+  /* Une seule colonne : photo et présentation en haut, puis le contenu, puis compétences
+     transversales, contacts et CV en bas, comme un pied de page */
+  .layout { display: flex; flex-direction: column; gap: 0; }
+  .sidebar, .content { display: contents; }
+  .side-head { order: 1; margin-bottom: 32px; }
+  .content > section { order: 2; }
+  .side-footer { order: 3; padding: 24px 0 8px; border-top: 1px solid var(--line); }
+  .content > .footer { order: 4; margin-top: 16px; text-align: center; }
   .bio { text-align: center; max-width: 520px; margin-left: auto; margin-right: auto; }
   .avatar-wrap { margin: 0 auto; width: min(181px, 48vw); }
   .school-logo { margin: 4px auto 6px; }
   .side-languages li { justify-content: center; }
   .side-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 18px; }
+  /* Écran réduit : pas de puces. Les compétences transversales deviennent des étiquettes côte à côte */
+  .side-soft-skills { list-style: none; padding: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; max-width: 520px; margin-left: auto; margin-right: auto; }
+  .side-soft-skills li { padding: 2px 10px; border: 1px solid var(--line); border-radius: 999px; background: #fafafa; font-size: 12.29px; }
+  /* Les autres listes : un trait fin à gauche de chaque élément remplace la puce */
+  .topics, .timeline .missions { list-style: none; padding-left: 0; }
+  .topics li, .timeline .missions li { margin: 0 0 8px; padding-left: 10px; border-left: 2px solid var(--line); }
+  .side-languages, .side-soft-skills { line-height: 1.5; }
   .topnav-inner { justify-content: space-between; gap: 12px; padding: 0 20px; }
   .topnav-links { gap: 22px; }
   .topnav .brand { margin-right: 0; }
@@ -638,7 +653,26 @@ a.paper-title:hover { color: var(--link); }
   .sub-title { font-size: 14.92px; }
   .papers { padding-left: 20px; }
   /* Sur un écran étroit, le texte justifié crée de grands blancs entre les mots */
-  p, .bio, .paper, .project-text, .experience-text, .abstract, .topics li { text-align: left; }
+  p, .bio, .paper, .project-text, .experience-text, .abstract, .topics li { text-align: left; hyphens: none; }
+  /* Formation : la frise devient verticale, plus besoin de la faire défiler de côté */
+  .edu-scroll { overflow: visible; }
+  .edu { flex-direction: column; gap: 18px; min-width: 0; }
+  .edu-track { display: none; }
+  .edu-group { flex: none !important; }
+  .edu-school {
+    height: auto;
+    margin: 0;
+    flex-direction: row;
+    justify-content: flex-start;
+    gap: 10px;
+    padding-bottom: 8px;
+    border-bottom: 0;
+    text-align: left;
+  }
+  .edu-school img { max-height: 36px; max-width: 90px; }
+  .edu-items { flex-direction: column; margin-left: 5px; border-left: 2px solid #3a3a3a; }
+  .edu-step { padding: 6px 0 10px 18px; }
+  .edu-dot { left: -6.5px; top: 11px; }
   /* Le logo de l'entreprise passe au-dessus du texte */
   .experience-row { flex-direction: column; align-items: flex-start; gap: 6px; }
   .experience-logo {

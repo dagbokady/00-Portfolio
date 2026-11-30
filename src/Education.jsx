@@ -1,4 +1,4 @@
-// Formation en frise chronologique, de gauche à droite : un logo par établissement,
+// Formation en frise chronologique, du plus récent au plus ancien : un logo par établissement,
 // au-dessus de ses diplômes
 import { education } from './data/index.js'
 

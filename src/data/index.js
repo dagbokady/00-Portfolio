@@ -19,4 +19,12 @@ export const lang =
   Object.keys(PAGE_LANGUAGES).find((code) => code !== 'fr' && PAGE_LANGUAGES[code].path === `/${prefix}`) ?? 'fr'
 
 const data = PAGE_LANGUAGES[lang].data
-export const { identity, about, research, projects, experience, education, skills, certifications, references, ui } = data
+export const { identity, about, research, projects, skills, certifications, references, ui } = data
+
+// Chronologie du plus récent au plus ancien : les fichiers de contenu sont écrits dans l'ordre
+// des dates, on les retourne ici une seule fois pour toutes les langues
+export const experience = [...data.experience].reverse()
+export const education = [...data.education].reverse().map((school) => ({
+  ...school,
+  items: [...school.items].reverse(),
+}))

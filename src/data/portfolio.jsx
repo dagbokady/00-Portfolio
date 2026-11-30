@@ -162,7 +162,7 @@ export const experience = [
   },
 ]
 
-// Du plus ancien au plus récent : la frise se lit de gauche à droite, un logo par établissement
+// Écrit du plus ancien au plus récent ; affiché à l'envers (voir data/index.js), un logo par établissement
 export const education = [
   {
     school: "Lycée d'excellence Alassane Ouattara",

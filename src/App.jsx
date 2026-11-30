@@ -274,50 +274,56 @@ function Sidebar() {
   }, [])
   return (
     <aside className="sidebar" ref={ref}>
-      <div className="avatar-wrap">
-        <img className="gold-frame" src="/files/cadre-dore.webp" alt="" aria-hidden="true" />
-        <img className="avatar" src={identity.photo} alt={identity.name} />
+      {/* En haut de la colonne : photo, titre, langues. Sur téléphone, reste avant le contenu */}
+      <div className="side-head">
+        <div className="avatar-wrap">
+          <img className="gold-frame" src="/files/cadre-dore.webp" alt="" aria-hidden="true" />
+          <img className="avatar" src={identity.photo} alt={identity.name} />
+        </div>
+        <h1 className="name">{identity.name}</h1>
+        <div className="role">{identity.role}</div>
+        <div className="degree">{identity.degree}</div>
+        <SchoolLogo src={identity.schoolLogo} />
+        <p className="bio">
+          {identity.bio.map((line, i) => (
+            <span key={i} className="bio-line">{line}</span>
+          ))}
+        </p>
+        <ul className="side-languages">
+          {identity.languages.map((lang) => (
+            <li key={lang.label}>
+              {lang.label}
+              <Flag code={lang.flag} />
+            </li>
+          ))}
+        </ul>
       </div>
-      <h1 className="name">{identity.name}</h1>
-      <div className="role">{identity.role}</div>
-      <div className="degree">{identity.degree}</div>
-      <SchoolLogo src={identity.schoolLogo} />
-      <p className="bio">
-        {identity.bio.map((line, i) => (
-          <span key={i} className="bio-line">{line}</span>
-        ))}
-      </p>
-      <ul className="side-languages">
-        {identity.languages.map((lang) => (
-          <li key={lang.label}>
-            {lang.label}
-            <Flag code={lang.flag} />
+      {/* Compétences transversales, contacts et CV : sur téléphone, passent en bas de page */}
+      <div className="side-footer">
+        <h2 className="side-title">{ui.softSkills}</h2>
+        <ul className="side-soft-skills">
+          {identity.softSkills.map((skill) => (
+            <li key={skill}>{skill}</li>
+          ))}
+        </ul>
+        <ul className="side-links">
+          <li><Icon name="pin" />{identity.location}</li>
+          <li>
+            <Icon name="mail" />
+            <a href={`mailto:${identity.email}`}>{ui.email}</a>
           </li>
-        ))}
-      </ul>
-      <h2 className="side-title">{ui.softSkills}</h2>
-      <ul className="side-soft-skills">
-        {identity.softSkills.map((skill) => (
-          <li key={skill}>{skill}</li>
-        ))}
-      </ul>
-      <ul className="side-links">
-        <li><Icon name="pin" />{identity.location}</li>
-        <li>
-          <Icon name="mail" />
-          <a href={`mailto:${identity.email}`}>{ui.email}</a>
-        </li>
-        {identity.links.map((link) => (
-          <li key={link.href}>
-            <Icon name={link.icon} />
-            <a href={link.href} {...external(link.href)}>{link.label}</a>
-          </li>
-        ))}
-      </ul>
-      <a className="cta-button cta-primary" href={identity.cv} download>
-        <Icon name="file" />
-        {ui.downloadCv}
-      </a>
+          {identity.links.map((link) => (
+            <li key={link.href}>
+              <Icon name={link.icon} />
+              <a href={link.href} {...external(link.href)}>{link.label}</a>
+            </li>
+          ))}
+        </ul>
+        <a className="cta-button cta-primary" href={identity.cv} download>
+          <Icon name="file" />
+          {ui.downloadCv}
+        </a>
+      </div>
     </aside>
   )
 }
