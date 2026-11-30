@@ -1,5 +1,8 @@
-import { useEffect, useRef, useState } from 'react'
+import { lazy, Suspense, useEffect, useRef, useState } from 'react'
 import {
+  PAGE_LANGUAGES,
+  lang,
+  ui,
   identity,
   about,
   research,
@@ -7,19 +10,18 @@ import {
   experience,
   skills,
   certifications,
-} from './data/portfolio.jsx'
-import Research from './Research.jsx'
+  references,
+} from './data/index.js'
 import Education from './Education.jsx'
-import { CodEval, EsaticShare, CantineVatel } from './Projects.jsx'
 
-const NAV = [
-  { id: 'about', label: 'À propos' },
-  { id: 'research', label: 'Recherche' },
-  { id: 'projects', label: 'Projets' },
-  { id: 'experience', label: 'Parcours' },
-]
+// Les pages détaillées ne sont chargées que lorsqu'on les ouvre : l'accueil reste léger
+const Research = lazy(() => import('./Research.jsx'))
+const CodEval = lazy(() => import('./Projects.jsx').then((m) => ({ default: m.CodEval })))
+const EsaticShare = lazy(() => import('./Projects.jsx').then((m) => ({ default: m.EsaticShare })))
+const CantineVatel = lazy(() => import('./Projects.jsx').then((m) => ({ default: m.CantineVatel })))
 
-// Langues proposées ; la traduction est faite par Google Traduction
+// Langues proposées : français, anglais, japonais, chinois et russe sont de vraies pages
+// (/, /en, /ja, /zh, /ru) ; espagnol et allemand sont traduits depuis le français par Google Traduction
 const LANGUAGES = [
   { code: 'fr', label: 'Français' },
   { code: 'en', label: 'English' },
@@ -132,6 +134,7 @@ function Section({ id, title, children }) {
 }
 
 function currentLanguage() {
+  if (lang !== 'fr') return lang
   const match = document.cookie.match(/googtrans=\/fr\/([^;]+)/)
   return match ? match[1] : 'fr'
 }
@@ -143,13 +146,18 @@ function setLanguage(code) {
   document.cookie = `googtrans=; path=/; ${expired}`
   document.cookie = `googtrans=; path=/; domain=${host}; ${expired}`
   document.cookie = `googtrans=; path=/; domain=.${host}; ${expired}`
+  // Langue qui a sa propre page (le français garde la page détaillée en cours)
+  if (PAGE_LANGUAGES[code] && code !== 'fr') return window.location.assign(PAGE_LANGUAGES[code].path)
   if (code !== 'fr') document.cookie = `googtrans=/fr/${code}; path=/`
-  window.location.reload()
+  // Depuis une version traduite à la main, on repart de la page française
+  if (lang !== 'fr') window.location.assign('/')
+  else window.location.reload()
 }
 
 function useGoogleTranslate() {
   useEffect(() => {
-    if (document.getElementById('google-translate-script')) return
+    // Les versions traduites à la main ne passent pas par Google Traduction
+    if (lang !== 'fr' || document.getElementById('google-translate-script')) return
     window.googleTranslateElementInit = () => {
       new window.google.translate.TranslateElement(
         {
@@ -188,8 +196,8 @@ function LanguagePicker() {
         className="lang-button"
         onClick={() => setOpen(!open)}
         aria-expanded={open}
-        aria-label="Traduire la page"
-        title="Traduire la page"
+        aria-label={ui.translate}
+        title={ui.translate}
       >
         <Icon name="translate" />
       </button>
@@ -219,8 +227,8 @@ function TopNav({ home }) {
     <nav className="topnav">
       <div className="topnav-inner">
         <div className="topnav-links">
-          <a href={`${base}#top`} className="brand">Accueil</a>
-          {NAV.map((item) => (
+          <a href={`${base}#top`} className="brand">{ui.home}</a>
+          {ui.nav.map((item) => (
             <a key={item.id} href={`${base}#${item.id}`}>{item.label}</a>
           ))}
         </div>
@@ -272,6 +280,7 @@ function Sidebar() {
       </div>
       <h1 className="name">{identity.name}</h1>
       <div className="role">{identity.role}</div>
+      <div className="degree">{identity.degree}</div>
       <SchoolLogo src={identity.schoolLogo} />
       <p className="bio">
         {identity.bio.map((line, i) => (
@@ -286,7 +295,7 @@ function Sidebar() {
           </li>
         ))}
       </ul>
-      <h2 className="side-title">Compétences transversales</h2>
+      <h2 className="side-title">{ui.softSkills}</h2>
       <ul className="side-soft-skills">
         {identity.softSkills.map((skill) => (
           <li key={skill}>{skill}</li>
@@ -296,7 +305,7 @@ function Sidebar() {
         <li><Icon name="pin" />{identity.location}</li>
         <li>
           <Icon name="mail" />
-          <a href={`mailto:${identity.email}`}>Email</a>
+          <a href={`mailto:${identity.email}`}>{ui.email}</a>
         </li>
         {identity.links.map((link) => (
           <li key={link.href}>
@@ -305,6 +314,10 @@ function Sidebar() {
           </li>
         ))}
       </ul>
+      <a className="cta-button cta-primary" href={identity.cv} download>
+        <Icon name="file" />
+        {ui.downloadCv}
+      </a>
     </aside>
   )
 }
@@ -336,7 +349,7 @@ function Home() {
       <div className="layout" id="top">
         <Sidebar />
         <main className="content">
-          <Section id="about" title="À propos">
+          <Section id="about" title={ui.sections.about}>
             <p>{about.intro}</p>
             <p>{about.interests}</p>
             <ul className="topics">
@@ -345,13 +358,13 @@ function Home() {
               ))}
             </ul>
             <p>
-              Email : <a href={`mailto:${identity.email}`}>{identity.email}</a>
+              {ui.email} : <a href={`mailto:${identity.email}`}>{identity.email}</a>
               <br />
-              Localisation : {identity.location}
+              {ui.location} : {identity.location}
             </p>
           </Section>
 
-          <Section id="research" title="Travaux de recherche">
+          <Section id="research" title={ui.sections.research}>
             <ol className="papers">
               {research.map((paper) => (
                 <Paper key={paper.title} paper={paper} />
@@ -359,13 +372,13 @@ function Home() {
             </ol>
           </Section>
 
-          <Section id="projects" title="Projets">
+          <Section id="projects" title={ui.sections.projects}>
             <ol className="papers">
               {projects.map((p) => (
                 <li key={p.title} className="paper">
                   <span className="venue-tag">[{p.tag}]</span>{' '}
                   <a className="project-title" href={p.page}><strong>{p.title}</strong></a>.{' '}
-                  {p.page && <a className="paper-link" href={p.page}>[détails]</a>}
+                  {p.page && <a className="paper-link" href={p.page}>[{ui.details}]</a>}
                   {p.url && (
                     <a className="paper-link" href={p.url} target="_blank" rel="noreferrer">
                       [{p.url.replace(/^https?:\/\//, '')}]
@@ -373,7 +386,7 @@ function Home() {
                   )}
                   {p.repo && (
                     <a className="paper-link" href={p.repo} target="_blank" rel="noreferrer">
-                      [dépôt public]
+                      [{ui.repo}]
                     </a>
                   )}
                   {p.stack && <div className="stack">{p.stack}</div>}
@@ -383,8 +396,8 @@ function Home() {
             </ol>
           </Section>
 
-          <Section id="experience" title="Parcours">
-            <h3 className="sub-title">Expérience</h3>
+          <Section id="experience" title={ui.sections.experience}>
+            <h3 className="sub-title">{ui.experience}</h3>
             <ul className="timeline">
               {experience.map((e) => (
                 <li key={e.title} className="experience">
@@ -403,7 +416,7 @@ function Home() {
               ))}
             </ul>
 
-            <h3 className="sub-title">Compétences</h3>
+            <h3 className="sub-title">{ui.skills}</h3>
             <ul className="topics">
               {skills.map((group) => (
                 <li key={group.name}>
@@ -412,18 +425,28 @@ function Home() {
               ))}
             </ul>
 
-            <h3 className="sub-title">Certifications</h3>
+            <h3 className="sub-title">{ui.certifications}</h3>
             <ul className="topics">
               {certifications.map((c) => (
                 <li key={c.href}>
                   {c.title}{' '}
-                  <a className="paper-link" href={c.href} target="_blank" rel="noreferrer">[certificat]</a>
+                  <a className="paper-link" href={c.href} target="_blank" rel="noreferrer">[{ui.certificate}]</a>
                 </li>
               ))}
             </ul>
 
-            <h3 className="sub-title">Formation</h3>
+            <h3 className="sub-title">{ui.education}</h3>
             <Education />
+
+            <h3 className="sub-title">{ui.references}</h3>
+            <ul className="topics">
+              {references.map((r) => (
+                <li key={r.email}>
+                  <strong>{r.name}</strong>, {r.role} ·{' '}
+                  <a href={`mailto:${r.email}`}>{r.email}</a>
+                </li>
+              ))}
+            </ul>
           </Section>
 
           <footer className="footer">© {new Date().getFullYear()} {identity.name}</footer>
@@ -447,7 +470,9 @@ function App() {
   return (
     <>
       <TopNav />
-      <Page />
+      <Suspense fallback={null}>
+        <Page />
+      </Suspense>
       <footer className="footer page-footer">© {new Date().getFullYear()} {identity.name}</footer>
     </>
   )

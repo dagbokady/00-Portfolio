@@ -1,17 +1,71 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1" xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
     <loc>https://dagbokady.vercel.app/</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://dagbokady.vercel.app/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://dagbokady.vercel.app/en" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://dagbokady.vercel.app/ja" />
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://dagbokady.vercel.app/zh" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://dagbokady.vercel.app/ru" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://dagbokady.vercel.app/" />
     <lastmod>2026-11-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>1.0</priority>
     <image:image>
-      <image:loc>https://dagbokady.vercel.app/files/photo.png</image:loc>
+      <image:loc>https://dagbokady.vercel.app/files/photo.webp</image:loc>
       <image:title>Christ-Phanuel DAGBO (DAGBO Kady Christ-Phanuel), ingénieur logiciel à Abidjan</image:title>
     </image:image>
     <image:image>
       <image:loc>https://dagbokady.vercel.app/og-image.jpg</image:loc>
     </image:image>
+  </url>
+  <url>
+    <loc>https://dagbokady.vercel.app/en</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://dagbokady.vercel.app/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://dagbokady.vercel.app/en" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://dagbokady.vercel.app/ja" />
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://dagbokady.vercel.app/zh" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://dagbokady.vercel.app/ru" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://dagbokady.vercel.app/" />
+    <lastmod>2026-11-30</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>1.0</priority>
+  </url>
+  <url>
+    <loc>https://dagbokady.vercel.app/ja</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://dagbokady.vercel.app/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://dagbokady.vercel.app/en" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://dagbokady.vercel.app/ja" />
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://dagbokady.vercel.app/zh" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://dagbokady.vercel.app/ru" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://dagbokady.vercel.app/" />
+    <lastmod>2026-11-30</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>1.0</priority>
+  </url>
+  <url>
+    <loc>https://dagbokady.vercel.app/zh</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://dagbokady.vercel.app/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://dagbokady.vercel.app/en" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://dagbokady.vercel.app/ja" />
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://dagbokady.vercel.app/zh" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://dagbokady.vercel.app/ru" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://dagbokady.vercel.app/" />
+    <lastmod>2026-11-30</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>1.0</priority>
+  </url>
+  <url>
+    <loc>https://dagbokady.vercel.app/ru</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://dagbokady.vercel.app/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://dagbokady.vercel.app/en" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://dagbokady.vercel.app/ja" />
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://dagbokady.vercel.app/zh" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://dagbokady.vercel.app/ru" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://dagbokady.vercel.app/" />
+    <lastmod>2026-11-30</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>1.0</priority>
   </url>
   <url>
     <loc>https://dagbokady.vercel.app/recherche/codeval</loc>

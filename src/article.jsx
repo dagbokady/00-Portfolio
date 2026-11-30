@@ -1,5 +1,10 @@
 // Briques communes aux pages détaillées (recherche et projets)
 import { useEffect, useRef, useState } from 'react'
+// Police des pages détaillées, chargée seulement avec elles
+import '@fontsource/libertinus-serif/latin-400.css'
+import '@fontsource/libertinus-serif/latin-400-italic.css'
+import '@fontsource/libertinus-serif/latin-600.css'
+import '@fontsource/libertinus-serif/latin-700.css'
 
 export function Picture({ src, alt, caption, narrow }) {
   return (

@@ -1,0 +1,236 @@
+// Русская версия (/ru). Подробные страницы (исследование и проекты) остаются на французском.
+
+export const identity = {
+  name: 'Christ-Phanuel DAGBO',
+  fullName: 'DAGBO Kady Christ-Phanuel',
+  photo: '/files/photo.webp',
+  role: 'Инженер-программист · Full-stack и облачные технологии',
+  degree: 'Магистрант 2-го года, ESATIC',
+  cv: '/files/CV_DAGBO_Christ-Phanuel.pdf',
+  schoolLogo: '/files/logos/esatic.jpg',
+  bio: [
+    <>
+      Магистратура по <strong>программной инженерии</strong>, специализация{' '}
+      <strong>«Инженерия данных и облачные вычисления»</strong>
+    </>,
+    'Исследую автоматическую проверку программ и масштабирование систем оценивания.',
+  ],
+  location: "Абиджан, Кот-д'Ивуар",
+  email: 'dagbokady@gmail.com',
+  links: [
+    { label: 'GitHub', href: 'https://github.com/dagbokady', icon: 'github' },
+    { label: 'LinkedIn', href: 'https://www.linkedin.com/in/christ-phanuel-dagbo', icon: 'linkedin' },
+  ],
+  languages: [
+    { label: 'Французский (родной)', flag: 'fr' },
+    { label: 'Английский (B2)', flag: 'gb' },
+    { label: 'Японский (начальный)', flag: 'jp' },
+  ],
+  softSkills: ['Самостоятельность', 'Точность', 'Аналитическое мышление', 'Коммуникабельность', 'Работа в команде', 'Управление проектами'],
+}
+
+export const about = {
+  intro: (
+    <>
+      Здравствуйте! Меня зовут Кристо-Фануэль Дагбо (Christ-Phanuel DAGBO). Я{' '}
+      <strong>инженер-программист</strong> из Абиджана и студент <strong>магистратуры по программной
+      инженерии</strong> (специализация <strong>«Инженерия данных и облачные вычисления»</strong>) в{' '}
+      <strong>ESATIC</strong>. Я исхожу из реальных потребностей и создаю{' '}
+      <strong>надёжные, быстрые и удобные для пользователя</strong> программные решения.
+    </>
+  ),
+  interests: (
+    <>
+      Моё исследование посвящено <strong>масштабированию платформ автоматической проверки программ</strong>:
+    </>
+  ),
+  topics: [
+    'Автоматическая оценка программ (проверка тестами)',
+    'Параллелизм и масштабирование на одном или нескольких серверах',
+    'Персистентные очереди задач и отказоустойчивость',
+    'Изолированное выполнение кода (песочница)',
+  ],
+}
+
+export const research = [
+  {
+    tag: 'Исследование',
+    authors: 'Christ-Phanuel DAGBO',
+    title:
+      'Масштабирование платформы автоматической проверки CodEval: сравнение четырёх архитектур обработки и предложение архитектуры на основе персистентной очереди задач в базе данных',
+    venue: 'Научная работа, ESATIC',
+    year: '2026',
+    page: '/recherche/codeval',
+    links: [{ label: 'читать исследование (на французском)', href: '/recherche/codeval' }],
+  },
+]
+
+export const projects = [
+  {
+    tag: 'SaaS',
+    title: 'CodEval · Платформа практической оценки по программированию',
+    url: 'https://codeval.space',
+    repo: 'https://github.com/dagbokady/codevalpublic',
+    page: '/projets/codeval',
+    stack: 'FastAPI, PostgreSQL, Docker, React',
+    text: (
+      <>
+        Преподаватели создают экзамены, студенты пишут код в контролируемой среде, а воркер проверяет его,
+        запуская код (C и псевдокод, транслируемый в Python) в <strong>изолированной песочнице</strong> на
+        наборах тестов. Спроектирована, разработана и развёрнута <strong>мной лично</strong>, от начала до
+        конца. Предмет моего исследования.
+      </>
+    ),
+  },
+  {
+    tag: 'Web',
+    title: 'Cantine Vatel · Управление школьной столовой',
+    url: 'https://cantine-vatel-ten.vercel.app',
+    repo: 'https://github.com/dagbokady/cantine-vatel',
+    page: '/projets/cantine-vatel',
+    stack: 'FastAPI, SQLAlchemy, PostgreSQL, Alembic, React, Tailwind CSS',
+    text: (
+      <>
+        Проект хакатона: единая платформа для школьной столовой от начальной до старшей школы. Блюда
+        собираются из ингредиентов с <strong>автоматическим определением аллергенов</strong>, оплата
+        пропорционально порции, очереди и план зала, одноразовый{' '}
+        <strong>QR-талон с подписью Ed25519</strong>. Учёт пищевых отходов по каждой тарелке.
+      </>
+    ),
+  },
+  {
+    tag: 'Web',
+    title: 'EsaticShare · Платформа обмена учебными материалами',
+    url: 'https://esaticshare.vercel.app',
+    repo: 'https://github.com/dagbokady/esaticshare',
+    page: '/projets/esaticshare',
+    stack: 'FastAPI, SQLAlchemy, PostgreSQL, JWT, React, Vite',
+    text: (
+      <>
+        Студенты делятся конспектами, заданиями и предложениями о стажировках. <strong>Система ролей и
+        прав</strong> для загрузки, модерации и доступа, а также работа над безопасностью приложения
+        (аутентификация, проверка файлов).
+      </>
+    ),
+  },
+]
+
+export const experience = [
+  {
+    date: 'Апр. 2025 – июн. 2025',
+    title: 'Стажёр бизнес-аналитик (MOA) и full-stack разработчик',
+    org: 'SUNU GROUP / SUNU DIGITECH',
+    logo: '/files/logos/sunu-digitech.jpg',
+    logoAlt: 'SUNU DigiTech',
+    text: (
+      <>
+        Создал <strong>внутреннюю платформу управления заказами и складом</strong> — от анализа требований
+        до контейнеризации:
+        <ul className="missions">
+          <li>Собрал требования у бизнес-подразделений и смоделировал их в <strong>UML</strong>.</li>
+          <li>
+            REST API на <strong>Java / Spring Boot</strong> и PostgreSQL, защищённый JWT и разграничением
+            доступа по ролям.
+          </li>
+          <li>
+            Интерфейсы на <strong>React</strong> / Tailwind CSS; приложение упаковано в{' '}
+            <strong>Docker</strong>.
+          </li>
+        </ul>
+      </>
+    ),
+  },
+  {
+    date: 'С июля 2026',
+    title: 'Руководитель цифрового производства и коммуникаций',
+    org: 'A-LEX, ассоциация выпускников лицея Excellence Alassane Ouattara (частичная занятость, гибрид)',
+    logo: '/files/logos/a-lex.png',
+    logoAlt: 'A-LEX',
+    text: (
+      <>
+        <ul className="missions">
+          <li>
+            Разработал и запустил <strong>сайт выборов</strong> ассоциации: голосование, представление
+            кандидатов, затем структура избранного исполнительного бюро.
+          </li>
+          <li>
+            Опубликовал <strong>объявления о наборе в комиссии</strong> с подачей заявки в один клик через
+            WhatsApp.
+          </li>
+        </ul>
+      </>
+    ),
+  },
+]
+
+export const education = [
+  {
+    school: 'Лицей Excellence Alassane Ouattara',
+    logo: '/files/logos/lycee-alassane-ouattara.png',
+    items: [{ date: '2022', title: 'Бакалавриат (французский аттестат), серия C: математика и физика' }],
+  },
+  {
+    school: 'ESATIC, Абиджан',
+    logo: '/files/logos/esatic.jpg',
+    items: [
+      { date: '2022 – 2025', title: 'Бакалавр: информационные системы и программная инженерия' },
+      { date: 'Обучаюсь', title: 'Магистр: программная инженерия, инженерия данных и облачные вычисления' },
+    ],
+  },
+]
+
+export const skills = [
+  { name: 'Языки', items: ['Java', 'Python', 'JavaScript', 'C', 'C++', 'Scala', 'SQL'] },
+  { name: 'Бэкенд', items: ['FastAPI', 'Spring Boot', 'REST API', 'JWT'] },
+  { name: 'Фронтенд и мобильная разработка', items: ['React', 'React Native', 'Tailwind CSS'] },
+  { name: 'Данные', items: ['PostgreSQL', 'Моделирование данных', 'ORM'] },
+  { name: 'Системы', items: ['Docker', 'Linux', 'CI/CD', 'Песочница', 'Очереди задач'] },
+  { name: 'Исследования', items: ['Воспроизводимые бенчмарки', 'Бутстрэп', 'Критерий Манна — Уитни', 'Закон Гюнтера'] },
+]
+
+export const certifications = [
+  {
+    title: 'SAP BTP Solution Architect · SAP Learning',
+    href: 'https://badger.learning.sap.com/verify/xavom-godup-tobyd-vohim-honug',
+  },
+  { title: 'React Native · Udemy', href: 'https://www.udemy.com/certificate/UC-a7fc0d81-e068-4c44-bc6d-cf562916ee62/' },
+  { title: 'Английский · EF SET (B2)', href: 'https://cert.efset.org/fr/U4JHgB' },
+]
+
+export const references = [
+  {
+    name: 'Georges ASSAN',
+    role: 'Руководитель бизнес-анализа (MOA), SUNU DigiTech · Руководитель стажировки',
+    email: 'georges.assan@sunu-group.ci',
+  },
+  {
+    name: 'Dr Johnson Eps KOUASSI Grâce',
+    role: 'ESATIC · Научный руководитель',
+    email: 'johnson.kouassi@esatic.edu.ci',
+  },
+]
+
+export const ui = {
+  lang: 'ru',
+  nav: [
+    { id: 'about', label: 'Обо мне' },
+    { id: 'research', label: 'Исследования' },
+    { id: 'projects', label: 'Проекты' },
+    { id: 'experience', label: 'Опыт' },
+  ],
+  home: 'Главная',
+  translate: 'Перевести страницу',
+  downloadCv: 'Скачать резюме',
+  softSkills: 'Гибкие навыки',
+  sections: { about: 'Обо мне', research: 'Исследования', projects: 'Проекты', experience: 'Опыт' },
+  email: 'Почта',
+  location: 'Местоположение',
+  details: 'подробнее, на французском',
+  repo: 'открытый репозиторий',
+  experience: 'Опыт работы',
+  skills: 'Навыки',
+  certifications: 'Сертификаты',
+  certificate: 'сертификат',
+  references: 'Рекомендации',
+  education: 'Образование',
+}

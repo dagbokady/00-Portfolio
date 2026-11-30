@@ -1,6 +1,6 @@
 // Formation en frise chronologique, de gauche à droite : un logo par établissement,
 // au-dessus de ses diplômes
-import { education } from './data/portfolio.jsx'
+import { education } from './data/index.js'
 
 function Education() {
   return (

@@ -17,7 +17,7 @@ body {
   color: var(--ink);
   font-family: 'Source Sans 3', 'Source Sans Pro', -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif;
   font-size: 13.16px;
-  line-height: 1.65;
+  line-height: 1.5;
 }
 a { color: var(--link); hyphens: none; overflow-wrap: anywhere; }
 img { max-width: 100%; }
@@ -118,6 +118,10 @@ p, .bio, .paper, .project-text, .experience-text, .abstract, .topics li {
 body { top: 0 !important; }
 .skiptranslate iframe, iframe.skiptranslate, .goog-te-banner-frame, #goog-gt-tt, .goog-te-balloon-frame { display: none !important; }
 .goog-text-highlight { background: none !important; box-shadow: none !important; }
+
+/* Colonne de gauche : les textes passent simplement à la ligne, sans justification ni mot coupé */
+.sidebar :is(p, .bio, li, a, div, span) { text-align: inherit; hyphens: none; overflow-wrap: normal; }
+.sidebar .cta-button { white-space: normal; }
 .topnav a {
   color: var(--nav);
   text-decoration: none;
@@ -183,6 +187,27 @@ body { top: 0 !important; }
 }
 .role { color: var(--muted); font-size: 14.04px; margin-bottom: 6px; }
 .school-logo { display: block; height: 48px; width: auto; margin: 4px 0 6px; }
+.degree { color: var(--muted); font-size: 12.29px; margin-bottom: 2px; }
+/* Disponibilité et boutons d'action, en haut de la colonne */
+.cta-button {
+  display: inline-flex;
+  margin-top: 14px;
+  align-items: center;
+  gap: 7px;
+  padding: 7px 12px;
+  border: 1px solid #d5d9e0;
+  border-radius: 6px;
+  background: #fff;
+  color: var(--ink);
+  font-size: 13.16px;
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.cta-button:hover { border-color: var(--link); color: var(--link); }
+.cta-primary { background: var(--link); border-color: var(--link); color: #fff; }
+.cta-primary:hover { background: #173f87; color: #fff; }
+.cta-button .icon { width: 16px; height: 16px; }
 .country {
   color: var(--muted);
   font-size: 13.16px;
@@ -553,7 +578,7 @@ a.paper-title:hover { color: var(--link); }
 .r-refs li:target { background: #fff8e6; }
 
 /* Schémas animés (style trait fin sur fond beige) */
-:root { --dg-bg: #d9d5ce; --dg-box: #e8e4dd; --dg-mono: 'IBM Plex Mono', ui-monospace, Menlo, monospace; }
+:root { --dg-bg: #d9d5ce; --dg-box: #e8e4dd; --dg-mono: ui-monospace, SFMono-Regular, Menlo, monospace; }
 .dg { position: relative; margin: 24px 0 28px; }
 .research-page .dg {
   width: min(1000px, calc(100vw - 32px));

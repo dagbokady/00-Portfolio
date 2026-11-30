@@ -1,8 +1,10 @@
 export const identity = {
   name: 'Christ-Phanuel DAGBO',
   fullName: 'DAGBO Kady Christ-Phanuel',
-  photo: '/files/photo.png',
-  role: 'Étudiant en Master 2 @ ESATIC',
+  photo: '/files/photo.webp',
+  role: 'Ingénieur logiciel · Full-stack & Cloud',
+  degree: 'Étudiant en Master II @ ESATIC',
+  cv: '/files/CV_DAGBO_Christ-Phanuel.pdf',
   schoolLogo: '/files/logos/esatic.jpg',
   bio: [
     <>
@@ -194,3 +196,42 @@ export const certifications = [
   { title: 'React Native · Udemy', href: 'https://www.udemy.com/certificate/UC-a7fc0d81-e068-4c44-bc6d-cf562916ee62/' },
   { title: 'English · EF SET (B2)', href: 'https://cert.efset.org/fr/U4JHgB' },
 ]
+
+// Textes de l'interface
+export const references = [
+  {
+    name: 'Georges ASSAN',
+    role: "Responsable Maîtrise d'Ouvrage, SUNU DigiTech · Tuteur de stage",
+    email: 'georges.assan@sunu-group.ci',
+  },
+  {
+    name: 'Dr Johnson Eps KOUASSI Grâce',
+    role: 'ESATIC · Encadrement du travail de recherche',
+    email: 'johnson.kouassi@esatic.edu.ci',
+  },
+]
+
+export const ui = {
+  lang: 'fr',
+  nav: [
+    { id: 'about', label: 'À propos' },
+    { id: 'research', label: 'Recherche' },
+    { id: 'projects', label: 'Projets' },
+    { id: 'experience', label: 'Parcours' },
+  ],
+  home: 'Accueil',
+  translate: 'Traduire la page',
+  downloadCv: 'Télécharger mon CV',
+  softSkills: 'Compétences transversales',
+  sections: { about: 'À propos', research: 'Travaux de recherche', projects: 'Projets', experience: 'Parcours' },
+  email: 'Email',
+  location: 'Localisation',
+  details: 'détails',
+  repo: 'dépôt public',
+  experience: 'Expérience',
+  skills: 'Compétences',
+  certifications: 'Certifications',
+  certificate: 'certificat',
+  references: 'Références',
+  education: 'Formation',
+}
