@@ -1,23 +1,52 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://dagbokady.vercel.app/</loc>
-    <lastmod>2026-10-07</lastmod>
+    <lastmod>2026-11-30</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>1.0</priority>
+    <image:image>
+      <image:loc>https://dagbokady.vercel.app/files/photo.png</image:loc>
+      <image:title>Christ-Phanuel DAGBO (DAGBO Kady Christ-Phanuel), ingénieur logiciel à Abidjan</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://dagbokady.vercel.app/og-image.jpg</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://dagbokady.vercel.app/recherche/codeval</loc>
-    <lastmod>2026-10-07</lastmod>
+    <lastmod>2026-11-30</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.9</priority>
+    <image:image>
+      <image:loc>https://dagbokady.vercel.app/files/projets/codeval/fonctionnement.webp</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://dagbokady.vercel.app/projets/codeval</loc>
-    <lastmod>2026-10-07</lastmod>
-  </url>
-  <url>
-    <loc>https://dagbokady.vercel.app/projets/esaticshare</loc>
-    <lastmod>2026-10-07</lastmod>
+    <lastmod>2026-11-30</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://dagbokady.vercel.app/files/projets/codeval/landing-light.webp</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://dagbokady.vercel.app/projets/cantine-vatel</loc>
-    <lastmod>2026-11-27</lastmod>
+    <lastmod>2026-11-30</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://dagbokady.vercel.app/files/projets/cantine-vatel/landing-desktop.webp</image:loc>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://dagbokady.vercel.app/projets/esaticshare</loc>
+    <lastmod>2026-11-30</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://dagbokady.vercel.app/files/projets/esaticshare/preview.webp</image:loc>
+    </image:image>
   </url>
 </urlset>
