@@ -25,7 +25,6 @@ export const identity = {
   languages: [
     { label: 'French (native)', flag: 'fr' },
     { label: 'English (B2)', flag: 'gb' },
-    { label: 'Japanese (beginner)', flag: 'jp' },
   ],
   softSkills: ['Autonomy', 'Rigour', 'Analytical thinking', 'Communication', 'Teamwork', 'Project management'],
 }
@@ -185,7 +184,7 @@ export const skills = [
   { name: 'Frontend & mobile', items: ['React', 'React Native', 'Tailwind CSS'] },
   { name: 'Data', items: ['PostgreSQL', 'Data modelling', 'ORM'] },
   { name: 'Systems', items: ['Docker', 'Linux', 'CI/CD', 'Sandboxing', 'Task queues'] },
-  { name: 'Research', items: ['Reproducible benchmarks', 'Bootstrap', 'Mann-Whitney', "Gunther's law"] },
+  { name: 'Research', items: ['Reproducible benchmarks'] },
 ]
 
 export const certifications = [

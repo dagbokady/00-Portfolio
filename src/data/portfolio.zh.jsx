@@ -23,7 +23,6 @@ export const identity = {
   languages: [
     { label: '法语（母语）', flag: 'fr' },
     { label: '英语（B2）', flag: 'gb' },
-    { label: '日语（初级）', flag: 'jp' },
   ],
   softSkills: ['自主性', '严谨', '分析能力', '沟通能力', '团队合作', '项目管理'],
 }
@@ -175,7 +174,7 @@ export const skills = [
   { name: '前端与移动端', items: ['React', 'React Native', 'Tailwind CSS'] },
   { name: '数据', items: ['PostgreSQL', '数据建模', 'ORM'] },
   { name: '系统', items: ['Docker', 'Linux', 'CI/CD', '沙箱', '任务队列'] },
-  { name: '研究', items: ['可复现的基准测试', 'Bootstrap 方法', 'Mann-Whitney 检验', 'Gunther 定律'] },
+  { name: '研究', items: ['可复现的基准测试'] },
 ]
 
 export const certifications = [

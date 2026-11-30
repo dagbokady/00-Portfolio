@@ -23,7 +23,6 @@ export const identity = {
   languages: [
     { label: 'フランス語（母語）', flag: 'fr' },
     { label: '英語（B2）', flag: 'gb' },
-    { label: '日本語（初級）', flag: 'jp' },
   ],
   softSkills: ['自律性', '正確さ', '分析力', 'コミュニケーション', 'チームワーク', 'プロジェクト管理'],
 }
@@ -177,7 +176,7 @@ export const skills = [
   { name: 'フロントエンド & モバイル', items: ['React', 'React Native', 'Tailwind CSS'] },
   { name: 'データ', items: ['PostgreSQL', 'データモデリング', 'ORM'] },
   { name: 'システム', items: ['Docker', 'Linux', 'CI/CD', 'サンドボックス', 'タスクキュー'] },
-  { name: '研究', items: ['再現可能なベンチマーク', 'ブートストラップ法', 'マン・ホイットニーの U 検定', 'ガンサーの法則'] },
+  { name: '研究', items: ['再現可能なベンチマーク'] },
 ]
 
 export const certifications = [
