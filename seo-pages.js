@@ -12,6 +12,7 @@ function homeMain(t) {
         <h1>Christ-Phanuel DAGBO</h1>
         <p><strong>DAGBO Kady Christ-Phanuel</strong>${t.intro}</p>
         <p>${t.study}</p>
+        <p><strong>${t.available}</strong> <a href="mailto:dagbokady@gmail.com">${t.contact}</a></p>
         <p><a href="/files/CV_DAGBO_Christ-Phanuel.pdf">${t.cv}</a> · <a href="/">Version française</a></p>
         <h2>${t.projects}</h2>
         <ul>
@@ -29,6 +30,7 @@ function homeMain(t) {
         <h2>${t.skills}</h2>
         <p>Java, Python, JavaScript, C, C++, Scala, SQL, FastAPI, Spring Boot, REST API, React, React Native, Tailwind CSS, PostgreSQL, Docker, Linux, CI/CD.</p>
         <p><a href="https://github.com/dagbokady">GitHub</a> · <a href="https://www.linkedin.com/in/christ-phanuel-dagbo">LinkedIn</a></p>
+        <p>Christ-Phanuel Dagbo · Phanuel Dagbo · Kady Dagbo · Dagbo Kady · Christ Phanuel</p>
       </main>`
 }
 
@@ -39,13 +41,15 @@ export const homeLanguages = [
     lang: 'en',
     locale: 'en_US',
     home: true,
-    title: 'Christ-Phanuel DAGBO (DAGBO Kady) · Software Engineer in Abidjan, Ivory Coast',
+    title: 'Christ-Phanuel Dagbo (Dagbo Kady) — Software Engineer, Abidjan',
     description:
-      "Portfolio of Christ-Phanuel DAGBO (DAGBO Kady Christ-Phanuel), software engineer and full-stack developer in Abidjan, Ivory Coast. Master's in Software Engineering, Data and Cloud Computing at ESATIC. FastAPI, React, PostgreSQL and Docker projects, and research on automated code assessment (CodEval).",
+      "Portfolio of Christ-Phanuel DAGBO (DAGBO Kady Christ-Phanuel), software engineer and full-stack developer in Abidjan, Ivory Coast. Master's in Software Engineering, Data and Cloud Computing at ESATIC. FastAPI, React, PostgreSQL and Docker projects, and research on automated code assessment (CodEval). Available for a 6-month software engineering internship from January 2027.",
     keywords:
-      "Christ-Phanuel DAGBO, DAGBO Kady Christ-Phanuel, Dagbo Kady, Kady Dagbo, Christ Phanuel Dagbo, dagbokady, software engineer, software engineer Abidjan, software engineer Ivory Coast, software developer Côte d'Ivoire, full-stack developer, full-stack developer Abidjan, web developer Ivory Coast, backend developer, cloud engineer, data engineer, ESATIC, Master's in software engineering, FastAPI, Python, React, React Native, Java, Spring Boot, PostgreSQL, Docker, REST API, CodEval, automated grading, automated code assessment, sandbox, task queue, EsaticShare, Cantine Vatel, developer portfolio, Abidjan, Ivory Coast, West Africa",
+      "Christ-Phanuel DAGBO, DAGBO Kady Christ-Phanuel, Phanuel Dagbo, Christ Phanuel, software engineering internship, internship Abidjan, Dagbo Kady, Kady Dagbo, Christ Phanuel Dagbo, dagbokady, software engineer, software engineer Abidjan, software engineer Ivory Coast, software developer Côte d'Ivoire, full-stack developer, full-stack developer Abidjan, web developer Ivory Coast, backend developer, cloud engineer, data engineer, ESATIC, Master's in software engineering, FastAPI, Python, React, React Native, Java, Spring Boot, PostgreSQL, Docker, REST API, CodEval, automated grading, automated code assessment, sandbox, task queue, EsaticShare, Cantine Vatel, developer portfolio, Abidjan, Ivory Coast, West Africa",
     image: '/og-image.jpg',
     main: homeMain({
+      available: 'Available for a 6-month software engineering internship from January 2027.',
+      contact: 'Contact me',
       intro: ', software engineer and full-stack developer in Abidjan, Ivory Coast.',
       study: "Master's student in Software Engineering, specialising in Data Engineering and Cloud Computing, at ESATIC. Research on scaling automated programming assessment platforms.",
       cv: 'Download my CV (PDF)',
@@ -66,13 +70,15 @@ export const homeLanguages = [
     lang: 'ja',
     locale: 'ja_JP',
     home: true,
-    title: 'クリスト＝ファニュエル・ダグボ（Christ-Phanuel DAGBO）· ソフトウェアエンジニア · コートジボワール・アビジャン',
+    title: 'Christ-Phanuel Dagbo (Dagbo Kady) — ソフトウェアエンジニア、アビジャン',
     description:
-      'Christ-Phanuel DAGBO（DAGBO Kady Christ-Phanuel、クリスト＝ファニュエル・ダグボ）のポートフォリオ。コートジボワール・アビジャンのソフトウェアエンジニア、フルスタック開発者。ESATIC ソフトウェア工学修士課程（データエンジニアリング・クラウドコンピューティング専攻）。FastAPI、React、PostgreSQL、Docker のプロジェクトと、プログラム自動採点（CodEval）の研究。',
+      'Christ-Phanuel DAGBO（DAGBO Kady Christ-Phanuel、クリスト＝ファニュエル・ダグボ）のポートフォリオ。コートジボワール・アビジャンのソフトウェアエンジニア、フルスタック開発者。ESATIC ソフトウェア工学修士課程（データエンジニアリング・クラウドコンピューティング専攻）。FastAPI、React、PostgreSQL、Docker のプロジェクトと、プログラム自動採点（CodEval）の研究。2027年1月から6か月間のソフトウェアエンジニアリング・インターンシップが可能です。',
     keywords:
-      'Christ-Phanuel DAGBO, DAGBO Kady Christ-Phanuel, クリスト＝ファニュエル・ダグボ, ダグボ, dagbokady, ソフトウェアエンジニア, フルスタック開発者, Webエンジニア, バックエンドエンジニア, クラウドエンジニア, データエンジニア, アビジャン, コートジボワール, 西アフリカ, アフリカ エンジニア, ESATIC, ソフトウェア工学, 修士, FastAPI, Python, React, React Native, Java, Spring Boot, PostgreSQL, Docker, REST API, CodEval, 自動採点, プログラム自動評価, サンドボックス, タスクキュー, ポートフォリオ',
+      'Christ-Phanuel DAGBO, DAGBO Kady Christ-Phanuel, Phanuel Dagbo, Kady Dagbo, Dagbo Kady, インターンシップ, クリスト＝ファニュエル・ダグボ, ダグボ, dagbokady, ソフトウェアエンジニア, フルスタック開発者, Webエンジニア, バックエンドエンジニア, クラウドエンジニア, データエンジニア, アビジャン, コートジボワール, 西アフリカ, アフリカ エンジニア, ESATIC, ソフトウェア工学, 修士, FastAPI, Python, React, React Native, Java, Spring Boot, PostgreSQL, Docker, REST API, CodEval, 自動採点, プログラム自動評価, サンドボックス, タスクキュー, ポートフォリオ',
     image: '/og-image.jpg',
     main: homeMain({
+      available: '2027年1月から6か月間のソフトウェアエンジニアリング・インターンシップが可能です。',
+      contact: 'お問い合わせ',
       intro: '（クリスト＝ファニュエル・ダグボ）、コートジボワール・アビジャンのソフトウェアエンジニア、フルスタック開発者。',
       study: 'ESATIC ソフトウェア工学修士課程（データエンジニアリング・クラウドコンピューティング専攻）。プログラム自動採点プラットフォームのスケーラビリティを研究。',
       cv: '履歴書をダウンロード（PDF、フランス語）',
@@ -93,13 +99,15 @@ export const homeLanguages = [
     lang: 'zh-CN',
     locale: 'zh_CN',
     home: true,
-    title: 'Christ-Phanuel DAGBO（克里斯特-法努埃尔·达格博）· 软件工程师 · 科特迪瓦阿比让',
+    title: 'Christ-Phanuel Dagbo (Dagbo Kady) — 软件工程师，阿比让',
     description:
-      'Christ-Phanuel DAGBO（DAGBO Kady Christ-Phanuel，克里斯特-法努埃尔·达格博）的个人作品集。科特迪瓦阿比让的软件工程师、全栈开发者，ESATIC 软件工程硕士（数据工程与云计算方向）。FastAPI、React、PostgreSQL、Docker 项目，以及程序自动评测（CodEval）研究。',
+      'Christ-Phanuel DAGBO（DAGBO Kady Christ-Phanuel，克里斯特-法努埃尔·达格博）的个人作品集。科特迪瓦阿比让的软件工程师、全栈开发者，ESATIC 软件工程硕士（数据工程与云计算方向）。FastAPI、React、PostgreSQL、Docker 项目，以及程序自动评测（CodEval）研究。可于 2027 年 1 月起参加为期 6 个月的软件工程实习。',
     keywords:
-      'Christ-Phanuel DAGBO, DAGBO Kady Christ-Phanuel, 克里斯特-法努埃尔·达格博, 达格博, dagbokady, 软件工程师, 全栈开发, 全栈工程师, 后端开发, 云计算工程师, 数据工程师, 阿比让, 科特迪瓦, 西非, 非洲 软件工程师, ESATIC, 软件工程 硕士, FastAPI, Python, React, React Native, Java, Spring Boot, PostgreSQL, Docker, REST API, CodEval, 自动评测, 程序自动评分, 沙箱, 任务队列, 个人作品集',
+      'Christ-Phanuel DAGBO, DAGBO Kady Christ-Phanuel, Phanuel Dagbo, Kady Dagbo, Dagbo Kady, 软件工程实习, 克里斯特-法努埃尔·达格博, 达格博, dagbokady, 软件工程师, 全栈开发, 全栈工程师, 后端开发, 云计算工程师, 数据工程师, 阿比让, 科特迪瓦, 西非, 非洲 软件工程师, ESATIC, 软件工程 硕士, FastAPI, Python, React, React Native, Java, Spring Boot, PostgreSQL, Docker, REST API, CodEval, 自动评测, 程序自动评分, 沙箱, 任务队列, 个人作品集',
     image: '/og-image.jpg',
     main: homeMain({
+      available: '可于 2027 年 1 月起参加为期 6 个月的软件工程实习。',
+      contact: '联系我',
       intro: '（克里斯特-法努埃尔·达格博），科特迪瓦阿比让的软件工程师、全栈开发者。',
       study: 'ESATIC 软件工程硕士在读，方向为数据工程与云计算。研究程序自动评测平台的扩展能力。',
       cv: '下载我的简历（PDF，法语）',
@@ -120,13 +128,15 @@ export const homeLanguages = [
     lang: 'ru',
     locale: 'ru_RU',
     home: true,
-    title: 'Кристо-Фануэль Дагбо (Christ-Phanuel DAGBO) · Инженер-программист · Абиджан, Кот-д’Ивуар',
+    title: 'Christ-Phanuel Dagbo (Dagbo Kady) — инженер-программист, Абиджан',
     description:
-      'Портфолио Christ-Phanuel DAGBO (DAGBO Kady Christ-Phanuel, Кристо-Фануэль Дагбо) — инженер-программист и full-stack разработчик из Абиджана, Кот-д’Ивуар. Магистратура по программной инженерии (инженерия данных и облачные вычисления) в ESATIC. Проекты на FastAPI, React, PostgreSQL и Docker, исследование автоматической проверки программ (CodEval).',
+      'Портфолио Christ-Phanuel DAGBO (DAGBO Kady Christ-Phanuel, Кристо-Фануэль Дагбо) — инженер-программист и full-stack разработчик из Абиджана, Кот-д’Ивуар. Магистратура по программной инженерии (инженерия данных и облачные вычисления) в ESATIC. Проекты на FastAPI, React, PostgreSQL и Docker, исследование автоматической проверки программ (CodEval). Открыт для 6-месячной стажировки в области разработки ПО с января 2027.',
     keywords:
-      'Christ-Phanuel DAGBO, DAGBO Kady Christ-Phanuel, Кристо-Фануэль Дагбо, Дагбо, dagbokady, инженер-программист, программист, full-stack разработчик, веб-разработчик, бэкенд-разработчик, облачный инженер, инженер данных, Абиджан, Кот-д’Ивуар, Западная Африка, ESATIC, программная инженерия, магистратура, FastAPI, Python, React, React Native, Java, Spring Boot, PostgreSQL, Docker, REST API, CodEval, автоматическая проверка программ, песочница, очередь задач, портфолио разработчика',
+      'Christ-Phanuel DAGBO, DAGBO Kady Christ-Phanuel, Phanuel Dagbo, Kady Dagbo, Dagbo Kady, стажировка разработчик, Кристо-Фануэль Дагбо, Дагбо, dagbokady, инженер-программист, программист, full-stack разработчик, веб-разработчик, бэкенд-разработчик, облачный инженер, инженер данных, Абиджан, Кот-д’Ивуар, Западная Африка, ESATIC, программная инженерия, магистратура, FastAPI, Python, React, React Native, Java, Spring Boot, PostgreSQL, Docker, REST API, CodEval, автоматическая проверка программ, песочница, очередь задач, портфолио разработчика',
     image: '/og-image.jpg',
     main: homeMain({
+      available: 'Открыт для 6-месячной стажировки в области разработки ПО с января 2027.',
+      contact: 'Связаться',
       intro: ' (Кристо-Фануэль Дагбо) — инженер-программист и full-stack разработчик из Абиджана, Кот-д’Ивуар.',
       study: 'Магистрант ESATIC по программной инженерии, специализация «Инженерия данных и облачные вычисления». Исследую масштабирование платформ автоматической проверки программ.',
       cv: 'Скачать резюме (PDF, на французском)',

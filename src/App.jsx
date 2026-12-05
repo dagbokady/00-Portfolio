@@ -238,6 +238,23 @@ function TopNav({ home }) {
   )
 }
 
+const contactHref = `mailto:${identity.email}?subject=${encodeURIComponent(ui.contactSubject)}`
+
+// Bandeau visible dès l'arrivée : disponibilité pour le stage et contact direct
+function AvailabilityBanner() {
+  return (
+    <div className="availability" role="status">
+      <div className="availability-inner">
+        <span className="availability-text">{ui.available}</span>
+        <a className="cta-button cta-primary availability-cta" href={contactHref}>
+          <Icon name="mail" />
+          {ui.contact}
+        </a>
+      </div>
+    </div>
+  )
+}
+
 // Affiche le nom en toutes lettres tant que le fichier du logo n'est pas présent
 function CompanyLogo({ src, name }) {
   const [failed, setFailed] = useState(false)
@@ -297,6 +314,11 @@ function Sidebar() {
             </li>
           ))}
         </ul>
+        {/* Sur téléphone : le bouton contact passe ici, juste avant « À propos » */}
+        <a className="cta-button cta-primary side-contact" href={contactHref}>
+          <Icon name="mail" />
+          {ui.contact}
+        </a>
       </div>
       {/* Compétences transversales, contacts et CV : sur téléphone, passent en bas de page */}
       <div className="side-footer">
@@ -352,6 +374,7 @@ function Home() {
   return (
     <>
       <TopNav home />
+      <AvailabilityBanner />
       <div className="layout" id="top">
         <Sidebar />
         <main className="content">
@@ -455,7 +478,9 @@ function Home() {
             </ul>
           </Section>
 
-          <footer className="footer">© {new Date().getFullYear()} {identity.name}</footer>
+          <footer className="footer">
+            © {new Date().getFullYear()} {identity.name} · {identity.fullName} (Phanuel Dagbo, Kady Dagbo)
+          </footer>
         </main>
       </div>
     </>

@@ -142,7 +142,7 @@ export function CodEval() {
             ['Point', 'Détail'],
             ['Rôle', 'Conception, développement et déploiement, seul, de bout en bout'],
             ['Stack', 'Python 3.12 · FastAPI · SQLAlchemy 2 · PostgreSQL 17 · Alembic · React 19 · Vite · TanStack Query · CodeMirror'],
-            ['Infra', 'Docker · HTTPS · e-mails transactionnels'],
+            ['Infra', 'VPS Contabo (migré depuis Render) · Docker · HTTPS · e-mails transactionnels'],
             ['Taille', '≈ 43 000 lignes (Python, JavaScript, CSS) · 12 migrations Alembic · 67 tests d\'intégration sur PostgreSQL'],
             ['Utilisateurs', '3 rôles : administration, enseignant, étudiant'],
           ]}
@@ -258,7 +258,7 @@ export function CodEval() {
           <li><strong>Tests d'intégration sur PostgreSQL</strong> (mêmes types et mêmes verrous qu'en production) couvrant le parcours complet : inscription, rôles, création d'une évaluation, ouverture de session, sauvegarde, soumission, gel, <strong>correction réelle avec compilation et exécution</strong>, ajustement tracé, relance d'une seconde campagne, export.</li>
           <li><strong>Lint</strong> ESLint côté frontend, build Vite vérifié.</li>
           <li><strong>Migrations</strong> Alembic <Cite n={6} />, attente de la base au démarrage, schéma reproductible sur base vide.</li>
-          <li><strong>Déploiement</strong> conteneurisé (Docker), HTTPS, sauvegardes automatisées.</li>
+          <li><strong>Déploiement</strong> conteneurisé (Docker) sur un <strong>VPS Contabo</strong>, après migration depuis Render, HTTPS, sauvegardes automatisées.</li>
           <li><strong>E-mails</strong> transactionnels avec domaine authentifié (SPF / DKIM / DMARC) <Cite n={7} />.</li>
         </ul>
       </section>
