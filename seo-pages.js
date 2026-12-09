@@ -3,7 +3,7 @@
 // titre, sa description, son adresse canonique et ses données structurées, pour que Google
 // et les aperçus de partage voient autre chose que la page d'accueil.
 
-export const SITE = 'https://dagbokady.vercel.app'
+export const SITE = 'https://dagbokady.com'
 const AUTHOR = 'Christ-Phanuel DAGBO'
 
 // Contenu lisible sans JavaScript d'une version traduite de l'accueil

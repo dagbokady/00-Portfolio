@@ -1,4 +1,12 @@
 {
+  "redirects": [
+    {
+      "source": "/:path*",
+      "has": [{ "type": "host", "value": "dagbokady.vercel.app" }],
+      "destination": "https://dagbokady.com/:path*",
+      "permanent": true
+    }
+  ],
   "rewrites": [
     { "source": "/recherche/:path*", "destination": "/index.html" },
     { "source": "/projets/:path*", "destination": "/index.html" }
