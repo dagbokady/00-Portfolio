@@ -49,6 +49,9 @@ const ICONS = {
       <circle cx="12" cy="9" r="2.8" fill="#fff" />
     </>
   ),
+  phone: (
+    <path fill="#34A853" d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.58.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1C10.6 21 3 13.4 3 4c0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02L6.6 10.8Z" />
+  ),
   mail: (
     <g transform="scale(.5)">
       <path fill="#4CAF50" d="M45 16.2l-5 2.75-5 4.75V40h7c1.66 0 3-1.34 3-3V16.2z" />
@@ -334,6 +337,10 @@ function Sidebar() {
             <Icon name="mail" />
             <a href={`mailto:${identity.email}`}>{ui.email}</a>
           </li>
+          <li>
+            <Icon name="phone" />
+            <a href={`tel:${identity.phone.replace(/\s/g, '')}`}>{identity.phone}</a>
+          </li>
           {identity.links.map((link) => (
             <li key={link.href}>
               <Icon name={link.icon} />
@@ -388,6 +395,8 @@ function Home() {
             </ul>
             <p>
               {ui.email} : <a href={`mailto:${identity.email}`}>{identity.email}</a>
+              <br />
+              <a href={`tel:${identity.phone.replace(/\s/g, '')}`}>{identity.phone}</a>
               <br />
               {ui.location} : {identity.location}
             </p>

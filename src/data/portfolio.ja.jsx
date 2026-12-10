@@ -16,6 +16,7 @@ export const identity = {
   ],
   location: 'コートジボワール、アビジャン',
   email: 'dagbokady@gmail.com',
+  phone: '+225 01 70 15 82 51',
   links: [
     { label: 'GitHub', href: 'https://github.com/dagbokady', icon: 'github' },
     { label: 'LinkedIn', href: 'https://www.linkedin.com/in/christ-phanuel-dagbo', icon: 'linkedin' },
