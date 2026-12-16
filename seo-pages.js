@@ -41,9 +41,9 @@ export const homeLanguages = [
     lang: 'en',
     locale: 'en_US',
     home: true,
-    title: 'Christ-Phanuel Dagbo (Dagbo Kady) — Software Engineer, Abidjan',
+    title: 'Christ-Phanuel Dagbo (Dagbo Kady) · Software Engineer, Abidjan',
     description:
-      "Portfolio of Christ-Phanuel DAGBO (DAGBO Kady Christ-Phanuel), software engineer and full-stack developer in Abidjan, Ivory Coast. Master's in Software Engineering, Data and Cloud Computing at ESATIC. FastAPI, React, PostgreSQL and Docker projects, and research on automated code assessment (CodEval). Available for a 6-month software engineering internship from January 2027.",
+      "Christ-Phanuel Dagbo, full-stack software engineer in Abidjan. Master's student at ESATIC. Available for a 6-month internship from January 2027.",
     keywords:
       "Christ-Phanuel DAGBO, DAGBO Kady Christ-Phanuel, Phanuel Dagbo, Christ Phanuel, software engineering internship, internship Abidjan, Dagbo Kady, Kady Dagbo, Christ Phanuel Dagbo, dagbokady, software engineer, software engineer Abidjan, software engineer Ivory Coast, software developer Côte d'Ivoire, full-stack developer, full-stack developer Abidjan, web developer Ivory Coast, backend developer, cloud engineer, data engineer, ESATIC, Master's in software engineering, FastAPI, Python, React, React Native, Java, Spring Boot, PostgreSQL, Docker, REST API, CodEval, automated grading, automated code assessment, sandbox, task queue, EsaticShare, Cantine Vatel, developer portfolio, Abidjan, Ivory Coast, West Africa",
     image: '/og-image.jpg',
@@ -70,9 +70,9 @@ export const homeLanguages = [
     lang: 'ja',
     locale: 'ja_JP',
     home: true,
-    title: 'Christ-Phanuel Dagbo (Dagbo Kady) — ソフトウェアエンジニア、アビジャン',
+    title: 'Christ-Phanuel Dagbo (Dagbo Kady) · ソフトウェアエンジニア、アビジャン',
     description:
-      'Christ-Phanuel DAGBO（DAGBO Kady Christ-Phanuel、クリスト＝ファニュエル・ダグボ）のポートフォリオ。コートジボワール・アビジャンのソフトウェアエンジニア、フルスタック開発者。ESATIC ソフトウェア工学修士課程（データエンジニアリング・クラウドコンピューティング専攻）。FastAPI、React、PostgreSQL、Docker のプロジェクトと、プログラム自動採点（CodEval）の研究。2027年1月から6か月間のソフトウェアエンジニアリング・インターンシップが可能です。',
+      'アビジャンのフルスタック・ソフトウェアエンジニア、Christ-Phanuel Dagbo。ESATIC 修士課程在籍。2027年1月から6か月間のインターンシップが可能です。',
     keywords:
       'Christ-Phanuel DAGBO, DAGBO Kady Christ-Phanuel, Phanuel Dagbo, Kady Dagbo, Dagbo Kady, インターンシップ, クリスト＝ファニュエル・ダグボ, ダグボ, dagbokady, ソフトウェアエンジニア, フルスタック開発者, Webエンジニア, バックエンドエンジニア, クラウドエンジニア, データエンジニア, アビジャン, コートジボワール, 西アフリカ, アフリカ エンジニア, ESATIC, ソフトウェア工学, 修士, FastAPI, Python, React, React Native, Java, Spring Boot, PostgreSQL, Docker, REST API, CodEval, 自動採点, プログラム自動評価, サンドボックス, タスクキュー, ポートフォリオ',
     image: '/og-image.jpg',
@@ -99,9 +99,9 @@ export const homeLanguages = [
     lang: 'zh-CN',
     locale: 'zh_CN',
     home: true,
-    title: 'Christ-Phanuel Dagbo (Dagbo Kady) — 软件工程师，阿比让',
+    title: 'Christ-Phanuel Dagbo (Dagbo Kady) · 软件工程师，阿比让',
     description:
-      'Christ-Phanuel DAGBO（DAGBO Kady Christ-Phanuel，克里斯特-法努埃尔·达格博）的个人作品集。科特迪瓦阿比让的软件工程师、全栈开发者，ESATIC 软件工程硕士（数据工程与云计算方向）。FastAPI、React、PostgreSQL、Docker 项目，以及程序自动评测（CodEval）研究。可于 2027 年 1 月起参加为期 6 个月的软件工程实习。',
+      'Christ-Phanuel Dagbo，阿比让的全栈软件工程师，ESATIC 硕士在读。可于 2027 年 1 月起参加为期 6 个月的实习。',
     keywords:
       'Christ-Phanuel DAGBO, DAGBO Kady Christ-Phanuel, Phanuel Dagbo, Kady Dagbo, Dagbo Kady, 软件工程实习, 克里斯特-法努埃尔·达格博, 达格博, dagbokady, 软件工程师, 全栈开发, 全栈工程师, 后端开发, 云计算工程师, 数据工程师, 阿比让, 科特迪瓦, 西非, 非洲 软件工程师, ESATIC, 软件工程 硕士, FastAPI, Python, React, React Native, Java, Spring Boot, PostgreSQL, Docker, REST API, CodEval, 自动评测, 程序自动评分, 沙箱, 任务队列, 个人作品集',
     image: '/og-image.jpg',
@@ -128,16 +128,16 @@ export const homeLanguages = [
     lang: 'ru',
     locale: 'ru_RU',
     home: true,
-    title: 'Christ-Phanuel Dagbo (Dagbo Kady) — инженер-программист, Абиджан',
+    title: 'Christ-Phanuel Dagbo (Dagbo Kady) · инженер-программист, Абиджан',
     description:
-      'Портфолио Christ-Phanuel DAGBO (DAGBO Kady Christ-Phanuel, Кристо-Фануэль Дагбо) — инженер-программист и full-stack разработчик из Абиджана, Кот-д’Ивуар. Магистратура по программной инженерии (инженерия данных и облачные вычисления) в ESATIC. Проекты на FastAPI, React, PostgreSQL и Docker, исследование автоматической проверки программ (CodEval). Открыт для 6-месячной стажировки в области разработки ПО с января 2027.',
+      'Christ-Phanuel Dagbo, full-stack инженер-программист из Абиджана, магистрант ESATIC. Открыт для 6-месячной стажировки с января 2027.',
     keywords:
       'Christ-Phanuel DAGBO, DAGBO Kady Christ-Phanuel, Phanuel Dagbo, Kady Dagbo, Dagbo Kady, стажировка разработчик, Кристо-Фануэль Дагбо, Дагбо, dagbokady, инженер-программист, программист, full-stack разработчик, веб-разработчик, бэкенд-разработчик, облачный инженер, инженер данных, Абиджан, Кот-д’Ивуар, Западная Африка, ESATIC, программная инженерия, магистратура, FastAPI, Python, React, React Native, Java, Spring Boot, PostgreSQL, Docker, REST API, CodEval, автоматическая проверка программ, песочница, очередь задач, портфолио разработчика',
     image: '/og-image.jpg',
     main: homeMain({
       available: 'Открыт для 6-месячной стажировки в области разработки ПО с января 2027.',
       contact: 'Связаться',
-      intro: ' (Кристо-Фануэль Дагбо) — инженер-программист и full-stack разработчик из Абиджана, Кот-д’Ивуар.',
+      intro: ' (Кристо-Фануэль Дагбо), инженер-программист и full-stack разработчик из Абиджана, Кот-д’Ивуар.',
       study: 'Магистрант ESATIC по программной инженерии, специализация «Инженерия данных и облачные вычисления». Исследую масштабирование платформ автоматической проверки программ.',
       cv: 'Скачать резюме (PDF, на французском)',
       projects: 'Проекты',
@@ -161,7 +161,7 @@ export const pages = [
     type: 'ScholarlyArticle',
     title: 'Montée en charge de CodEval, plateforme de correction automatique de programmes · Recherche de Christ-Phanuel DAGBO',
     description:
-      "Travail de recherche de Christ-Phanuel DAGBO (ESATIC, 2026) : étude de quatre architectures de traitement pour la correction automatique de programmes et proposition d'une file de tâches persistante en base de données PostgreSQL.",
+      'Recherche de Christ-Phanuel Dagbo (ESATIC, 2026) : quatre architectures comparées pour la correction automatique de code et une file de tâches PostgreSQL.',
     keywords:
       'correction automatique de programmes, évaluation automatique de code, montée en charge, passage à l\'échelle, file de tâches, PostgreSQL, sandbox, CodEval, recherche ESATIC, mémoire Master génie logiciel, Christ-Phanuel DAGBO',
     image: '/files/projets/codeval/fonctionnement.webp',
@@ -174,7 +174,7 @@ export const pages = [
     appUrl: 'https://codeval.space',
     title: "CodEval · Plateforme d'évaluation pratique en programmation · Christ-Phanuel DAGBO",
     description:
-      "CodEval, plateforme SaaS d'évaluation pratique en programmation créée par Christ-Phanuel DAGBO : examens de code en ligne, correction automatique en sandbox isolée par jeux de tests. FastAPI, PostgreSQL, Docker, React.",
+      "CodEval, plateforme SaaS d'examens de code en ligne créée par Christ-Phanuel Dagbo : correction automatique en sandbox par jeux de tests. FastAPI, React.",
     keywords:
       "CodEval, plateforme d'évaluation en programmation, correction automatique, examen de programmation en ligne, sandbox, FastAPI, PostgreSQL, Docker, React, SaaS éducation Côte d'Ivoire, Christ-Phanuel DAGBO",
     image: '/files/projets/codeval/landing-light.webp',
@@ -186,7 +186,7 @@ export const pages = [
     appUrl: 'https://cantine-vatel-ten.vercel.app',
     title: 'Cantine Vatel · Application de gestion de cantine scolaire · Christ-Phanuel DAGBO',
     description:
-      'Cantine Vatel, plateforme de gestion de cantine scolaire du primaire au lycée : détection des allergènes, portions au prorata, vagues de passage, plan de salle et ticket QR signé Ed25519. FastAPI, PostgreSQL, React.',
+      'Cantine Vatel, gestion de cantine scolaire : allergènes, portions, vagues de passage, plan de salle et ticket QR signé. FastAPI, PostgreSQL, React.',
     keywords:
       'Cantine Vatel, gestion de cantine scolaire, logiciel cantine, ticket QR, allergènes, hackathon, FastAPI, PostgreSQL, React, Tailwind CSS, Christ-Phanuel DAGBO',
     image: '/files/projets/cantine-vatel/landing-desktop.webp',
@@ -198,7 +198,7 @@ export const pages = [
     appUrl: 'https://esaticshare.vercel.app',
     title: 'EsaticShare · Plateforme de partage de ressources académiques · Christ-Phanuel DAGBO',
     description:
-      "EsaticShare, plateforme de partage de cours, devoirs et opportunités entre étudiants de l'ESATIC, avec rôles, permissions et modération. FastAPI, SQLAlchemy, PostgreSQL, JWT, React.",
+      "EsaticShare, plateforme de partage de cours et d'opportunités entre étudiants de l'ESATIC, avec rôles et modération. FastAPI, PostgreSQL, React.",
     keywords:
       'EsaticShare, ESATIC, partage de cours, ressources académiques, plateforme étudiante, FastAPI, PostgreSQL, JWT, React, Christ-Phanuel DAGBO',
     image: '/files/projets/esaticshare/preview.webp',

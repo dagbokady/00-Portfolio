@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://dagbokady.vercel.app/sitemap.xml
+Sitemap: https://dagbokady.com/sitemap.xml
