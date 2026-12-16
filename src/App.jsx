@@ -339,7 +339,7 @@ function Sidebar() {
           </li>
           <li>
             <Icon name="phone" />
-            <a href={`tel:${identity.phone.replace(/\s/g, '')}`}>{identity.phone}</a>
+            <a href={`tel:${identity.phone.replace(/\s/g, '')}`}>{identity.phone}</a> · <a href={`https://wa.me/${identity.phone.replace(/\D/g, '')}`} {...external('https://wa.me/')}>WhatsApp</a>
           </li>
           {identity.links.map((link) => (
             <li key={link.href}>
@@ -396,7 +396,7 @@ function Home() {
             <p>
               {ui.email} : <a href={`mailto:${identity.email}`}>{identity.email}</a>
               <br />
-              <a href={`tel:${identity.phone.replace(/\s/g, '')}`}>{identity.phone}</a>
+              <a href={`tel:${identity.phone.replace(/\s/g, '')}`}>{identity.phone}</a> · <a href={`https://wa.me/${identity.phone.replace(/\D/g, '')}`} {...external('https://wa.me/')}>WhatsApp</a>
               <br />
               {ui.location} : {identity.location}
             </p>
