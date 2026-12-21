@@ -532,6 +532,7 @@ export function CantineVatel() {
             ['Problème', 'Files d\'attente aux heures de pointe, gaspillage faute de planification, allergies mal suivies, menus et tarifs découverts au comptoir, comptage à la main.'],
             ['Solution', 'Une application web où chaque profil a son espace : l\'élève commande et choisit sa portion, la cuisine prépare ce qui sera mangé, le comptoir scanne un ticket QR, le parent suit et recharge.'],
             ['Utilisateurs', 'Six rôles : élève, parent, cuisine, agent de comptoir, enseignant, administration.'],
+            ['Rôle', 'Conception, développement et déploiement, seul, de bout en bout'],
             ['Contexte', 'Projet de hackathon, à partir d\'un cahier des charges imposé : toutes les fonctionnalités minimum sont couvertes, ainsi que la plupart des bonus.'],
             ['Période', 'Novembre 2026'],
             ['Production', 'Frontend sur Vercel, API sur Render, base PostgreSQL'],

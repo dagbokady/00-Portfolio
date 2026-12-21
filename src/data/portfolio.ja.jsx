@@ -72,9 +72,9 @@ export const projects = [
     page: '/projets/codeval',
     text: (
       <>
-        教員が試験を作成し、学生は管理された環境でコードを書きます。ワーカーがコード（C 言語、Python
-        に変換される疑似コード）を<strong>隔離されたサンドボックス</strong>でテストケースに対して実行し、
-        自動で採点します。設計から開発・運用まで<strong>一人で</strong>担当。私の研究の対象でもあります。
+        オンラインのプログラミング試験プラットフォーム。教員が試験を作成し、学生はプラットフォーム上で解答し、
+        答案は<strong>自動で採点</strong>されます。設計・開発・公開まで<strong>一人で</strong>行い、
+        私の研究テーマでもあります。
       </>
     ),
   },
@@ -86,9 +86,8 @@ export const projects = [
     page: '/projets/esaticshare',
     text: (
       <>
-        学生同士で講義資料、課題、インターンシップ情報を共有。投稿・モデレーション・閲覧のための
-        <strong>ロールと権限の仕組み</strong>を備え、アプリケーションのセキュリティ（認証、ファイル検証）にも
-        取り組みました。
+        ESATIC の学生向けプラットフォーム。講義資料、過去問、課題、時間割、選挙、インターンシップ情報を
+        <strong>一か所に</strong>まとめました。私が<strong>立ち上げてリードし</strong>、少人数の学生チームと進めたプロジェクトです。
       </>
     ),
   },
@@ -100,9 +99,9 @@ export const projects = [
     page: '/projets/cantine-vatel',
     text: (
       <>
-        ハッカソンで開発した、小学校から高校までの給食を一元管理するプラットフォーム。食材から献立を組み立て
-        <strong>アレルゲンを自動検出</strong>、量に応じた料金、配膳の時間帯と座席表、
-        <strong>Ed25519 で署名された使い捨て QR チケット</strong>を備え、皿ごとの食品ロスも記録します。
+        小学校から高校までの学食をまるごと管理。生徒は料理と量を事前に選び、
+        <strong>アレルギーは自動的に考慮</strong>され、QR チケットで列に並ばずに受け取れます。
+        ハッカソンで<strong>一人で</strong>制作しました。
       </>
     ),
   },
@@ -113,9 +112,21 @@ export const projects = [
     page: '/projets/finanza',
     text: (
       <>
-        スマートフォンにインストールできる個人用アプリ。現金・モバイルマネー・銀行など
-        <strong>「ポケット」ごと</strong>にお金を管理し、移動させずに一部を貯蓄目標の<strong>「金庫」</strong>に
-        割り当てます。封筒式の予算、6か月先の見通し、毎月の健全度スコア。
+        現金・モバイルマネー・銀行など、お金の置き場所ごとに管理し、
+        <strong>お金を動かさずに目標のために取り分けられる</strong>個人用アプリ。月の予算、見通し、月次の振り返り。
+        自分用に<strong>一人で</strong>設計・開発しました。
+      </>
+    ),
+  },
+  {
+    tag: 'クライアント',
+    title: "Mc.Johnson & Partners · 建築事務所のコーポレートサイト",
+    url: 'https://mc-johnson-partners.com',
+    text: (
+      <>
+        アビジャンの建築・都市計画・不動産投資コンサルティング事務所のサイト。事務所とチームの紹介、
+        <strong>実績を写真で</strong>プロジェクトごとに掲載。<strong>クライアント</strong>
+        （Dr Johnson Eps KOUASSI Grâce）のために制作し、公開しました。
       </>
     ),
   },
@@ -212,11 +223,15 @@ export const references = [
 ]
 
 export const ui = {
+  view: 'もっと見る',
+  more: 'プロジェクトの詳細',
+  site: 'プロジェクトのサイト',
+  skip: '本文へ移動',
   lang: 'ja',
   nav: [
     { id: 'about', label: '自己紹介' },
-    { id: 'research', label: '研究' },
     { id: 'projects', label: 'プロジェクト' },
+    { id: 'research', label: '研究' },
     { id: 'experience', label: '経歴' },
   ],
   home: 'ホーム',

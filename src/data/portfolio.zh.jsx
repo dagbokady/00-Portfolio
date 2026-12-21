@@ -71,9 +71,8 @@ export const projects = [
     page: '/projets/codeval',
     text: (
       <>
-        教师创建考试，学生在受控环境中编写代码，后台 worker 在<strong>隔离沙箱</strong>中运行代码（C 语言，
-        以及转换为 Python 的伪代码）并对照测试用例自动评分。从设计、开发到部署均由我<strong>独立</strong>
-        完成，也是我研究工作的对象。
+        在线编程考试平台：教师布置考试，学生直接在平台上作答，答卷<strong>自动批改并评分</strong>。
+        由我<strong>独立</strong>设计、开发并上线，也是我研究工作的对象。
       </>
     ),
   },
@@ -85,8 +84,8 @@ export const projects = [
     page: '/projets/esaticshare',
     text: (
       <>
-        学生之间共享课程资料、作业和实习机会，配有用于上传、审核和访问的<strong>角色与权限系统</strong>，
-        并注重应用安全（身份认证、文件校验）。
+        ESATIC 学生平台：课程、往年试题、作业、课表、选举和实习信息<strong>集中在一处</strong>。
+        由我<strong>发起并主导</strong>，与一个小型学生团队共同推进。
       </>
     ),
   },
@@ -98,9 +97,8 @@ export const projects = [
     page: '/projets/cantine-vatel',
     text: (
       <>
-        黑客马拉松项目：覆盖小学到高中的一体化食堂平台。菜品由食材组合而成并<strong>自动识别过敏原</strong>，
-        按份量计费，分批就餐与座位安排，以及 <strong>Ed25519 签名的一次性二维码餐券</strong>。
-        按餐盘记录食物浪费情况。
+        覆盖小学到高中的整个学校食堂：学生提前选择菜品和份量，<strong>过敏信息自动考虑在内</strong>，
+        凭二维码小票在窗口取餐，无需排队。在黑客松期间由我<strong>独立</strong>完成。
       </>
     ),
   },
@@ -111,8 +109,21 @@ export const projects = [
     page: '/projets/finanza',
     text: (
       <>
-        可安装到手机上的个人应用：按<strong>“口袋”</strong>（现金、移动支付、银行）管理资金，
-        并在不转移资金的情况下将一部分划入储蓄目标<strong>“金库”</strong>。信封式预算、6 个月预测和每月健康评分。
+        个人理财应用：按资金所在位置（现金、移动支付、银行）记账，
+        <strong>在不转移资金的情况下为目标预留款项</strong>。月度预算、预测和每月总结。
+        由我<strong>独立</strong>设计开发，供自己使用。
+      </>
+    ),
+  },
+  {
+    tag: '客户',
+    title: "Mc.Johnson & Partners · 建筑事务所展示网站",
+    url: 'https://mc-johnson-partners.com',
+    text: (
+      <>
+        阿比让一家建筑、城市规划与房地产投资咨询事务所的展示网站：介绍事务所及其团队，
+        并<strong>以图片逐一展示项目</strong>。<strong>为客户</strong>
+        Dr Johnson Eps KOUASSI Grâce 制作并上线。
       </>
     ),
   },
@@ -209,11 +220,15 @@ export const references = [
 ]
 
 export const ui = {
+  view: '查看更多',
+  more: '了解项目详情',
+  site: '项目网站',
+  skip: '跳到正文',
   lang: 'zh-CN',
   nav: [
     { id: 'about', label: '关于我' },
-    { id: 'research', label: '研究' },
     { id: 'projects', label: '项目' },
+    { id: 'research', label: '研究' },
     { id: 'experience', label: '经历' },
   ],
   home: '首页',

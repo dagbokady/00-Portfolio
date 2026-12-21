@@ -72,10 +72,10 @@ export const projects = [
     page: '/projets/codeval',
     text: (
       <>
-        Les enseignants créent des évaluations, les étudiants composent dans un environnement
-        contrôlé, et un worker corrige en exécutant le code (C, pseudo-code transpilé en Python) dans
-        une <strong>sandbox isolée</strong> contre des jeux de tests. Conçu, développé et déployé{' '}
-        <strong>seul</strong>, de bout en bout. Objet de mon travail de recherche.
+        Plateforme d'examens de programmation en ligne : l'enseignant prépare l'épreuve, les
+        étudiants composent directement sur la plateforme et leurs copies sont{' '}
+        <strong>corrigées et notées automatiquement</strong>. Conçue, développée et mise en ligne{' '}
+        <strong>seul</strong>, elle est aussi l'objet de mon travail de recherche.
       </>
     ),
   },
@@ -87,9 +87,9 @@ export const projects = [
     page: '/projets/esaticshare',
     text: (
       <>
-        Partage de documents de cours, devoirs et opportunités entre étudiants, avec un{' '}
-        <strong>système de rôles et de permissions</strong> pour le dépôt, la modération et l'accès,
-        et un travail sur la sécurité applicative (authentification, validation des fichiers).
+        La plateforme des étudiants de l'ESATIC : cours, sujets d'examens, devoirs, emploi du
+        temps, élections et offres de stage <strong>au même endroit</strong>. Projet que j'ai{' '}
+        <strong>lancé et dirigé</strong>, porté avec une petite équipe d'étudiants.
       </>
     ),
   },
@@ -101,10 +101,9 @@ export const projects = [
     page: '/projets/cantine-vatel',
     text: (
       <>
-        Projet de hackathon : une plateforme unique pour la cantine du primaire au lycée. Plats
-        composés à partir d'ingrédients avec <strong>détection automatique des allergènes</strong>,
-        portions au choix payées au prorata, vagues de passage et plan de salle, et{' '}
-        <strong>ticket QR signé Ed25519</strong> à usage unique. Suivi du gaspillage par assiette.
+        Toute la cantine d'un établissement, du primaire au lycée : l'élève choisit son plat et sa
+        portion à l'avance, <strong>ses allergies sont prises en compte automatiquement</strong>, et
+        il passe au comptoir avec un ticket QR, sans file d'attente. Réalisé <strong>seul</strong>, lors d'un hackathon.
       </>
     ),
   },
@@ -115,10 +114,23 @@ export const projects = [
     page: '/projets/finanza',
     text: (
       <>
-        Application personnelle installable sur téléphone pour suivre son argent{' '}
-        <strong>poche par poche</strong> (cash, mobile money, banque) et flécher une partie vers
-        des <strong>coffres</strong> d'épargne sans la déplacer. Budget par enveloppes, projections à
-        6 mois et score de santé mensuel.
+        Application personnelle pour suivre son argent là où il se trouve (cash, mobile money,
+        banque) et <strong>mettre de côté pour ses objectifs sans le déplacer</strong>. Budget du
+        mois, projections et bilan mensuel. Conçue et développée <strong>seul</strong>, pour mon
+        propre usage.
+      </>
+    ),
+  },
+  {
+    tag: 'Client',
+    title: "Mc.Johnson & Partners · Site vitrine d'une agence d'architecture",
+    url: 'https://mc-johnson-partners.com',
+    text: (
+      <>
+        Site vitrine d'une agence d'architecture, d'urbanisme et de conseil en investissement
+        immobilier à Abidjan : présentation de l'agence, de son équipe et de ses{' '}
+        <strong>réalisations en images</strong>, projet par projet. Réalisé{' '}
+        <strong>pour un client</strong>, le Dr Johnson Eps KOUASSI Grâce, et mis en ligne.
       </>
     ),
   },
@@ -223,11 +235,15 @@ export const references = [
 ]
 
 export const ui = {
+  view: 'Voir plus',
+  more: 'En savoir plus sur le projet',
+  site: 'Site du projet',
+  skip: 'Aller au contenu',
   lang: 'fr',
   nav: [
     { id: 'about', label: 'À propos' },
-    { id: 'research', label: 'Recherche' },
     { id: 'projects', label: 'Projets' },
+    { id: 'research', label: 'Recherche' },
     { id: 'experience', label: 'Parcours' },
   ],
   home: 'Accueil',

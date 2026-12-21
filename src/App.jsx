@@ -64,7 +64,7 @@ const ICONS = {
   ),
   github: (
     <path
-      fill="#181717"
+      fill="currentColor"
       d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.45-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.9 1.52 2.34 1.08 2.91.83.09-.65.35-1.08.63-1.33-2.22-.25-4.55-1.11-4.55-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.64 0 0 .84-.27 2.75 1.02a9.6 9.6 0 0 1 5 0c1.91-1.29 2.75-1.02 2.75-1.02.55 1.37.2 2.39.1 2.64.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.68-4.57 4.93.36.31.68.92.68 1.85V21c0 .27.18.58.69.48A10 10 0 0 0 12 2Z"
     />
   ),
@@ -131,7 +131,7 @@ function Icon({ name }) {
 function Section({ id, title, children }) {
   return (
     <section id={id}>
-      <h2 className="section-title">{title}</h2>
+      <h2 className="section-title"><span className="section-tab">{title}</span></h2>
       {children}
     </section>
   )
@@ -368,7 +368,7 @@ function Paper({ paper }) {
   return (
     <li className="paper">
       <a className="paper-title" href={paper.page}>{paper.title}</a>.{' '}
-      {paper.venue}, {paper.year}. <strong>{paper.authors}</strong>.{' '}
+      {paper.venue}, {paper.year}. <em className="paper-authors">{paper.authors}</em>.{' '}
       {paper.links.map((link) => (
         <a key={link.href} className="paper-link" href={link.href} {...external(link.href)}>
           {link.label}
@@ -378,14 +378,90 @@ function Paper({ paper }) {
   )
 }
 
+// Les sections montent légèrement en apparaissant, une seule fois
+function useSectionReveal() {
+  useEffect(() => {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return undefined
+    const sections = [...document.querySelectorAll('.content > section')]
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (!entry.isIntersecting) return
+          entry.target.classList.add('is-visible')
+          observer.unobserve(entry.target)
+        })
+      },
+      { rootMargin: '0px 0px -8% 0px' },
+    )
+    sections.forEach((section) => {
+      section.classList.add('reveal')
+      observer.observe(section)
+    })
+    return () => observer.disconnect()
+  }, [])
+}
+
+// Bouton « Voir » en fin de description : ouvre un petit menu (détails, site, dépôt)
+function ProjectMenu({ project }) {
+  const [open, setOpen] = useState(false)
+  const [alignRight, setAlignRight] = useState(false)
+  const ref = useRef(null)
+  useEffect(() => {
+    if (!open) return undefined
+    const close = (e) => { if (!ref.current?.contains(e.target)) setOpen(false) }
+    const onKey = (e) => { if (e.key === 'Escape') setOpen(false) }
+    document.addEventListener('mousedown', close)
+    document.addEventListener('keydown', onKey)
+    return () => {
+      document.removeEventListener('mousedown', close)
+      document.removeEventListener('keydown', onKey)
+    }
+  }, [open])
+  const items = [
+    project.page && { href: project.page, label: ui.more },
+    project.url && { href: project.url, label: ui.site, external: true },
+    project.repo && { href: project.repo, label: ui.repo, external: true },
+  ].filter(Boolean)
+  return (
+    <span className="project-menu" ref={ref}>
+      <button type="button" className="view-button" aria-expanded={open} onClick={(e) => {
+          // Si le bouton est trop près du bord droit, le menu s'ouvre vers la gauche
+          setAlignRight(e.currentTarget.getBoundingClientRect().left + 240 > window.innerWidth)
+          setOpen(!open)
+        }}>
+        {ui.view}
+        <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5 6 7.5 9 4.5" fill="none" stroke="currentColor" strokeWidth="1.5" /></svg>
+      </button>
+      {open && (
+        <span className={alignRight ? 'view-menu view-menu-right' : 'view-menu'} role="menu">
+          {items.map((item) => (
+            <a
+              key={item.href}
+              role="menuitem"
+              href={item.href}
+              {...(item.external ? { target: '_blank', rel: 'noreferrer' } : {})}
+              onClick={() => setOpen(false)}
+            >
+              {item.label.charAt(0).toUpperCase() + item.label.slice(1)}
+              {item.external && <span className="view-ext" aria-hidden="true">↗</span>}
+            </a>
+          ))}
+        </span>
+      )}
+    </span>
+  )
+}
+
 function Home() {
+  useSectionReveal()
   return (
     <>
+      <a className="skip-link" href="#main">{ui.skip}</a>
       <TopNav home />
       <AvailabilityBanner />
       <div className="layout" id="top">
         <Sidebar />
-        <main className="content">
+        <main className="content" id="main">
           <Section id="about" title={ui.sections.about}>
             <p>{about.intro}</p>
             <p>{about.interests}</p>
@@ -403,33 +479,24 @@ function Home() {
             </p>
           </Section>
 
-          <Section id="research" title={ui.sections.research}>
-            <ol className="papers">
-              {research.map((paper) => (
-                <Paper key={paper.title} paper={paper} />
-              ))}
-            </ol>
-          </Section>
-
           <Section id="projects" title={ui.sections.projects}>
             <ol className="papers">
               {projects.map((p) => (
                 <li key={p.title} className="paper">
                   <span className="venue-tag">[{p.tag}]</span>{' '}
-                  <a className="project-title" href={p.page}><strong>{p.title}</strong></a>.{' '}
-                  {p.page && <a className="paper-link" href={p.page}>[{ui.details}]</a>}
-                  {p.url && (
-                    <a className="paper-link" href={p.url} target="_blank" rel="noreferrer">
-                      [{p.url.replace(/^https?:\/\//, '')}]
-                    </a>
-                  )}
-                  {p.repo && (
-                    <a className="paper-link" href={p.repo} target="_blank" rel="noreferrer">
-                      [{ui.repo}]
-                    </a>
-                  )}
-                  <div className="project-text">{p.text}</div>
+                  {p.page ? <a className="project-title" href={p.page}><strong>{p.title}</strong></a> : <strong>{p.title}</strong>}.
+                  <div className="project-text">
+                    {p.text} <ProjectMenu project={p} />
+                  </div>
                 </li>
+              ))}
+            </ol>
+          </Section>
+
+          <Section id="research" title={ui.sections.research}>
+            <ol className="papers">
+              {research.map((paper) => (
+                <Paper key={paper.title} paper={paper} />
               ))}
             </ol>
           </Section>

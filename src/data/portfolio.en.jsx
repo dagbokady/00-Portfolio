@@ -73,10 +73,10 @@ export const projects = [
     page: '/projets/codeval',
     text: (
       <>
-        Teachers create exams, students write code in a controlled environment, and a worker grades it
-        by running the code (C, pseudo-code transpiled to Python) in an <strong>isolated sandbox</strong>{' '}
-        against test suites. Designed, built and deployed <strong>on my own</strong>, end to end. The
-        subject of my research.
+        An online programming exam platform: the teacher sets the exam, students write their code
+        directly on the platform, and their work is{' '}
+        <strong>graded automatically</strong>. Designed, built and deployed{' '}
+        <strong>on my own</strong>, it is also the subject of my research work.
       </>
     ),
   },
@@ -88,9 +88,9 @@ export const projects = [
     page: '/projets/esaticshare',
     text: (
       <>
-        Students share course material, assignments and opportunities, with a{' '}
-        <strong>role and permission system</strong> for uploading, moderation and access, and work on
-        application security (authentication, file validation).
+        The ESATIC students' platform: courses, past exam papers, assignments, timetable, elections
+        and internship offers <strong>in one place</strong>. A project I{' '}
+        <strong>started and led</strong>, carried out with a small team of students.
       </>
     ),
   },
@@ -102,10 +102,9 @@ export const projects = [
     page: '/projets/cantine-vatel',
     text: (
       <>
-        Hackathon project: a single platform for school canteens from primary to high school. Meals
-        built from ingredients with <strong>automatic allergen detection</strong>, portions paid pro
-        rata, serving waves and seating plan, and a single-use{' '}
-        <strong>Ed25519-signed QR ticket</strong>. Food waste tracked per plate.
+        A whole school canteen, from primary to high school: students choose their dish and portion
+        in advance, <strong>their allergies are taken into account automatically</strong>, and they
+        are served at the counter with a QR ticket, with no queue. Built <strong>on my own</strong> during a hackathon.
       </>
     ),
   },
@@ -116,10 +115,22 @@ export const projects = [
     page: '/projets/finanza',
     text: (
       <>
-        A personal app, installable on a phone, to track money{' '}
-        <strong>pocket by pocket</strong> (cash, mobile money, bank) and earmark part of it for
-        savings <strong>vaults</strong> without moving it. Envelope budgeting, 6-month projections
-        and a monthly health score.
+        A personal app to track money wherever it is (cash, mobile money, bank) and{' '}
+        <strong>set it aside for goals without moving it</strong>. Monthly budget, projections and a
+        monthly review. Designed and built <strong>on my own</strong>, for my own use.
+      </>
+    ),
+  },
+  {
+    tag: 'Client',
+    title: "Mc.Johnson & Partners · Showcase website for an architecture firm",
+    url: 'https://mc-johnson-partners.com',
+    text: (
+      <>
+        Showcase website for an architecture, urban planning and real estate investment advisory
+        firm in Abidjan: the firm, its team and its{' '}
+        <strong>projects in pictures</strong>, one by one. Built{' '}
+        <strong>for a client</strong>, Dr Johnson Eps KOUASSI Grâce, and put online.
       </>
     ),
   },
@@ -221,11 +232,15 @@ export const references = [
 ]
 
 export const ui = {
+  view: 'See more',
+  more: 'More about the project',
+  site: 'Project website',
+  skip: 'Skip to content',
   lang: 'en',
   nav: [
     { id: 'about', label: 'About' },
-    { id: 'research', label: 'Research' },
     { id: 'projects', label: 'Projects' },
+    { id: 'research', label: 'Research' },
     { id: 'experience', label: 'Background' },
   ],
   home: 'Home',
