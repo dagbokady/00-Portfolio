@@ -53,11 +53,10 @@ export const about = {
 
 export const research = [
   {
-    tag: 'Recherche',
     authors: 'Christ-Phanuel DAGBO',
     title:
       "Montée en charge de la plateforme de correction automatique CodEval : étude de quatre architectures de traitement et proposition d'une architecture fondée sur une file de tâches persistante en base de données",
-    venue: 'Travail de recherche, ESATIC',
+    venue: 'ESATIC',
     year: '2026',
     page: '/recherche/codeval',
     links: [{ label: 'lire la recherche', href: '/recherche/codeval' }],

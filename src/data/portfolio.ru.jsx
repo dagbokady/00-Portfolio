@@ -54,11 +54,10 @@ export const about = {
 
 export const research = [
   {
-    tag: 'Исследование',
     authors: 'Christ-Phanuel DAGBO',
     title:
       'Масштабирование платформы автоматической проверки CodEval: сравнение четырёх архитектур обработки и предложение архитектуры на основе персистентной очереди задач в базе данных',
-    venue: 'Научная работа, ESATIC',
+    venue: 'ESATIC',
     year: '2026',
     page: '/recherche/codeval',
     links: [{ label: 'читать исследование (на французском)', href: '/recherche/codeval' }],

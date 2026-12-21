@@ -4,7 +4,6 @@
   --line: #e8e8e8;
   --link: #1e4fa8;
   --venue: #a3141b;
-  --conf: #237a3b;
   --nav: #5a6270;
   --bg: #fff;
 }
@@ -309,7 +308,6 @@ body { top: 0 !important; }
 a.paper-title { color: inherit; }
 a.paper-title:hover { color: var(--link); }
 .paper-title { font-style: italic; text-decoration: underline; text-decoration-color: #999; text-underline-offset: 3px; }
-.venue { color: var(--conf); }
 .paper-link { color: var(--link); margin-right: 4px; }
 .as-button {
   background: none;

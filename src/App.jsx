@@ -363,15 +363,15 @@ function external(href) {
   return href.startsWith('/') ? {} : { target: '_blank', rel: 'noreferrer' }
 }
 
+// Titre, lieu et année, auteurs, puis le lien vers la recherche
 function Paper({ paper }) {
   return (
     <li className="paper">
-      <span className="venue-tag">[{paper.tag}]</span> <strong>{paper.authors}</strong>.{' '}
       <a className="paper-title" href={paper.page}>{paper.title}</a>.{' '}
-      <span className="venue">{paper.venue}</span>, {paper.year}.{' '}
+      {paper.venue}, {paper.year}. <strong>{paper.authors}</strong>.{' '}
       {paper.links.map((link) => (
         <a key={link.href} className="paper-link" href={link.href} {...external(link.href)}>
-          [{link.label}]
+          {link.label}
         </a>
       ))}
     </li>

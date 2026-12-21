@@ -52,11 +52,10 @@ export const about = {
 
 export const research = [
   {
-    tag: '研究',
     authors: 'Christ-Phanuel DAGBO',
     title:
       '自动评测平台 CodEval 的扩展：四种处理架构的比较研究，以及基于数据库持久化任务队列的架构方案',
-    venue: '研究论文，ESATIC',
+    venue: 'ESATIC',
     year: '2026',
     page: '/recherche/codeval',
     links: [{ label: '阅读论文（法语）', href: '/recherche/codeval' }],

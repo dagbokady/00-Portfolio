@@ -54,11 +54,10 @@ export const about = {
 
 export const research = [
   {
-    tag: 'Research',
     authors: 'Christ-Phanuel DAGBO',
     title:
       'Scaling the CodEval automated grading platform: a study of four processing architectures and a proposed architecture built on a persistent database-backed task queue',
-    venue: 'Research work, ESATIC',
+    venue: 'ESATIC',
     year: '2026',
     page: '/recherche/codeval',
     links: [{ label: 'read the research (French)', href: '/recherche/codeval' }],

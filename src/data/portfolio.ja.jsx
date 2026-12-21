@@ -53,11 +53,10 @@ export const about = {
 
 export const research = [
   {
-    tag: '研究',
     authors: 'Christ-Phanuel DAGBO',
     title:
       '自動採点プラットフォーム CodEval のスケーラビリティ：4つの処理アーキテクチャの比較と、データベース上の永続タスクキューに基づくアーキテクチャの提案',
-    venue: '研究論文、ESATIC',
+    venue: 'ESATIC',
     year: '2026',
     page: '/recherche/codeval',
     links: [{ label: '論文を読む（フランス語）', href: '/recherche/codeval' }],
