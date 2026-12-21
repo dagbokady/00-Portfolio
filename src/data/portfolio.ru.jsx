@@ -72,7 +72,6 @@ export const projects = [
     url: 'https://codeval.space',
     repo: 'https://github.com/dagbokady/codevalpublic',
     page: '/projets/codeval',
-    stack: 'FastAPI, PostgreSQL, Docker, React',
     text: (
       <>
         Преподаватели создают экзамены, студенты пишут код в контролируемой среде, а воркер проверяет его,
@@ -84,11 +83,24 @@ export const projects = [
   },
   {
     tag: 'Web',
+    title: 'EsaticShare · Платформа обмена учебными материалами',
+    url: 'https://esaticshare.vercel.app',
+    repo: 'https://github.com/dagbokady/esaticshare',
+    page: '/projets/esaticshare',
+    text: (
+      <>
+        Студенты делятся конспектами, заданиями и предложениями о стажировках. <strong>Система ролей и
+        прав</strong> для загрузки, модерации и доступа, а также работа над безопасностью приложения
+        (аутентификация, проверка файлов).
+      </>
+    ),
+  },
+  {
+    tag: 'Web',
     title: 'Cantine Vatel · Управление школьной столовой',
     url: 'https://cantine-vatel-ten.vercel.app',
     repo: 'https://github.com/dagbokady/cantine-vatel',
     page: '/projets/cantine-vatel',
-    stack: 'FastAPI, SQLAlchemy, PostgreSQL, Alembic, React, Tailwind CSS',
     text: (
       <>
         Проект хакатона: единая платформа для школьной столовой от начальной до старшей школы. Блюда
@@ -99,17 +111,16 @@ export const projects = [
     ),
   },
   {
-    tag: 'Web',
-    title: 'EsaticShare · Платформа обмена учебными материалами',
-    url: 'https://esaticshare.vercel.app',
-    repo: 'https://github.com/dagbokady/esaticshare',
-    page: '/projets/esaticshare',
-    stack: 'FastAPI, SQLAlchemy, PostgreSQL, JWT, React, Vite',
+    tag: 'Личный',
+    title: 'Finanza · Приложение для личного бюджета (PWA)',
+    repo: 'https://github.com/dagbokady/coffre',
+    page: '/projets/finanza',
     text: (
       <>
-        Студенты делятся конспектами, заданиями и предложениями о стажировках. <strong>Система ролей и
-        прав</strong> для загрузки, модерации и доступа, а также работа над безопасностью приложения
-        (аутентификация, проверка файлов).
+        Личное приложение, устанавливаемое на телефон: учёт денег{' '}
+        <strong>по «карманам»</strong> (наличные, мобильные деньги, банк) и резервирование части
+        средств под <strong>«сейфы»</strong> накоплений без их перемещения. Бюджет по конвертам,
+        прогноз на 6 месяцев и ежемесячная оценка финансового здоровья.
       </>
     ),
   },

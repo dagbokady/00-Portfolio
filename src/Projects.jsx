@@ -22,11 +22,14 @@ const SITE_ICON = (
 function ProjectLinks({ site, repo }) {
   return (
     <div className="p-links">
-      <a className="download-button" href={site} target="_blank" rel="noreferrer">
-        {SITE_ICON}
-        Voir le projet
-      </a>
-      <a className="download-button secondary" href={repo} target="_blank" rel="noreferrer">
+      {/* Un projet sans démo en ligne n'affiche que son dépôt */}
+      {site && (
+        <a className="download-button" href={site} target="_blank" rel="noreferrer">
+          {SITE_ICON}
+          Voir le projet
+        </a>
+      )}
+      <a className={site ? 'download-button secondary' : 'download-button'} href={repo} target="_blank" rel="noreferrer">
         {GITHUB_ICON}
         Dépôt public
       </a>
@@ -714,6 +717,123 @@ export function CantineVatel() {
       </section>
 
       <References items={CANTINE_REFS} />
+    </ProjectPage>
+  )
+}
+
+const FINANZA_IMG = '/files/projets/coffre'
+
+const FINANZA_REFS = [
+  { text: <>MDN, applications web progressives (manifeste et Service Worker).</>, href: 'https://developer.mozilla.org/fr/docs/Web/Progressive_web_apps' },
+  { text: <>FastAPI, documentation.</>, href: 'https://fastapi.tiangolo.com/' },
+  { text: <>SQLAlchemy 2.0, documentation.</>, href: 'https://docs.sqlalchemy.org/en/20/' },
+  { text: <>Vite PWA, documentation du plugin (Workbox, mise à jour automatique).</>, href: 'https://vite-pwa-org.netlify.app/' },
+]
+
+export function Finanza() {
+  return (
+    <ProjectPage
+      title="Finanza"
+      kicker="PWA · Projet personnel · Finances personnelles"
+      tagline="Gérer son argent poche par poche : savoir où il se trouve réellement, et à quoi il est destiné."
+      repo="https://github.com/dagbokady/coffre"
+      publicSource
+    >
+      <section>
+        <h2>En bref</h2>
+        <Table
+          rows={[
+            ['Point', 'Détail'],
+            ['Problème', 'L\'argent est éparpillé entre le cash, le mobile money et la banque. On sait ce qu\'on a, mais pas combien on peut dépenser sans toucher à ce qu\'on met de côté.'],
+            ['Solution', 'Une PWA qui sépare la réalité (où est l\'argent) de la projection (à quoi il sert), avec des objectifs d\'épargne qui ne déplacent pas l\'argent.'],
+            ['Utilisateur', 'Moi : application personnelle, installée sur mon téléphone depuis le navigateur, sans passer par un store.'],
+            ['Démo', 'Pas de démo en ligne : l\'instance contient mes vraies finances. Les captures ci-dessous viennent d\'une base de démonstration (trois mois d\'opérations fictives).'],
+            ['Période', 'Décembre 2026'],
+          ]}
+        />
+      </section>
+
+      <section>
+        <h2>Deux notions : poches et coffres</h2>
+        <ul>
+          <li><strong>Poches</strong> : les endroits réels où se trouve l'argent (cash, Orange Money, Wave, compte bancaire, investissement).</li>
+          <li><strong>Coffres</strong> : des objectifs (maison, voiture, fonds d'urgence). Une partie de l'argent d'une poche y est <strong>fléchée</strong>, sans être déplacée.</li>
+        </ul>
+        <p>
+          La <strong>part libre</strong> d'une poche est son solde moins ce qui est fléché vers les
+          coffres. Si une dépense dépasse cette part libre, la saisie prévient qu'on entame un coffre.
+        </p>
+        <div className="p-phones">
+          <Picture src={`${FINANZA_IMG}/accueil.webp`} alt="Accueil : patrimoine, mois en cours et poches" caption="Accueil" />
+          <Picture src={`${FINANZA_IMG}/coffres.webp`} alt="Coffres : progression et statut de chaque objectif" caption="Coffres" />
+          <Picture src={`${FINANZA_IMG}/coffre-detail.webp`} alt="Détail d'un coffre : plan, rythme réel et date estimée" caption="Détail d'un coffre" />
+        </div>
+      </section>
+
+      <section>
+        <h2>Fonctionnalités</h2>
+        <ul>
+          <li><strong>Saisie rapide</strong> : type, montant, catégorie, poche, puis Enregistrer. La dernière poche et la dernière catégorie sont présélectionnées, et les montants acceptent <code>15000</code>, <code>15k</code> ou <code>1,5m</code>.</li>
+          <li><strong>Transactions</strong> : répartition des dépenses par catégorie, filtres par poche et par catégorie, liste groupée par jour.</li>
+          <li><strong>Budget</strong> : enveloppes du mois avec jauges vert, orange, rouge, comparées au rythme du mois écoulé.</li>
+          <li><strong>Projections</strong> : trois scénarios (comme maintenant, −10 %, −20 % de dépenses) à 1, 3 et 6 mois, et leur effet sur chaque coffre.</li>
+          <li><strong>Profil</strong> : récap mensuel avec un score de santé sur 100, gestion des poches et des catégories, export CSV et JSON.</li>
+          <li><strong>Masquage des montants</strong> d'un geste, pour ouvrir l'app en public.</li>
+        </ul>
+        <div className="p-phones">
+          <Picture src={`${FINANZA_IMG}/saisie.webp`} alt="Saisie rapide d'une dépense" caption="Saisie rapide" />
+          <Picture src={`${FINANZA_IMG}/transactions.webp`} alt="Transactions : dépenses par catégorie" caption="Transactions" />
+          <Picture src={`${FINANZA_IMG}/budget.webp`} alt="Budget : enveloppes du mois" caption="Budget" />
+          <Picture src={`${FINANZA_IMG}/projections.webp`} alt="Projections à 1, 3 et 6 mois" caption="Projections" />
+          <Picture src={`${FINANZA_IMG}/profil.webp`} alt="Profil : score de santé et mois précédents" caption="Score de santé" />
+        </div>
+      </section>
+
+      <section>
+        <h2>Règles de calcul</h2>
+        <Table
+          rows={[
+            ['Règle', 'Détail'],
+            ['Solde d\'une poche', 'Solde initial + entrées − dépenses ± transferts. Un transfert (retrait Orange Money vers le cash, par exemple) ne compte ni en revenu ni en dépense.'],
+            ['Ajustement', 'Saisir le solde réel crée une transaction d\'ajustement : l\'historique reste juste.'],
+            ['Statut d\'un coffre', 'Montant fléché comparé au plan mensuel multiplié par les mois écoulés, avec une tolérance d\'un quart de mensualité.'],
+            ['Date estimée', 'Rythme réel des 3 derniers mois, ou à défaut le plan mensuel.'],
+            ['Projections', 'Moyenne des 3 derniers mois complets ; l\'épargne de chaque scénario est répartie entre les coffres au prorata de leur plan.'],
+            ['Score de santé', '60 points pour le taux d\'épargne (plein à 30 %), 20 pour les enveloppes respectées, 20 pour les coffres dans les temps.'],
+          ]}
+        />
+        <p>Tous les montants sont des entiers en FCFA : aucun arrondi de virgule flottante.</p>
+      </section>
+
+      <section>
+        <h2>Architecture</h2>
+        <p>
+          Un seul service : <strong>FastAPI</strong> <Cite n={2} /> sert à la fois l'API REST et la
+          PWA construite <Cite n={1} />. Les calculs (soldes, coffres, budget, projections, score)
+          sont regroupés dans un module à part, séparé des routes, et testés avec pytest. L'accès
+          est protégé par un code secret demandé au premier lancement, puis gardé sur le téléphone.
+        </p>
+        <p>
+          La base est <strong>PostgreSQL</strong> en production et SQLite en local, via
+          SQLAlchemy <Cite n={3} />. Le service worker <Cite n={4} /> met l'interface en cache et
+          interroge l'API en priorité réseau : l'app s'ouvre même avec une connexion lente.
+        </p>
+      </section>
+
+      <section>
+        <h2>Stack technique</h2>
+        <Table
+          rows={[
+            ['Couche', 'Technologies'],
+            ['Frontend', 'React 19, TypeScript, Vite, React Router 7, vite-plugin-pwa'],
+            ['Backend', 'Python 3.12, FastAPI, SQLAlchemy 2, Pydantic 2, pytest'],
+            ['Données', 'PostgreSQL (Neon), SQLite en local'],
+            ['Déploiement', 'Docker, Render'],
+          ]}
+        />
+      </section>
+
+      <References items={FINANZA_REFS} />
     </ProjectPage>
   )
 }

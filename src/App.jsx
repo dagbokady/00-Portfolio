@@ -19,6 +19,7 @@ const Research = lazy(() => import('./Research.jsx'))
 const CodEval = lazy(() => import('./Projects.jsx').then((m) => ({ default: m.CodEval })))
 const EsaticShare = lazy(() => import('./Projects.jsx').then((m) => ({ default: m.EsaticShare })))
 const CantineVatel = lazy(() => import('./Projects.jsx').then((m) => ({ default: m.CantineVatel })))
+const Finanza = lazy(() => import('./Projects.jsx').then((m) => ({ default: m.Finanza })))
 
 // Langues proposées : français, anglais, japonais, chinois et russe sont de vraies pages
 // (/, /en, /ja, /zh, /ru) ; espagnol et allemand sont traduits depuis le français par Google Traduction
@@ -427,7 +428,6 @@ function Home() {
                       [{ui.repo}]
                     </a>
                   )}
-                  {p.stack && <div className="stack">{p.stack}</div>}
                   <div className="project-text">{p.text}</div>
                 </li>
               ))}
@@ -442,7 +442,7 @@ function Home() {
                   <span className="date-label">{e.date}</span>
                   <div className="experience-row">
                     <div className="experience-text">
-                      <em>{e.title}</em>, {e.org}. {e.text}
+                      <strong>{e.title}</strong>, {e.org}. {e.text}
                     </div>
                     {e.logo && (
                       <div className="experience-logo">
@@ -502,6 +502,7 @@ const PAGES = {
   '/projets/codeval': CodEval,
   '/projets/esaticshare': EsaticShare,
   '/projets/cantine-vatel': CantineVatel,
+  '/projets/finanza': Finanza,
 }
 
 function App() {

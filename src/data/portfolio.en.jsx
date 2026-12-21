@@ -72,7 +72,6 @@ export const projects = [
     url: 'https://codeval.space',
     repo: 'https://github.com/dagbokady/codevalpublic',
     page: '/projets/codeval',
-    stack: 'FastAPI, PostgreSQL, Docker, React',
     text: (
       <>
         Teachers create exams, students write code in a controlled environment, and a worker grades it
@@ -84,11 +83,24 @@ export const projects = [
   },
   {
     tag: 'Web',
+    title: 'EsaticShare · Academic resource sharing platform',
+    url: 'https://esaticshare.vercel.app',
+    repo: 'https://github.com/dagbokady/esaticshare',
+    page: '/projets/esaticshare',
+    text: (
+      <>
+        Students share course material, assignments and opportunities, with a{' '}
+        <strong>role and permission system</strong> for uploading, moderation and access, and work on
+        application security (authentication, file validation).
+      </>
+    ),
+  },
+  {
+    tag: 'Web',
     title: 'Cantine Vatel · School canteen management',
     url: 'https://cantine-vatel-ten.vercel.app',
     repo: 'https://github.com/dagbokady/cantine-vatel',
     page: '/projets/cantine-vatel',
-    stack: 'FastAPI, SQLAlchemy, PostgreSQL, Alembic, React, Tailwind CSS',
     text: (
       <>
         Hackathon project: a single platform for school canteens from primary to high school. Meals
@@ -99,17 +111,16 @@ export const projects = [
     ),
   },
   {
-    tag: 'Web',
-    title: 'EsaticShare · Academic resource sharing platform',
-    url: 'https://esaticshare.vercel.app',
-    repo: 'https://github.com/dagbokady/esaticshare',
-    page: '/projets/esaticshare',
-    stack: 'FastAPI, SQLAlchemy, PostgreSQL, JWT, React, Vite',
+    tag: 'Personal',
+    title: 'Finanza · Personal budgeting app (PWA)',
+    repo: 'https://github.com/dagbokady/coffre',
+    page: '/projets/finanza',
     text: (
       <>
-        Students share course material, assignments and opportunities, with a{' '}
-        <strong>role and permission system</strong> for uploading, moderation and access, and work on
-        application security (authentication, file validation).
+        A personal app, installable on a phone, to track money{' '}
+        <strong>pocket by pocket</strong> (cash, mobile money, bank) and earmark part of it for
+        savings <strong>vaults</strong> without moving it. Envelope budgeting, 6-month projections
+        and a monthly health score.
       </>
     ),
   },

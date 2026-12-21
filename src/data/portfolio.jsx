@@ -71,7 +71,6 @@ export const projects = [
     url: 'https://codeval.space',
     repo: 'https://github.com/dagbokady/codevalpublic',
     page: '/projets/codeval',
-    stack: 'FastAPI, PostgreSQL, Docker, React',
     text: (
       <>
         Les enseignants créent des évaluations, les étudiants composent dans un environnement
@@ -83,11 +82,24 @@ export const projects = [
   },
   {
     tag: 'Web',
+    title: 'EsaticShare · Plateforme de ressources académiques',
+    url: 'https://esaticshare.vercel.app',
+    repo: 'https://github.com/dagbokady/esaticshare',
+    page: '/projets/esaticshare',
+    text: (
+      <>
+        Partage de documents de cours, devoirs et opportunités entre étudiants, avec un{' '}
+        <strong>système de rôles et de permissions</strong> pour le dépôt, la modération et l'accès,
+        et un travail sur la sécurité applicative (authentification, validation des fichiers).
+      </>
+    ),
+  },
+  {
+    tag: 'Web',
     title: 'Cantine Vatel · Gestion de cantine scolaire',
     url: 'https://cantine-vatel-ten.vercel.app',
     repo: 'https://github.com/dagbokady/cantine-vatel',
     page: '/projets/cantine-vatel',
-    stack: 'FastAPI, SQLAlchemy, PostgreSQL, Alembic, React, Tailwind CSS',
     text: (
       <>
         Projet de hackathon : une plateforme unique pour la cantine du primaire au lycée. Plats
@@ -98,17 +110,16 @@ export const projects = [
     ),
   },
   {
-    tag: 'Web',
-    title: 'EsaticShare · Plateforme de ressources académiques',
-    url: 'https://esaticshare.vercel.app',
-    repo: 'https://github.com/dagbokady/esaticshare',
-    page: '/projets/esaticshare',
-    stack: 'FastAPI, SQLAlchemy, PostgreSQL, JWT, React, Vite',
+    tag: 'Projet perso',
+    title: 'Finanza · Gestion de budget personnelle (PWA)',
+    repo: 'https://github.com/dagbokady/coffre',
+    page: '/projets/finanza',
     text: (
       <>
-        Partage de documents de cours, devoirs et opportunités entre étudiants, avec un{' '}
-        <strong>système de rôles et de permissions</strong> pour le dépôt, la modération et l'accès,
-        et un travail sur la sécurité applicative (authentification, validation des fichiers).
+        Application personnelle installable sur téléphone pour suivre son argent{' '}
+        <strong>poche par poche</strong> (cash, mobile money, banque) et flécher une partie vers
+        des <strong>coffres</strong> d'épargne sans la déplacer. Budget par enveloppes, projections à
+        6 mois et score de santé mensuel.
       </>
     ),
   },

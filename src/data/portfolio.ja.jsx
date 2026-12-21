@@ -71,7 +71,6 @@ export const projects = [
     url: 'https://codeval.space',
     repo: 'https://github.com/dagbokady/codevalpublic',
     page: '/projets/codeval',
-    stack: 'FastAPI, PostgreSQL, Docker, React',
     text: (
       <>
         教員が試験を作成し、学生は管理された環境でコードを書きます。ワーカーがコード（C 言語、Python
@@ -82,11 +81,24 @@ export const projects = [
   },
   {
     tag: 'Web',
+    title: 'EsaticShare · 学習リソース共有プラットフォーム',
+    url: 'https://esaticshare.vercel.app',
+    repo: 'https://github.com/dagbokady/esaticshare',
+    page: '/projets/esaticshare',
+    text: (
+      <>
+        学生同士で講義資料、課題、インターンシップ情報を共有。投稿・モデレーション・閲覧のための
+        <strong>ロールと権限の仕組み</strong>を備え、アプリケーションのセキュリティ（認証、ファイル検証）にも
+        取り組みました。
+      </>
+    ),
+  },
+  {
+    tag: 'Web',
     title: 'Cantine Vatel · 学校給食管理システム',
     url: 'https://cantine-vatel-ten.vercel.app',
     repo: 'https://github.com/dagbokady/cantine-vatel',
     page: '/projets/cantine-vatel',
-    stack: 'FastAPI, SQLAlchemy, PostgreSQL, Alembic, React, Tailwind CSS',
     text: (
       <>
         ハッカソンで開発した、小学校から高校までの給食を一元管理するプラットフォーム。食材から献立を組み立て
@@ -96,17 +108,15 @@ export const projects = [
     ),
   },
   {
-    tag: 'Web',
-    title: 'EsaticShare · 学習リソース共有プラットフォーム',
-    url: 'https://esaticshare.vercel.app',
-    repo: 'https://github.com/dagbokady/esaticshare',
-    page: '/projets/esaticshare',
-    stack: 'FastAPI, SQLAlchemy, PostgreSQL, JWT, React, Vite',
+    tag: '個人',
+    title: 'Finanza · 個人向け家計管理アプリ（PWA）',
+    repo: 'https://github.com/dagbokady/coffre',
+    page: '/projets/finanza',
     text: (
       <>
-        学生同士で講義資料、課題、インターンシップ情報を共有。投稿・モデレーション・閲覧のための
-        <strong>ロールと権限の仕組み</strong>を備え、アプリケーションのセキュリティ（認証、ファイル検証）にも
-        取り組みました。
+        スマートフォンにインストールできる個人用アプリ。現金・モバイルマネー・銀行など
+        <strong>「ポケット」ごと</strong>にお金を管理し、移動させずに一部を貯蓄目標の<strong>「金庫」</strong>に
+        割り当てます。封筒式の予算、6か月先の見通し、毎月の健全度スコア。
       </>
     ),
   },

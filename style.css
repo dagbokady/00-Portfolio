@@ -15,7 +15,7 @@ body {
   margin: 0;
   background: var(--bg);
   color: var(--ink);
-  font-family: 'Source Sans 3', 'Source Sans Pro', -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif;
+  font-family: 'Times New Roman', Times, 'Liberation Serif', serif;
   font-size: 13.16px;
   line-height: 1.5;
 }
@@ -151,7 +151,7 @@ body { top: 0 !important; }
   max-height: calc(100vh - 92px);
   overflow-y: auto;
   scrollbar-width: none;
-  font-family: 'Lora', Georgia, serif;
+  font-family: 'Times New Roman', Times, 'Liberation Serif', serif;
 }
 .sidebar::-webkit-scrollbar { display: none; }
 /* La photo est placée dans l'ouverture du cadre doré (centre et diamètre mesurés sur l'image) */
@@ -337,7 +337,6 @@ a.paper-title:hover { color: var(--link); }
 }
 .abstract p { margin: 0 0 8px; }
 .abstract ul { margin: 0; padding-left: 20px; }
-.stack { color: var(--muted); }
 .project-text { color: #444; margin-top: 4px; }
 
 /* Actualités et parcours */
@@ -390,7 +389,7 @@ a.paper-title:hover { color: var(--link); }
 .back-link:hover { text-decoration: underline; }
 .r-header { margin-bottom: 32px; }
 .r-kicker { color: var(--venue); font-weight: 700; font-size: 12.29px; letter-spacing: .3px; margin-bottom: 8px; }
-.r-header h1 { font-family: 'Lora', Georgia, serif; font-size: 28.08px; line-height: 1.25; margin: 0 0 12px; color: #222; }
+.r-header h1 { font-family: 'Times New Roman', Times, 'Liberation Serif', serif; font-size: 28.08px; line-height: 1.25; margin: 0 0 12px; color: #222; }
 .r-subtitle { font-size: 15.79px; color: var(--muted); font-style: italic; text-align: left !important; }
 .r-author { color: #444; }
 .r-toc {
@@ -444,7 +443,7 @@ a.paper-title:hover { color: var(--link); }
   padding: 10px 14px;
   background: #f7f8fa;
   border-radius: 6px;
-  font-family: 'Lora', Georgia, serif;
+  font-family: 'Times New Roman', Times, 'Liberation Serif', serif;
   font-size: 14.04px;
   text-align: center;
   overflow-x: auto;
@@ -509,7 +508,7 @@ a.paper-title:hover { color: var(--link); }
 /* Mémoire de recherche : mise en page d'article scientifique */
 .paper-style .r-header, .paper-style .r-header p { text-align: center !important; }
 .paper-style .r-header h1 { font-family: inherit; font-size: 30px; }
-.paper-style { font-family: 'Libertinus Serif', 'Lora', Georgia, serif; font-size: 16.5px; line-height: 1.5; }
+.paper-style { font-family: 'Times New Roman', Times, 'Liberation Serif', serif; font-size: 16.5px; line-height: 1.5; }
 .paper-style :is(h2, h3, h4) { font-family: inherit; font-weight: 700; }
 .paper-style h2 { font-size: 23px; }
 .paper-style h3 { font-size: 19px; }
@@ -522,7 +521,7 @@ a.paper-title:hover { color: var(--link); }
 .dg figcaption {
   font-family: inherit; font-style: normal; font-weight: 700; color: #222; font-size: 15px;
 }
-.paper-style .r-table table { font-family: 'Source Sans 3', -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif; }
+.paper-style .r-table table { font-family: 'Times New Roman', Times, 'Liberation Serif', serif; }
 .paper-style .r-toc, .paper-style .r-note, .paper-style .r-details { font-size: 15.5px; }
 
 /* Très grand écran : le mémoire passe sur deux colonnes, comme un article imprimé.
@@ -587,8 +586,8 @@ a.paper-title:hover { color: var(--link); }
 .dg-frame { background: var(--dg-bg); border-radius: 10px; padding: 20px; overflow-x: auto; }
 .dg svg { display: block; width: 100%; height: auto; overflow: visible; }
 .dg figcaption { margin-top: 8px; font-family: var(--dg-mono); font-size: 11.41px; color: var(--muted); text-align: center; }
-.dg-title { font: 600 15px 'Source Sans 3', -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif; fill: #262626; }
-.dg-head { font: 600 13px 'Source Sans 3', -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif; fill: #262626; }
+.dg-title { font: 600 15px 'Times New Roman', Times, 'Liberation Serif', serif; fill: #262626; }
+.dg-head { font: 600 13px 'Times New Roman', Times, 'Liberation Serif', serif; fill: #262626; }
 .dg-sub, .dg-note, .dg-elabel, .dg-tag, .dg-num, .dg-badge, .dg-mono { font-family: var(--dg-mono); }
 .dg-sub { font-size: 11.5px; fill: #55524d; }
 .dg-mono { font-weight: 500; font-size: 14px; }

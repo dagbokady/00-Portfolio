@@ -17,8 +17,9 @@ function homeMain(t) {
         <h2>${t.projects}</h2>
         <ul>
           <li><a href="/projets/codeval">${t.codeval}</a> (FastAPI, PostgreSQL, Docker, React)</li>
-          <li><a href="/projets/cantine-vatel">${t.cantine}</a> (FastAPI, PostgreSQL, React, Tailwind CSS)</li>
           <li><a href="/projets/esaticshare">${t.esaticshare}</a> (FastAPI, PostgreSQL, JWT, React)</li>
+          <li><a href="/projets/cantine-vatel">${t.cantine}</a> (FastAPI, PostgreSQL, React, Tailwind CSS)</li>
+          <li><a href="/projets/finanza">${t.finanza}</a> (FastAPI, PostgreSQL, React, PWA)</li>
         </ul>
         <h2>${t.research}</h2>
         <p><a href="/recherche/codeval">${t.thesis}</a></p>
@@ -57,6 +58,7 @@ export const homeLanguages = [
       codeval: 'CodEval, practical programming assessment platform',
       cantine: 'Cantine Vatel, school canteen management',
       esaticshare: 'EsaticShare, academic resource sharing platform',
+      finanza: 'Finanza, personal budgeting app (PWA)',
       research: 'Research',
       thesis: 'Scaling the CodEval automated grading platform (in French)',
       experience: 'Experience',
@@ -86,6 +88,7 @@ export const homeLanguages = [
       codeval: 'CodEval · プログラミング実技評価プラットフォーム',
       cantine: 'Cantine Vatel · 学校給食管理システム',
       esaticshare: 'EsaticShare · 学習リソース共有プラットフォーム',
+      finanza: 'Finanza · 個人向け家計管理アプリ（PWA）',
       research: '研究',
       thesis: '自動採点プラットフォーム CodEval のスケーラビリティ（フランス語）',
       experience: '職歴',
@@ -115,6 +118,7 @@ export const homeLanguages = [
       codeval: 'CodEval · 编程实践考核平台',
       cantine: 'Cantine Vatel · 学校食堂管理系统',
       esaticshare: 'EsaticShare · 学习资源共享平台',
+      finanza: 'Finanza · 个人理财应用（PWA）',
       research: '研究',
       thesis: '自动评测平台 CodEval 的扩展（法语）',
       experience: '工作经历',
@@ -144,6 +148,7 @@ export const homeLanguages = [
       codeval: 'CodEval · платформа практической оценки по программированию',
       cantine: 'Cantine Vatel · управление школьной столовой',
       esaticshare: 'EsaticShare · платформа обмена учебными материалами',
+      finanza: 'Finanza · приложение для личного бюджета (PWA)',
       research: 'Исследования',
       thesis: 'Масштабирование платформы автоматической проверки CodEval (на французском)',
       experience: 'Опыт работы',
@@ -202,6 +207,17 @@ export const pages = [
     keywords:
       'EsaticShare, ESATIC, partage de cours, ressources académiques, plateforme étudiante, FastAPI, PostgreSQL, JWT, React, Christ-Phanuel DAGBO',
     image: '/files/projets/esaticshare/preview.webp',
+  },
+  {
+    path: '/projets/finanza',
+    type: 'SoftwareApplication',
+    name: 'Finanza',
+    title: 'Finanza · Application de gestion de budget personnelle (PWA) · Christ-Phanuel DAGBO',
+    description:
+      "Finanza, PWA de finances personnelles créée par Christ-Phanuel Dagbo : poches, coffres d'épargne, budget par enveloppes et projections. FastAPI, React.",
+    keywords:
+      "Finanza, gestion de budget, finances personnelles, PWA, épargne, mobile money, FCFA, FastAPI, PostgreSQL, React, TypeScript, Christ-Phanuel DAGBO",
+    image: '/files/projets/coffre/accueil.webp',
   },
 ]
 

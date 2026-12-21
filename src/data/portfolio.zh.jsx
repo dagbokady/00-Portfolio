@@ -70,7 +70,6 @@ export const projects = [
     url: 'https://codeval.space',
     repo: 'https://github.com/dagbokady/codevalpublic',
     page: '/projets/codeval',
-    stack: 'FastAPI, PostgreSQL, Docker, React',
     text: (
       <>
         教师创建考试，学生在受控环境中编写代码，后台 worker 在<strong>隔离沙箱</strong>中运行代码（C 语言，
@@ -81,11 +80,23 @@ export const projects = [
   },
   {
     tag: 'Web',
+    title: 'EsaticShare · 学习资源共享平台',
+    url: 'https://esaticshare.vercel.app',
+    repo: 'https://github.com/dagbokady/esaticshare',
+    page: '/projets/esaticshare',
+    text: (
+      <>
+        学生之间共享课程资料、作业和实习机会，配有用于上传、审核和访问的<strong>角色与权限系统</strong>，
+        并注重应用安全（身份认证、文件校验）。
+      </>
+    ),
+  },
+  {
+    tag: 'Web',
     title: 'Cantine Vatel · 学校食堂管理系统',
     url: 'https://cantine-vatel-ten.vercel.app',
     repo: 'https://github.com/dagbokady/cantine-vatel',
     page: '/projets/cantine-vatel',
-    stack: 'FastAPI, SQLAlchemy, PostgreSQL, Alembic, React, Tailwind CSS',
     text: (
       <>
         黑客马拉松项目：覆盖小学到高中的一体化食堂平台。菜品由食材组合而成并<strong>自动识别过敏原</strong>，
@@ -95,16 +106,14 @@ export const projects = [
     ),
   },
   {
-    tag: 'Web',
-    title: 'EsaticShare · 学习资源共享平台',
-    url: 'https://esaticshare.vercel.app',
-    repo: 'https://github.com/dagbokady/esaticshare',
-    page: '/projets/esaticshare',
-    stack: 'FastAPI, SQLAlchemy, PostgreSQL, JWT, React, Vite',
+    tag: '个人',
+    title: 'Finanza · 个人理财应用（PWA）',
+    repo: 'https://github.com/dagbokady/coffre',
+    page: '/projets/finanza',
     text: (
       <>
-        学生之间共享课程资料、作业和实习机会，配有用于上传、审核和访问的<strong>角色与权限系统</strong>，
-        并注重应用安全（身份认证、文件校验）。
+        可安装到手机上的个人应用：按<strong>“口袋”</strong>（现金、移动支付、银行）管理资金，
+        并在不转移资金的情况下将一部分划入储蓄目标<strong>“金库”</strong>。信封式预算、6 个月预测和每月健康评分。
       </>
     ),
   },

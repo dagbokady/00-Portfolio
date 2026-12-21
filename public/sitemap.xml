@@ -103,4 +103,13 @@
       <image:loc>https://dagbokady.com/files/projets/esaticshare/preview.webp</image:loc>
     </image:image>
   </url>
+  <url>
+    <loc>https://dagbokady.com/projets/finanza</loc>
+    <lastmod>2026-12-21</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://dagbokady.com/files/projets/coffre/accueil.webp</image:loc>
+    </image:image>
+  </url>
 </urlset>
