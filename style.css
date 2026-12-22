@@ -3,12 +3,20 @@
   --muted: #5c5c5c;
   --line: #e6e3dc;
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
-  --tab: #1c2a4a;
+  /* Site blanc ; l'or, assorti au cadre de la photo, ne sert qu'aux filets et aux liens. Tout changement de teinte se fait ici. */
+  --accent: #85600f; /* or foncé, lisible en texte sur fond blanc */
+  --accent-hover: #684a08;
+  --gold: #d4ab4b; /* or clair, pour les filets et les bordures */
+  --accent-soft: #fdfaf2; /* survol des boutons */
+  --accent-line: #e6d3a0;
+  --panel: #fff;
+  --tab: var(--accent);
   --gold-ink: #7a5a12;
-  --link: #1e4fa8;
-  --venue: #a3141b;
-  --nav: #5a6270;
+  --link: var(--accent);
+  --venue: var(--accent-hover);
+  --nav: #665f58;
   --bg: #fff;
+  color-scheme: light;
 }
 
 * { box-sizing: border-box; }
@@ -235,7 +243,7 @@ body { top: 0 !important; }
   align-items: center;
   gap: 8px;
   padding: 8px 12px;
-  border: 1px solid #d5d9e0;
+  border: 1px solid #e0d8ce;
   border-radius: 8px;
   background: #fff;
   color: var(--ink);
@@ -247,8 +255,8 @@ body { top: 0 !important; }
 }
 .cta-button:hover { border-color: var(--link); color: var(--link); transform: translateY(-1px); }
 .cta-button:active { transform: scale(.98); }
-.cta-primary { background: var(--link); border-color: var(--link); color: #fff; }
-.cta-primary:hover { background: #173f87; color: #fff; }
+.cta-primary { border-color: var(--gold); }
+.cta-primary:hover { background: var(--accent-soft); }
 .cta-button .icon { width: 16px; height: 16px; }
 .country {
   color: var(--muted);
@@ -328,14 +336,14 @@ body { top: 0 !important; }
 
 /* Contenu principal */
 .content section { margin-bottom: 64px; scroll-margin-top: 80px; }
-/* Titres de section en onglet bleu marine, posé sur un filet de la même couleur */
+/* Titres de section en texte sur fond blanc, posé sur un filet de la même couleur */
 .section-title {
   display: flex;
   margin: 0 0 24px;
   padding: 0;
   border-bottom: 2px solid transparent;
-  /* Filet sous l'onglet : marine à gauche, qui s'efface vers la droite */
-  border-image: linear-gradient(90deg, var(--tab), rgba(168, 132, 44, .45) 70%, rgba(168, 132, 44, 0)) 1;
+  /* Filet sous le titre : or à gauche, qui s'efface vers la droite */
+  border-image: linear-gradient(90deg, var(--gold), rgba(168, 132, 44, .45) 70%, rgba(168, 132, 44, 0)) 1;
   font-size: 18px;
   line-height: 28px;
   font-weight: 700;
@@ -343,10 +351,8 @@ body { top: 0 !important; }
 }
 .section-tab {
   display: inline-block;
-  padding: 4px 24px;
-  border-radius: 12px 12px 0 0;
-  /* Dégradé horizontal : marine profond vers un bleu ardoise plus clair */
-  background: linear-gradient(90deg, #121c33 0%, #2a3f6b 55%, #4d6aa0 100%);
+  padding: 4px 0;
+  color: var(--ink);
   letter-spacing: .2px;
 }
 .sub-title { font-size: 16px; line-height: 24px; margin: 32px 0 12px; color: var(--tab); }
@@ -390,7 +396,7 @@ a.paper-title:hover { color: var(--link); }
 .abstract {
   margin-top: 10px;
   padding: 14px 18px;
-  background: #f7f8fa;
+  background: var(--panel);
   border-left: 3px solid var(--venue);
   font-size: 12.87px;
 }
@@ -441,7 +447,7 @@ a.paper-title:hover { color: var(--link); }
 .research-page code {
   font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
   font-size: .88em;
-  background: #f3f4f6;
+  background: #f5f0ea;
   padding: 1px 5px;
   border-radius: 4px;
 }
@@ -453,7 +459,7 @@ a.paper-title:hover { color: var(--link); }
 .r-subtitle { font-size: 15.79px; color: var(--muted); font-style: italic; text-align: left !important; }
 .r-author { color: #444; }
 .r-toc {
-  background: #f7f8fa;
+  background: var(--panel);
   border-left: 3px solid var(--title);
   padding: 16px 20px;
   margin-bottom: 40px;
@@ -466,7 +472,7 @@ a.paper-title:hover { color: var(--link); }
   margin: 0 0 16px;
   padding: 14px 18px;
   border-left: 3px solid var(--venue);
-  background: #fbf6f6;
+  background: var(--panel);
   font-style: italic;
 }
 .r-note {
@@ -484,14 +490,15 @@ a.paper-title:hover { color: var(--link); }
 .r-table-scroll { overflow-x: auto; border: 1px solid var(--line); border-radius: 6px; }
 .r-table table { width: 100%; border-collapse: collapse; font-size: 12.29px; line-height: 1.5; }
 .r-table th, .r-table td { padding: 8px 12px; text-align: left; vertical-align: top; border-bottom: 1px solid var(--line); }
-.r-table th { background: #f3f5f9; color: #333; font-weight: 700; white-space: nowrap; }
+.r-table th { background: #f5f0ea; color: #333; font-weight: 700; white-space: nowrap; }
 .r-table tbody tr:last-child td { border-bottom: 0; }
 .r-table td:first-child { font-weight: 600; color: #333; }
 .r-code {
   margin: 0 0 16px;
   padding: 14px 16px;
-  background: #1f2430;
-  color: #e6e6e6;
+  border: 1px solid var(--line);
+  background: #fff;
+  color: var(--ink);
   border-radius: 6px;
   overflow-x: auto;
   font-size: 11.41px;
@@ -501,7 +508,8 @@ a.paper-title:hover { color: var(--link); }
 .r-formula {
   margin: 10px 0 14px;
   padding: 10px 14px;
-  background: #f7f8fa;
+  border: 1px solid var(--line);
+  background: var(--panel);
   border-radius: 6px;
   font-family: 'Times New Roman', Times, 'Liberation Serif', serif;
   font-size: 14.04px;
@@ -518,7 +526,8 @@ a.paper-title:hover { color: var(--link); }
   margin: 48px 0 16px;
   padding: 28px 20px;
   text-align: center;
-  background: #f7f8fa;
+  border: 1px solid var(--line);
+  background: var(--panel);
   border-radius: 10px;
 }
 .r-download p { text-align: center; color: #444; }
@@ -529,16 +538,16 @@ a.paper-title:hover { color: var(--link); }
   gap: 8px;
   padding: 11px 22px;
   border-radius: 999px;
-  background: var(--link);
-  color: #fff;
+  border: 1px solid var(--gold);
+  background: #fff;
+  color: var(--ink);
   font-weight: 700;
   text-decoration: none;
   transition: background .15s;
 }
-.download-button:hover { background: #163c80; }
+.download-button:hover { background: var(--accent-soft); }
 .download-button svg { width: 18px; height: 18px; }
-.download-button.secondary { background: #24292f; }
-.download-button.secondary:hover { background: #000; }
+.download-button.secondary { border-color: var(--line); }
 .p-links { display: flex; flex-wrap: wrap; gap: 10px; justify-content: inherit; }
 .r-header .p-links { margin-top: 18px; }
 .r-download .p-links { justify-content: center; }
@@ -554,7 +563,7 @@ a.paper-title:hover { color: var(--link); }
 /* Pages détaillées : titres en couleur, retrait de première ligne, listes à retrait suspendu */
 :root { --title: var(--venue); }
 .research-page h2, .research-page h3, .research-page h4 { color: var(--title); }
-.research-page h2 { border-bottom-color: #efd3d4; }
+.research-page h2 { border-bottom-color: var(--accent-line); }
 .research-page section > p { text-indent: 1.5em; }
 .research-page section > :is(h2, h3, h4) + p,
 .research-page section > p:first-child { text-indent: 0; }
@@ -619,7 +628,7 @@ a.paper-title:hover { color: var(--link); }
 .doc-nav ol { list-style: none; margin: 0; padding: 0; }
 .doc-nav li { margin: 0; }
 .doc-nav a { display: block; padding: 5px 10px; border-left: 2px solid var(--line); color: #555; text-decoration: none; }
-.doc-nav a:hover { color: var(--ink); background: #f7f8fa; }
+.doc-nav a:hover { color: var(--ink); background: var(--panel); }
 .doc-nav a.active { color: var(--title); border-left-color: var(--title); font-weight: 600; }
 .doc-nav ol ol a { padding-left: 22px; font-size: 12.29px; }
 .doc-nav-top { margin-top: 14px; border-left: 0 !important; font-size: 12.29px; color: var(--muted) !important; }
@@ -636,14 +645,14 @@ a.paper-title:hover { color: var(--link); }
 .cite:hover { text-decoration: underline; }
 .r-refs li:target { background: #fff8e6; }
 
-/* Schémas animés (style trait fin sur fond beige) */
-:root { --dg-bg: #d9d5ce; --dg-box: #e8e4dd; --dg-mono: ui-monospace, SFMono-Regular, Menlo, monospace; }
+/* Schémas animés (style trait fin sur fond blanc) */
+:root { --dg-bg: #fff; --dg-box: #fff; --dg-mono: ui-monospace, SFMono-Regular, Menlo, monospace; }
 .dg { position: relative; margin: 24px 0 28px; }
 .research-page .dg {
   width: min(1000px, calc(100vw - 32px));
   margin-left: calc(50% - min(500px, 50vw - 16px));
 }
-.dg-frame { background: var(--dg-bg); border-radius: 10px; padding: 20px; overflow-x: auto; }
+.dg-frame { border: 1px solid var(--line); background: var(--dg-bg); border-radius: 10px; padding: 20px; overflow-x: auto; }
 .dg svg { display: block; width: 100%; height: auto; overflow: visible; }
 .dg figcaption { margin-top: 8px; font-family: var(--dg-mono); font-size: 11.41px; color: var(--muted); text-align: center; }
 .dg-title { font: 600 15px 'Times New Roman', Times, 'Liberation Serif', serif; fill: #262626; }
@@ -766,10 +775,10 @@ a.paper-title:hover { color: var(--link); }
   *, *::before, *::after { transition-duration: 1ms !important; }
 }
 
-/* Bandeau de disponibilité : même dégradé marine que les onglets, accents dorés */
+/* Bandeau de disponibilité : fond blanc, accents dorés */
 .availability {
-  background: linear-gradient(90deg, #121c33 0%, #2a3f6b 55%, #4d6aa0 100%);
-  border-bottom: 1px solid #c9a855;
+  background: #fff;
+  border-bottom: 1px solid var(--accent-line);
 }
 .availability-inner {
   max-width: 1280px;
@@ -780,18 +789,15 @@ a.paper-title:hover { color: var(--link); }
   justify-content: center;
   gap: 16px;
   flex-wrap: wrap;
-  color: #f3f0e8;
+  color: var(--ink);
   font-size: 16px;
   text-align: center;
 }
-.availability strong { color: #e6c877; }
+.availability strong { color: var(--accent-hover); }
 .availability-cta { margin-top: 0; }
-/* Sur fond marine, le bouton passe en clair */
-.availability .cta-primary { background: #fff; border-color: #fff; color: var(--tab); }
-.availability .cta-primary:hover { background: #f4ecd6; border-color: #f4ecd6; color: var(--tab); }
 .side-contact { display: none; }
 @media (max-width: 860px) {
-  .availability { border-bottom: 2px solid #c9a855; }
+  .availability { border-bottom: 2px solid var(--accent-line); }
   .availability-cta { display: none; }
   .side-contact { display: inline-flex; margin-top: 18px; }
 }
@@ -801,7 +807,7 @@ a.paper-title:hover { color: var(--link); }
 
 /* Bouton « Voir » des projets et son menu */
 .project-menu { position: relative; display: inline-block; white-space: nowrap; }
-/* Lien discret en petites capitales bleu marine, souligné d'un filet doré */
+/* Lien discret en petites capitales dorées, souligné d'un filet doré */
 .view-button {
   display: inline-flex;
   align-items: center;
@@ -855,89 +861,9 @@ a.paper-title:hover { color: var(--link); }
 .view-menu a:hover { background: #f4f2ee; color: var(--link); }
 .view-ext { color: var(--muted); }
 .view-menu-right { left: auto; right: 0; }
-@media (prefers-color-scheme: dark) {
-  .view-menu { background: #1f1f1f; box-shadow: 0 8px 24px rgba(0, 0, 0, .5); }
-  .view-menu a:hover { background: #272727; }
-}
 /* Sur mobile, le menu s'ouvre sous la description, aligné à gauche, pour ne jamais sortir de l'écran */
 @media (max-width: 600px) {
   .project-text { position: relative; }
   .project-menu { position: static; }
   .view-menu { left: 0; right: auto; }
-}
-
-/* ===== Mode sombre : suit automatiquement le réglage de l'appareil (pas de bouton) ===== */
-@media (prefers-color-scheme: dark) {
-  :root {
-    color-scheme: dark;
-    --bg: #181818;
-    --surface: #1f1f1f;
-    --surface-2: #272727;
-    --ink: #ece9e2;
-    --soft: #c9c5bc;
-    --muted: #a9a59c;
-    --line: #313131;
-    --link: #8db1f0;
-    --nav: #b5b9c2;
-    --venue: #f08a8a;
-    --gold-ink: #e2c372;
-    --tab: #5f80bd;
-  }
-
-  /* Barre de navigation et sélecteur de langue */
-  .topnav { background: rgba(24, 24, 24, .94); border-bottom-color: rgba(255, 255, 255, .06); }
-  .lang-button, .lang-menu { background: var(--surface); border-color: var(--line); }
-  .lang-button:hover { border-color: #555; }
-  .lang-menu { box-shadow: 0 8px 24px rgba(0, 0, 0, .5); }
-  .lang-menu button:hover { background: var(--surface-2); }
-
-  /* Boutons */
-  .cta-button { background: var(--surface); border-color: #3a3a3a; color: var(--ink); }
-  .cta-primary, .download-button { background: #2b5ab8; border-color: #2b5ab8; color: #fff; }
-  .cta-primary:hover, .download-button:hover { background: #3466cc; color: #fff; }
-  .download-button.secondary { background: #2d333b; }
-  .download-button.secondary:hover { background: #3a414b; }
-  .skip-link { background: var(--ink); color: var(--bg); }
-
-  /* Textes gris foncé de la version claire */
-  .name, .edu-school, .date-label, .section-title, .research-page h2, .research-page h3,
-  .r-header h1, .r-table th, .r-table td:first-child, .paper-style .dg figcaption { color: var(--ink); }
-  .section-title { color: #fff; }
-  .bio, .side-links li, .side-links a, .side-languages, .side-soft-skills, .edu-item em,
-  .project-text, .research-page h4, .r-author, .r-download p, .doc-nav a { color: var(--soft); }
-  .side-links a:hover, .doc-nav a:hover { color: var(--link); }
-
-  /* Onglets de section : un marine un peu plus lumineux pour ressortir sur le fond sombre */
-  .section-tab { background: linear-gradient(90deg, #1d2c4f 0%, #33508a 55%, #5878b4 100%); }
-  .section-title { border-image: linear-gradient(90deg, #5878b4, rgba(226, 195, 114, .55) 70%, rgba(226, 195, 114, 0)) 1; }
-
-  /* Logos sur fond clair, sinon les logos sombres ou à fond blanc font des taches */
-  .school-logo, .experience-logo img, .edu-school img {
-    padding: 4px 8px;
-    border-radius: 8px;
-    background: #f4f2ee;
-  }
-  .flag { box-shadow: 0 0 0 1px rgba(255, 255, 255, .15); }
-
-  /* Frise de formation */
-  .edu-dot { background: var(--link); box-shadow: 0 0 0 3px var(--bg); }
-  .edu-track-line { background: #8a867e; }
-  .edu-track-line::after { border-right-color: #8a867e; }
-
-  /* Encadrés des pages détaillées */
-  .status { background: #3a3014; color: #f0d58a; }
-  .abstract, .r-toc, .r-formula, .r-download, .doc-nav a:hover { background: var(--surface); }
-  .research-page code { background: var(--surface-2); color: var(--ink); }
-  .r-code { background: #111317; }
-  .r-question { background: #2a1f20; }
-  .r-note { background: #2c2512; border-left-color: #c99a1a; color: #ecd9a4; }
-  .r-table th { background: var(--surface-2); }
-  .r-refs li:target { background: #2c2512; }
-  .research-page h2 { border-bottom-color: var(--line); }
-  .paper-style .research-page h2, .paper-style h2 { border-bottom-color: #4a3335; }
-  .side-links .icon { color: var(--ink); }
-  .edu-items { border-left-color: #8a867e; }
-}
-@media (prefers-color-scheme: dark) and (max-width: 860px) {
-  .side-soft-skills li { background: var(--surface); }
 }
