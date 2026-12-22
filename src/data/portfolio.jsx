@@ -40,7 +40,8 @@ export const about = {
   interests: (
     <>
       Ma recherche porte sur la{' '}
-      <strong>montée en charge des plateformes de correction automatique de programmes</strong> :
+      <strong>montée en charge des plateformes de correction automatique de programmes</strong> et sur la{' '}
+      <strong>qualité des prompts de génération de code</strong> :
     </>
   ),
   topics: [
@@ -48,10 +49,23 @@ export const about = {
     "Parallélisme et passage à l'échelle, sur un ou plusieurs serveurs",
     'Files de tâches persistantes et tolérance aux pannes',
     'Exécution de code isolée (sandbox)',
+    "Évaluation et clarification des prompts de génération de code",
   ],
 }
 
+// Du plus récent au moins récent ; `year` est l'année de début, affichée devant le titre
 export const research = [
+  {
+    authors: 'Christ-Phanuel DAGBO, Othniel Parfait YAO, Ibrahim Kalilou SOUMAHORO',
+    supervisor: "sous la supervision du Dr Johnson Eps KOUASSI Grâce",
+    title:
+      "PromptQA : conception d'un chatbot d'évaluation explicable, de clarification et de reformulation des prompts de génération de code, validation expérimentale sur Java",
+    venue: 'ESATIC',
+    year: '2026',
+    status: "en cours",
+    page: '/recherche/promptqa',
+    links: [{ label: "lire la présentation", href: '/recherche/promptqa' }],
+  },
   {
     authors: 'Christ-Phanuel DAGBO',
     title:

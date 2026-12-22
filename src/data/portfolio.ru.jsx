@@ -41,7 +41,8 @@ export const about = {
   ),
   interests: (
     <>
-      Моё исследование посвящено <strong>масштабированию платформ автоматической проверки программ</strong>:
+      Моё исследование посвящено <strong>масштабированию платформ автоматической проверки программ</strong> и{' '}
+      <strong>качеству промптов для генерации кода</strong>:
     </>
   ),
   topics: [
@@ -49,10 +50,23 @@ export const about = {
     'Параллелизм и масштабирование на одном или нескольких серверах',
     'Персистентные очереди задач и отказоустойчивость',
     'Изолированное выполнение кода (песочница)',
+    "Оценка и уточнение промптов для генерации кода",
   ],
 }
 
+// Du plus récent au moins récent ; `year` est l'année de début, affichée devant le titre
 export const research = [
+  {
+    authors: 'Christ-Phanuel DAGBO, Othniel Parfait YAO, Ibrahim Kalilou SOUMAHORO',
+    supervisor: "научный руководитель: Dr Johnson Eps KOUASSI Grâce",
+    title:
+      "PromptQA: разработка чат-бота для объяснимой оценки, уточнения и переформулирования промптов для генерации кода, с экспериментальной проверкой на Java",
+    venue: 'ESATIC',
+    year: '2026',
+    status: "в процессе",
+    page: '/recherche/promptqa',
+    links: [{ label: "читать описание (на французском)", href: '/recherche/promptqa' }],
+  },
   {
     authors: 'Christ-Phanuel DAGBO',
     title:

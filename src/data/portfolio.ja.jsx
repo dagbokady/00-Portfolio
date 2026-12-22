@@ -40,7 +40,7 @@ export const about = {
   ),
   interests: (
     <>
-      研究テーマは<strong>プログラム自動採点プラットフォームのスケーラビリティ</strong>です：
+      研究テーマは<strong>プログラム自動採点プラットフォームのスケーラビリティ</strong>と、<strong>コード生成プロンプトの品質</strong>です：
     </>
   ),
   topics: [
@@ -48,10 +48,23 @@ export const about = {
     '単一または複数サーバーでの並列処理とスケールアウト',
     '永続的なタスクキューと耐障害性',
     '隔離環境（サンドボックス）でのコード実行',
+    "コード生成プロンプトの評価と明確化",
   ],
 }
 
+// Du plus récent au moins récent ; `year` est l'année de début, affichée devant le titre
 export const research = [
+  {
+    authors: 'Christ-Phanuel DAGBO, Othniel Parfait YAO, Ibrahim Kalilou SOUMAHORO',
+    supervisor: "指導：Dr Johnson Eps KOUASSI Grâce",
+    title:
+      "PromptQA：コード生成プロンプトの説明可能な評価・明確化・書き換えを行うチャットボットの設計と、Java による実験的検証",
+    venue: 'ESATIC',
+    year: '2026',
+    status: "進行中",
+    page: '/recherche/promptqa',
+    links: [{ label: "概要を読む（フランス語）", href: '/recherche/promptqa' }],
+  },
   {
     authors: 'Christ-Phanuel DAGBO',
     title:

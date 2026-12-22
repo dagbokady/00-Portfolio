@@ -16,6 +16,7 @@ import Education from './Education.jsx'
 
 // Les pages détaillées ne sont chargées que lorsqu'on les ouvre : l'accueil reste léger
 const Research = lazy(() => import('./Research.jsx'))
+const PromptQA = lazy(() => import('./PromptQA.jsx'))
 const CodEval = lazy(() => import('./Projects.jsx').then((m) => ({ default: m.CodEval })))
 const EsaticShare = lazy(() => import('./Projects.jsx').then((m) => ({ default: m.EsaticShare })))
 const CantineVatel = lazy(() => import('./Projects.jsx').then((m) => ({ default: m.CantineVatel })))
@@ -363,12 +364,14 @@ function external(href) {
   return href.startsWith('/') ? {} : { target: '_blank', rel: 'noreferrer' }
 }
 
-// Titre, lieu et année, auteurs, puis le lien vers la recherche
+// Année de début, titre, lieu, auteurs, encadrement, puis le lien vers la recherche
 function Paper({ paper }) {
   return (
     <li className="paper">
+      <span className="venue-tag">[{paper.year}]</span>{' '}
       <a className="paper-title" href={paper.page}>{paper.title}</a>.{' '}
-      {paper.venue}, {paper.year}. <em className="paper-authors">{paper.authors}</em>.{' '}
+      {paper.venue}{paper.status && ` (${paper.status})`}.{' '}
+      <em className="paper-authors">{paper.authors}</em>{paper.supervisor && `, ${paper.supervisor}`}.{' '}
       {paper.links.map((link) => (
         <a key={link.href} className="paper-link" href={link.href} {...external(link.href)}>
           {link.label}
@@ -565,6 +568,7 @@ function Home() {
 
 // Chaque page détaillée a sa propre adresse ; vercel.json renvoie ces adresses vers index.html
 const PAGES = {
+  '/recherche/promptqa': PromptQA,
   '/recherche/codeval': Research,
   '/projets/codeval': CodEval,
   '/projets/esaticshare': EsaticShare,

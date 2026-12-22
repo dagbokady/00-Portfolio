@@ -22,7 +22,10 @@ function homeMain(t) {
           <li><a href="/projets/finanza">${t.finanza}</a> (FastAPI, PostgreSQL, React, PWA)</li>
         </ul>
         <h2>${t.research}</h2>
-        <p><a href="/recherche/codeval">${t.thesis}</a></p>
+        <ul>
+          <li>2026 · <a href="/recherche/promptqa">${t.promptqa}</a></li>
+          <li>2026 · <a href="/recherche/codeval">${t.thesis}</a></li>
+        </ul>
         <h2>${t.experience}</h2>
         <ul>
           <li>${t.sunu} (Java, Spring Boot, React, Docker)</li>
@@ -60,6 +63,7 @@ export const homeLanguages = [
       esaticshare: 'EsaticShare, academic resource sharing platform',
       finanza: 'Finanza, personal budgeting app (PWA)',
       research: 'Research',
+      promptqa: 'PromptQA, a chatbot that assesses and clarifies code generation prompts (in French)',
       thesis: 'Scaling the CodEval automated grading platform (in French)',
       experience: 'Experience',
       sunu: 'Business analyst intern and full-stack developer, SUNU GROUP / SUNU DigiTech',
@@ -90,6 +94,7 @@ export const homeLanguages = [
       esaticshare: 'EsaticShare · 学習リソース共有プラットフォーム',
       finanza: 'Finanza · 個人向け家計管理アプリ（PWA）',
       research: '研究',
+      promptqa: 'PromptQA · コード生成プロンプトを評価・明確化するチャットボット（フランス語）',
       thesis: '自動採点プラットフォーム CodEval のスケーラビリティ（フランス語）',
       experience: '職歴',
       sunu: '業務分析インターン & フルスタック開発者、SUNU GROUP / SUNU DigiTech',
@@ -120,6 +125,7 @@ export const homeLanguages = [
       esaticshare: 'EsaticShare · 学习资源共享平台',
       finanza: 'Finanza · 个人理财应用（PWA）',
       research: '研究',
+      promptqa: 'PromptQA · 评估并澄清代码生成提示词的聊天机器人（法语）',
       thesis: '自动评测平台 CodEval 的扩展（法语）',
       experience: '工作经历',
       sunu: '业务分析实习生兼全栈开发，SUNU GROUP / SUNU DigiTech',
@@ -150,6 +156,7 @@ export const homeLanguages = [
       esaticshare: 'EsaticShare · платформа обмена учебными материалами',
       finanza: 'Finanza · приложение для личного бюджета (PWA)',
       research: 'Исследования',
+      promptqa: 'PromptQA · чат-бот для оценки и уточнения промптов для генерации кода (на французском)',
       thesis: 'Масштабирование платформы автоматической проверки CodEval (на французском)',
       experience: 'Опыт работы',
       sunu: 'Стажёр бизнес-аналитик и full-stack разработчик, SUNU GROUP / SUNU DigiTech',
@@ -161,6 +168,18 @@ export const homeLanguages = [
 
 export const pages = [
   ...homeLanguages,
+  {
+    path: '/recherche/promptqa',
+    type: 'ResearchProject',
+    name: 'PromptQA',
+    title: 'PromptQA · Évaluer et clarifier les prompts de génération de code · Christ-Phanuel DAGBO',
+    description:
+      "PromptQA, recherche en cours à l'ESATIC : un chatbot qui évalue, clarifie et reformule les prompts de génération de code, avec validation sur Java.",
+    keywords:
+      'PromptQA, qualité des prompts, génération de code, LLM, clarification des exigences, reformulation de prompts, Java, génie logiciel, recherche ESATIC, Christ-Phanuel DAGBO, Othniel Parfait YAO, Ibrahim Kalilou SOUMAHORO',
+    image: '/og-image.jpg',
+    contributors: ['Othniel Parfait YAO', 'Ibrahim Kalilou SOUMAHORO'],
+  },
   {
     path: '/recherche/codeval',
     type: 'ScholarlyArticle',
@@ -248,6 +267,18 @@ function jsonLd(page) {
           datePublished: page.datePublished,
           inLanguage: 'fr',
           publisher: { '@type': 'CollegeOrUniversity', name: 'ESATIC', url: 'https://esatic.ci' },
+          image: SITE + page.image,
+          url,
+        }
+      : page.type === 'ResearchProject'
+      ? {
+          // Travail en cours : pas encore un article publié
+          '@type': 'CreativeWork',
+          name: page.name,
+          description: page.description,
+          creativeWorkStatus: 'Incomplete',
+          author: [author, ...page.contributors.map((name) => ({ '@type': 'Person', name }))],
+          inLanguage: 'fr',
           image: SITE + page.image,
           url,
         }

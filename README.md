@@ -13,7 +13,7 @@ des pages personnelles de chercheurs.
 
 - **À propos** : présentation, intérêts de recherche, contact
 - **Travaux de recherche** : publications et travaux en cours ; chaque travail a sa propre page
-  détaillée (`/recherche/codeval`), avec le PDF à télécharger en fin de page
+  détaillée (`/recherche/promptqa`, `/recherche/codeval`), avec le PDF à télécharger en fin de page
 - **Projets** : projets réalisés ; chaque projet a sa propre page détaillée (`/projets/...`), avec
   le lien vers le site et vers le dépôt public
 - **Parcours** : expériences (avec le logo de la structure), formation, compétences,

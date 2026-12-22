@@ -39,7 +39,7 @@ export const about = {
   ),
   interests: (
     <>
-      我的研究聚焦于<strong>程序自动评测平台的扩展能力</strong>：
+      我的研究聚焦于<strong>程序自动评测平台的扩展能力</strong>与<strong>代码生成提示词的质量</strong>：
     </>
   ),
   topics: [
@@ -47,10 +47,23 @@ export const about = {
     '单台或多台服务器上的并行处理与横向扩展',
     '持久化任务队列与容错',
     '隔离环境（沙箱）中的代码执行',
+    "代码生成提示词的评估与澄清",
   ],
 }
 
+// Du plus récent au moins récent ; `year` est l'année de début, affichée devant le titre
 export const research = [
+  {
+    authors: 'Christ-Phanuel DAGBO, Othniel Parfait YAO, Ibrahim Kalilou SOUMAHORO',
+    supervisor: "指导老师：Dr Johnson Eps KOUASSI Grâce",
+    title:
+      "PromptQA：面向代码生成提示词的可解释评估、澄清与改写聊天机器人的设计，并在 Java 上进行实验验证",
+    venue: 'ESATIC',
+    year: '2026',
+    status: "进行中",
+    page: '/recherche/promptqa',
+    links: [{ label: "阅读介绍（法语）", href: '/recherche/promptqa' }],
+  },
   {
     authors: 'Christ-Phanuel DAGBO',
     title:

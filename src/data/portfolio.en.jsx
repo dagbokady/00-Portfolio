@@ -41,7 +41,8 @@ export const about = {
   ),
   interests: (
     <>
-      My research focuses on <strong>scaling automated programming assessment platforms</strong>:
+      My research focuses on <strong>scaling automated programming assessment platforms</strong> and on the{' '}
+      <strong>quality of code generation prompts</strong>:
     </>
   ),
   topics: [
@@ -49,10 +50,23 @@ export const about = {
     'Parallelism and scaling, on one or several servers',
     'Persistent task queues and fault tolerance',
     'Isolated code execution (sandboxing)',
+    "Assessing and clarifying code generation prompts",
   ],
 }
 
+// Du plus récent au moins récent ; `year` est l'année de début, affichée devant le titre
 export const research = [
+  {
+    authors: 'Christ-Phanuel DAGBO, Othniel Parfait YAO, Ibrahim Kalilou SOUMAHORO',
+    supervisor: "supervised by Dr Johnson Eps KOUASSI Grâce",
+    title:
+      "PromptQA: designing a chatbot for explainable assessment, clarification and rewriting of code generation prompts, with experimental validation on Java",
+    venue: 'ESATIC',
+    year: '2026',
+    status: "in progress",
+    page: '/recherche/promptqa',
+    links: [{ label: "read the overview (French)", href: '/recherche/promptqa' }],
+  },
   {
     authors: 'Christ-Phanuel DAGBO',
     title:
