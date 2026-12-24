@@ -29,6 +29,8 @@ export const identity = {
 
 // Page « Liens » (/liens) : pour ajouter un lien, ajouter une ligne ici.
 // `icon` renvoie à une icône de ICONS dans App.jsx
+export const linksName = 'Christ-Phanuel' // nom affiché sur cette page
+export const linksPhoto = '/files/photo-liens.webp'
 export const socials = [
   { label: 'LinkedIn', handle: 'Phanuel', href: 'https://www.linkedin.com/in/christ-phanuel-dagbo', icon: 'linkedin' },
   { label: 'GitHub', handle: '@dagbokady', href: 'https://github.com/dagbokady', icon: 'github' },

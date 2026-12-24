@@ -12,6 +12,8 @@ import {
   certifications,
   references,
   socials,
+  linksName,
+  linksPhoto,
 } from './data/index.js'
 import Education from './Education.jsx'
 
@@ -266,7 +268,7 @@ function TopNav({ home }) {
           {ui.nav.map((item) => (
             <a key={item.id} href={`${base}#${item.id}`}>{item.label}</a>
           ))}
-          <a href="/liens" aria-current={path === '/liens' ? 'page' : undefined}>{ui.links}</a>
+          <a href="/liens">{ui.links}</a>
         </div>
         <LanguagePicker />
       </div>
@@ -306,11 +308,11 @@ function SchoolLogo({ src }) {
 }
 
 // Photo dans son cadre doré
-function Avatar() {
+function Avatar({ src = identity.photo }) {
   return (
     <div className="avatar-wrap">
       <img className="gold-frame" src="/files/cadre-dore.webp" alt="" aria-hidden="true" />
-      <img className="avatar" src={identity.photo} alt={identity.name} />
+      <img className="avatar" src={src} alt={identity.name} />
     </div>
   )
 }
@@ -608,8 +610,8 @@ function Home() {
 function Links() {
   return (
     <main className="links-page">
-      <Avatar />
-      <h1 className="name">{identity.name}</h1>
+      <Avatar src={linksPhoto} />
+      <h1 className="name">{linksName}</h1>
       <div className="role">{identity.role}</div>
       <ul className="links-list">
         {socials.map((link) => (
@@ -642,11 +644,12 @@ function App() {
   if (!Page) return <Home />
   return (
     <>
-      <TopNav />
+      {/* La page « Liens » s'affiche seule, sans barre de navigation */}
+      {Page !== Links && <TopNav />}
       <Suspense fallback={null}>
         <Page />
       </Suspense>
-      <footer className="footer page-footer">© {new Date().getFullYear()} {identity.name}</footer>
+      <footer className="footer page-footer">© {new Date().getFullYear()} {Page === Links ? linksName : identity.name}</footer>
     </>
   )
 }

@@ -19,7 +19,7 @@ export const lang =
   Object.keys(PAGE_LANGUAGES).find((code) => code !== 'fr' && PAGE_LANGUAGES[code].path === `/${prefix}`) ?? 'fr'
 
 // La page des liens est commune à toutes les langues
-export const socials = fr.socials
+export const { socials, linksName, linksPhoto } = fr
 
 const data = PAGE_LANGUAGES[lang].data
 export const { identity, about, research, projects, skills, certifications, references, ui } = data

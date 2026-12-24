@@ -174,7 +174,6 @@ body { top: 0 !important; }
   font-size: 14.04px;
 }
 .topnav a:hover { color: var(--ink); }
-.topnav a[aria-current] { color: var(--link); font-weight: 700; }
 .topnav .brand { font-weight: 700; margin-right: 32px; }
 
 /* Mise en page à deux colonnes */
