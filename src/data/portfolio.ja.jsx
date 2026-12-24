@@ -247,6 +247,7 @@ export const ui = {
     { id: 'research', label: '研究' },
     { id: 'experience', label: '経歴' },
   ],
+  links: 'リンク',
   home: 'ホーム',
   translate: 'ページを翻訳',
   downloadCv: '履歴書をダウンロード',

@@ -27,6 +27,15 @@ export const identity = {
   softSkills: ['Autonomie', 'Rigueur', "Esprit d'analyse", 'Communication', 'Travail en équipe', 'Gestion de projet'],
 }
 
+// Page « Liens » (/liens) : pour ajouter un lien, ajouter une ligne ici.
+// `icon` renvoie à une icône de ICONS dans App.jsx
+export const socials = [
+  { label: 'LinkedIn', handle: 'Phanuel', href: 'https://www.linkedin.com/in/christ-phanuel-dagbo', icon: 'linkedin' },
+  { label: 'GitHub', handle: '@dagbokady', href: 'https://github.com/dagbokady', icon: 'github' },
+  { label: 'Instagram', handle: '@phanuel.kdy', href: 'https://www.instagram.com/phanuel.kdy/', icon: 'instagram' },
+  { label: 'TikTok', handle: '@phanuel.kdy', href: 'https://www.tiktok.com/@phanuel.kdy', icon: 'tiktok' },
+]
+
 export const about = {
   intro: (
     <>
@@ -260,6 +269,7 @@ export const ui = {
     { id: 'research', label: 'Recherche' },
     { id: 'experience', label: 'Parcours' },
   ],
+  links: 'Liens',
   home: 'Accueil',
   translate: 'Traduire la page',
   downloadCv: 'Télécharger mon CV',

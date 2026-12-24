@@ -174,6 +174,7 @@ body { top: 0 !important; }
   font-size: 14.04px;
 }
 .topnav a:hover { color: var(--ink); }
+.topnav a[aria-current] { color: var(--link); font-weight: 700; }
 .topnav .brand { font-weight: 700; margin-right: 32px; }
 
 /* Mise en page à deux colonnes */
@@ -867,3 +868,29 @@ a.paper-title:hover { color: var(--link); }
   .project-menu { position: static; }
   .view-menu { left: 0; right: auto; }
 }
+
+/* Page « Liens » : photo, nom, puis un bouton par réseau */
+.links-page { max-width: 512px; margin: 0 auto; padding: 48px 16px 64px; text-align: center; }
+.links-page .avatar-wrap { margin: 0 auto; }
+.links-list { list-style: none; margin: 32px 0 0; padding: 0; display: grid; gap: 12px; }
+.link-card {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 16px 20px;
+  border-radius: 16px;
+  background: #faf7f0;
+  color: var(--ink);
+  text-align: left;
+  text-decoration: none;
+  transition: background-color 300ms var(--ease), transform 300ms var(--ease);
+}
+.link-card:hover { background: #f3ecdc; transform: translateY(-1px); }
+.link-card:active { transform: scale(.98); }
+.link-card .icon { width: 28px; height: 28px; }
+.link-label { flex: none; font-weight: 700; }
+.link-handle { margin-left: auto; text-align: right; color: var(--muted); font-size: 14px; }
+/* Pied de page sans filet, centré ; collé en bas quand la page est plus courte que l'écran */
+#root:has(.links-page) { min-height: 100vh; min-height: 100svh; display: flex; flex-direction: column; }
+.links-page { width: 100%; }
+.links-page + .page-footer { width: 100%; margin-top: auto; border-top: 0; padding: 0 16px 24px; text-align: center; font-size: 13px; }

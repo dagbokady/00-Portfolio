@@ -244,6 +244,7 @@ export const ui = {
     { id: 'research', label: '研究' },
     { id: 'experience', label: '经历' },
   ],
+  links: '链接',
   home: '首页',
   translate: '翻译本页',
   downloadCv: '下载我的简历',

@@ -257,6 +257,7 @@ export const ui = {
     { id: 'research', label: 'Research' },
     { id: 'experience', label: 'Background' },
   ],
+  links: 'Links',
   home: 'Home',
   translate: 'Translate this page',
   downloadCv: 'Download my CV',

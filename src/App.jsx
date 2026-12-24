@@ -11,6 +11,7 @@ import {
   skills,
   certifications,
   references,
+  socials,
 } from './data/index.js'
 import Education from './Education.jsx'
 
@@ -76,6 +77,32 @@ const ICONS = {
         fill="#fff"
         d="M6.94 5.5a1.75 1.75 0 1 1 0 3.5 1.75 1.75 0 0 1 0-3.5ZM5.4 10.1h3.08V19H5.4v-8.9Zm4.99 0h2.95v1.22h.04c.41-.78 1.42-1.6 2.92-1.6 3.13 0 3.7 2.06 3.7 4.73V19h-3.08v-4.33c0-1.03-.02-2.36-1.44-2.36-1.44 0-1.66 1.12-1.66 2.28V19h-3.08v-8.9Z"
       />
+    </>
+  ),
+  instagram: (
+    <>
+      <defs>
+        <linearGradient id="instagram-gradient" x1="0" y1="1" x2="1" y2="0">
+          <stop offset="0" stopColor="#FEDA75" />
+          <stop offset=".3" stopColor="#FA7E1E" />
+          <stop offset=".6" stopColor="#D62976" />
+          <stop offset="1" stopColor="#4F5BD5" />
+        </linearGradient>
+      </defs>
+      <rect x="1" y="1" width="22" height="22" rx="6" fill="url(#instagram-gradient)" />
+      <rect x="5" y="5" width="14" height="14" rx="4.2" fill="none" stroke="#fff" strokeWidth="1.8" />
+      <circle cx="12" cy="12" r="3.3" fill="none" stroke="#fff" strokeWidth="1.8" />
+      <circle cx="16.1" cy="7.9" r="1.1" fill="#fff" />
+    </>
+  ),
+  tiktok: (
+    <>
+      <rect x="1" y="1" width="22" height="22" rx="6" fill="#000" />
+      <g fill="none" strokeWidth="2.3">
+        <path stroke="#25F4EE" d="M12.3 5v9.3a2.7 2.7 0 1 1-2.7-2.7M12.3 5c.2 2.2 1.8 3.8 4 4" />
+        <path stroke="#FE2C55" d="M13.5 6v9.3a2.7 2.7 0 1 1-2.7-2.7M13.5 6c.2 2.2 1.8 3.8 4 4" />
+        <path stroke="#fff" d="M12.9 5.5v9.3a2.7 2.7 0 1 1-2.7-2.7M12.9 5.5c.2 2.2 1.8 3.8 4 4" />
+      </g>
     </>
   ),
   file: (
@@ -225,6 +252,9 @@ function LanguagePicker() {
   )
 }
 
+// Adresse de la page, sans barre oblique finale
+const path = window.location.pathname.replace(/\/+$/, '')
+
 // Sur une page détaillée, les liens ramènent aux sections de la page d'accueil
 function TopNav({ home }) {
   const base = home ? '' : '/'
@@ -236,6 +266,7 @@ function TopNav({ home }) {
           {ui.nav.map((item) => (
             <a key={item.id} href={`${base}#${item.id}`}>{item.label}</a>
           ))}
+          <a href="/liens" aria-current={path === '/liens' ? 'page' : undefined}>{ui.links}</a>
         </div>
         <LanguagePicker />
       </div>
@@ -274,6 +305,16 @@ function SchoolLogo({ src }) {
   return <img className="school-logo" src={src} alt="ESATIC" onError={() => setFailed(true)} />
 }
 
+// Photo dans son cadre doré
+function Avatar() {
+  return (
+    <div className="avatar-wrap">
+      <img className="gold-frame" src="/files/cadre-dore.webp" alt="" aria-hidden="true" />
+      <img className="avatar" src={identity.photo} alt={identity.name} />
+    </div>
+  )
+}
+
 // La colonne de gauche défile au même rythme que la page : quand on arrive en bas à droite,
 // elle est arrivée en bas elle aussi
 function Sidebar() {
@@ -298,10 +339,7 @@ function Sidebar() {
     <aside className="sidebar" ref={ref}>
       {/* En haut de la colonne : photo, titre, langues. Sur téléphone, reste avant le contenu */}
       <div className="side-head">
-        <div className="avatar-wrap">
-          <img className="gold-frame" src="/files/cadre-dore.webp" alt="" aria-hidden="true" />
-          <img className="avatar" src={identity.photo} alt={identity.name} />
-        </div>
+        <Avatar />
         <h1 className="name">{identity.name}</h1>
         <div className="role">{identity.role}</div>
         <div className="degree">{identity.degree}</div>
@@ -566,6 +604,28 @@ function Home() {
   )
 }
 
+// Page « Liens » : tous les réseaux au même endroit (contenu : `socials` dans data/portfolio.jsx)
+function Links() {
+  return (
+    <main className="links-page">
+      <Avatar />
+      <h1 className="name">{identity.name}</h1>
+      <div className="role">{identity.role}</div>
+      <ul className="links-list">
+        {socials.map((link) => (
+          <li key={link.href}>
+            <a className="link-card" href={link.href} {...external(link.href)}>
+              <Icon name={link.icon} />
+              <span className="link-label">{link.label}</span>
+              <span className="link-handle notranslate" translate="no">{link.handle}</span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </main>
+  )
+}
+
 // Chaque page détaillée a sa propre adresse ; vercel.json renvoie ces adresses vers index.html
 const PAGES = {
   '/recherche/promptqa': PromptQA,
@@ -574,10 +634,11 @@ const PAGES = {
   '/projets/esaticshare': EsaticShare,
   '/projets/cantine-vatel': CantineVatel,
   '/projets/finanza': Finanza,
+  '/liens': Links,
 }
 
 function App() {
-  const Page = PAGES[window.location.pathname.replace(/\/+$/, '')]
+  const Page = PAGES[path]
   if (!Page) return <Home />
   return (
     <>

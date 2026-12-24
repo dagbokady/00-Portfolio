@@ -258,6 +258,7 @@ export const ui = {
     { id: 'research', label: 'Исследования' },
     { id: 'experience', label: 'Опыт' },
   ],
+  links: 'Ссылки',
   home: 'Главная',
   translate: 'Перевести страницу',
   downloadCv: 'Скачать резюме',

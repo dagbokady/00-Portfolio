@@ -18,6 +18,8 @@ des pages personnelles de chercheurs.
   le lien vers le site et vers le dépôt public
 - **Parcours** : expériences (avec le logo de la structure), formation, compétences,
   certifications et langues
+- **Liens** : page à part (`/liens`) avec tous les réseaux sociaux ; la liste est `socials` dans
+  `src/data/portfolio.jsx`
 
 La colonne de gauche (photo, titre, école, liens) reste visible pendant la lecture et défile au
 même rythme que la page.

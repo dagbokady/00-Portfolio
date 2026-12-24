@@ -238,6 +238,27 @@ export const pages = [
       "Finanza, gestion de budget, finances personnelles, PWA, épargne, mobile money, FCFA, FastAPI, PostgreSQL, React, TypeScript, Christ-Phanuel DAGBO",
     image: '/files/projets/coffre/accueil.webp',
   },
+  {
+    path: '/liens',
+    type: 'ProfilePage',
+    name: 'Liens',
+    title: 'Christ-Phanuel DAGBO · Liens et réseaux sociaux',
+    description:
+      'Tous les liens de Christ-Phanuel Dagbo (@phanuel.kdy) : LinkedIn, GitHub, Instagram et TikTok.',
+    keywords:
+      'Christ-Phanuel DAGBO, phanuel.kdy, dagbokady, LinkedIn, GitHub, Instagram, TikTok, réseaux sociaux, liens',
+    image: '/og-image.jpg',
+    main: `<main>
+        <h1>Christ-Phanuel DAGBO · Liens</h1>
+        <ul>
+          <li><a href="https://www.linkedin.com/in/christ-phanuel-dagbo">LinkedIn</a></li>
+          <li><a href="https://github.com/dagbokady">GitHub</a></li>
+          <li><a href="https://www.instagram.com/phanuel.kdy/">Instagram</a></li>
+          <li><a href="https://www.tiktok.com/@phanuel.kdy">TikTok</a></li>
+        </ul>
+        <p><a href="/">Portfolio</a></p>
+      </main>`,
+  },
 ]
 
 const escape = (s) => s.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;')
@@ -268,6 +289,15 @@ function jsonLd(page) {
           inLanguage: 'fr',
           publisher: { '@type': 'CollegeOrUniversity', name: 'ESATIC', url: 'https://esatic.ci' },
           image: SITE + page.image,
+          url,
+        }
+      : page.type === 'ProfilePage'
+      ? {
+          '@type': 'ProfilePage',
+          name: page.title,
+          description: page.description,
+          inLanguage: 'fr',
+          mainEntity: author,
           url,
         }
       : page.type === 'ResearchProject'
