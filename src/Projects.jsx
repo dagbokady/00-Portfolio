@@ -1,8 +1,9 @@
 // Pages détaillées des projets : contenu public de chaque projet (repris de son dépôt vitrine)
 import { useEffect } from 'react'
 import { identity } from './data/portfolio.jsx'
+import { APP_LOGOS } from './data/techs.js'
 import { Picture, Table, Code, DocLayout, Cite } from './article.jsx'
-import { CodevalArchitecture, CodevalLifecycle, CodevalWorkflow, EsaticShareArchitecture, CantineVatelArchitecture } from './diagrams/projects.jsx'
+import { CodevalArchitecture, CodevalLifecycle, CodevalWorkflow, EsaticShareArchitecture, CantineVatelArchitecture, GazGestionArchitecture, VisualizerArchitecture } from './diagrams/projects.jsx'
 
 const GITHUB_ICON = (
   <svg viewBox="0 0 24 24" aria-hidden="true">
@@ -20,6 +21,7 @@ const SITE_ICON = (
 )
 
 function ProjectLinks({ site, repo }) {
+  if (!site && !repo) return null
   return (
     <div className="p-links">
       {/* Un projet sans démo en ligne n'affiche que son dépôt */}
@@ -29,10 +31,12 @@ function ProjectLinks({ site, repo }) {
           Voir le projet
         </a>
       )}
-      <a className={site ? 'download-button secondary' : 'download-button'} href={repo} target="_blank" rel="noreferrer">
-        {GITHUB_ICON}
-        Dépôt public
-      </a>
+      {repo && (
+        <a className={site ? 'download-button secondary' : 'download-button'} href={repo} target="_blank" rel="noreferrer">
+          {GITHUB_ICON}
+          Dépôt public
+        </a>
+      )}
     </div>
   )
 }
@@ -94,7 +98,10 @@ function ProjectPage({ title, tagline, kicker, site, repo, publicSource, childre
       <a className="back-link" href="/#projects">← Retour au portfolio</a>
       <header className="r-header">
         <div className="r-kicker">{kicker}</div>
-        <h1>{title}</h1>
+        <h1>
+          {APP_LOGOS[title] && <img className="app-logo" src={`/files/logos/projets/${APP_LOGOS[title]}.webp`} alt="" width="34" height="34" />}
+          {title}
+        </h1>
         <p className="r-subtitle">{tagline}</p>
         <ProjectLinks site={site} repo={repo} />
       </header>
@@ -120,18 +127,18 @@ export function CodEval() {
     <ProjectPage
       title="CodEval"
       kicker="SaaS · Projet personnel · En production"
-      tagline="Plateforme SaaS d'évaluation pratique en programmation et en algorithmique."
+      tagline="Des épreuves universitaires en ligne, toutes matières, corrigées dès la clôture."
       site="https://codeval.space"
       repo="https://github.com/dagbokady/codevalpublic"
     >
       <section>
         <p>
-          L'enseignant prépare une épreuve et ses jeux de tests. Les étudiants composent sur
-          machine, en plein écran, sans pouvoir exécuter leur code, comme sur papier. Dès la
-          clôture, chaque copie est figée, compilée, exécutée dans un bac à sable et notée
-          automatiquement.
+          Droit, économie, sciences, lettres ou informatique : l'enseignant prépare le sujet et son
+          corrigé, CodEval fait passer l'épreuve et note chaque copie. Dès la clôture, les copies
+          sont figées puis corrigées question par question ; les programmes, eux, sont compilés et
+          exécutés dans un bac à sable. L'enseignant relit, ajuste et garde le dernier mot.
         </p>
-        <Picture src={`${CODEVAL_IMG}/landing-light.webp`} alt="Page d'accueil de CodEval" caption="Page d'accueil de CodEval" />
+        <Picture src={`${CODEVAL_IMG}/accueil.webp`} alt="Page d'accueil de CodEval, avec une copie de droit corrigée" caption="Page d'accueil de CodEval" />
         <aside className="r-note">
           <strong>Le code source est privé.</strong> Le dépôt public présente le projet : ce qu'il
           fait, comment il est construit et les choix techniques qui le structurent.
@@ -144,9 +151,10 @@ export function CodEval() {
           rows={[
             ['Point', 'Détail'],
             ['Rôle', 'Conception, développement et déploiement, seul, de bout en bout'],
-            ['Stack', 'Python 3.12 · FastAPI · SQLAlchemy 2 · PostgreSQL 17 · Alembic · React 19 · Vite · TanStack Query · CodeMirror'],
-            ['Infra', 'VPS Contabo (migré depuis Render) · Docker · HTTPS · e-mails transactionnels'],
-            ['Taille', '≈ 43 000 lignes (Python, JavaScript, CSS) · 12 migrations Alembic · 67 tests d\'intégration sur PostgreSQL'],
+            ['Public', 'Universités et écoles : TD, TP, partiels et rattrapages'],
+            ['Stack', 'Python 3.12 · FastAPI · SQLAlchemy 2 · PostgreSQL · Alembic · React 19 · Vite · TanStack Query · CodeMirror'],
+            ['Infra', 'VPS Contabo (migré depuis Render) · Docker · Caddy (HTTPS) · base Supabase · e-mails transactionnels'],
+            ['Taille', '≈ 77 000 lignes (Python, JavaScript, CSS) · 26 migrations Alembic · 119 tests côté serveur'],
             ['Utilisateurs', '3 rôles : administration, enseignant, étudiant'],
           ]}
         />
@@ -155,74 +163,81 @@ export function CodEval() {
       <section>
         <h2>Le problème</h2>
         <p>
-          Évaluer la programmation sur papier est lent à corriger et ne ressemble pas au métier.
-          L'évaluer sur machine pose d'autres problèmes : l'étudiant peut tester jusqu'à tomber
-          juste, copier-coller, ouvrir un autre onglet, et l'enseignant se retrouve à compiler à la
-          main des dizaines de copies.
+          Corriger des dizaines ou des centaines de copies prend des soirées entières, et les
+          étudiants attendent leurs notes. Passer l'épreuve sur machine pose d'autres problèmes :
+          copier-coller, onglets ouverts à côté, coupures de réseau et, en informatique, des
+          programmes à compiler un par un.
         </p>
         <p>
-          CodEval reprend les règles de l'épreuve sur papier (pas d'exécution, temps limité, copie
-          rendue et figée) et automatise tout le reste : la surveillance, le gel des copies, la
-          compilation, l'exécution des tests et la notation.
+          CodEval est né pour les épreuves de programmation, puis s'est ouvert à toutes les
+          matières. Il reprend les règles de l'épreuve sur papier (temps limité, copie rendue et
+          figée, pas d'exécution du code pendant l'épreuve) et automatise le reste : la
+          surveillance, le gel des copies, la correction et le relevé de notes.
         </p>
       </section>
 
       <section>
         <h2>Comment ça fonctionne</h2>
-        <Picture src={`${CODEVAL_IMG}/fonctionnement.webp`} alt="Les quatre étapes : créer, composer, corriger, recevoir" caption="Les quatre étapes : créer, composer, corriger, recevoir" />
         <CodevalWorkflow />
+        <Picture src={`${CODEVAL_IMG}/correction.webp`} alt="Correction en cours : les notes apparaissent copie par copie" caption="À la clôture, chaque réponse est comparée au corrigé (données d'exemple)" />
       </section>
 
       <section>
         <h2>Fonctionnalités</h2>
-        <h3>Six types de questions dans une même épreuve</h3>
-        <Picture src={`${CODEVAL_IMG}/langages-et-questions.webp`} alt="Langages et types de questions" caption="Langages et types de questions" />
+        <h3>Des questions pour chaque matière</h3>
         <Table
           rows={[
             ['Type', 'Correction'],
-            ['Exercice de code (C, C++, Python)', 'Compilation + exécution en bac à sable + jeux de tests (trim, exact ou numeric)'],
-            ['Algorithmique en blocs', "L'algorithme (LIRE, ECRIRE, SI, POUR, TANT QUE…) est traduit en Python puis passe par le même bac à sable et les mêmes tests"],
             ['QCM', 'Choix unique ou multiple, note partielle'],
+            ['Vrai ou faux', "Proportion d'affirmations correctement tranchées"],
             ['Correspondance', 'Proportion de paires correctement reliées'],
-            ['Vrai / faux', 'Avec pénalité facultative'],
-            ['Réponse courte', 'Formulations acceptées (casse, accents, ponctuation ignorés) ou mots-clés ; sans corrigé, la copie est signalée pour correction manuelle'],
+            ['Réponse rédigée', "Formulations acceptées ou notions attendues, chacune rapportant ses points ; évaluation par IA si l'enseignant l'active"],
+            ['Texte à trous et tableau', 'Chaque case est notée à part, avec une image dans l\'énoncé si besoin'],
+            ['Code en langage C', 'Compilation, exécution en bac à sable et jeux de tests (C++ et Python bientôt ouverts)'],
+            ['Algorithme', "Écrit dans la notation du cours, traduit en Python, puis soumis au même bac à sable et aux mêmes tests"],
           ]}
         />
+        <Picture src={`${CODEVAL_IMG}/copie-informatique.webp`} alt="Copie d'algorithmique et langage C corrigée" caption="En informatique, le programme est compilé puis lancé sur les jeux de tests" />
+        <Picture src={`${CODEVAL_IMG}/copie-biologie.webp`} alt="Copie de biologie corrigée, avec un schéma et un texte à trous" caption="En biologie, un schéma et un texte à trous" />
 
         <h3>Une salle d'examen dans le navigateur</h3>
-        <Picture src={`${CODEVAL_IMG}/salle-examen.webp`} alt="Contrôle de l'épreuve" caption="Contrôle de l'épreuve" />
         <ul>
-          <li><strong>Plein écran obligatoire, copier-coller bloqué</strong>, selon les règles fixées par l'enseignant.</li>
-          <li><strong>Détection des comportements suspects</strong> pendant l'épreuve, journalisés et <strong>décomptés côté serveur</strong>. Au-delà d'un seuil fixé par l'enseignant, la copie est gelée automatiquement.</li>
-          <li><strong>Résistance aux pannes</strong> : une coupure réseau ou de courant ne fait perdre ni le travail ni le temps d'épreuve.</li>
+          <li><strong>Plein écran obligatoire, collage bloqué, sorties de page signalées</strong>, selon les règles fixées par l'enseignant. Au-delà du nombre de sorties autorisé, la copie est gelée.</li>
+          <li><strong>Résistance aux coupures</strong> : les réponses restent sur l'appareil et repartent vers le serveur au retour du réseau.</li>
           <li><strong>Compte à rebours synchronisé sur l'horloge du serveur</strong>, pas sur celle du poste.</li>
-          <li><strong>Suivi en direct</strong> côté enseignant : qui est connecté, qui a rendu, journal des incidents ; prolongation ou clôture à tout moment.</li>
+          <li><strong>Suivi en direct</strong> côté enseignant : qui compose, qui a rendu, journal des incidents ; prolongation ou clôture à tout moment.</li>
         </ul>
 
         <h3>Côté enseignant</h3>
         <ul>
-          <li>Éditeur d'évaluation en quatre étapes : paramètres → exercices → correction → points &amp; publication.</li>
-          <li>Banque d'exercices réutilisables, partageables dans l'établissement.</li>
-          <li>Gestion des classes, invitation des étudiants par code ou lien.</li>
-          <li>Relecture des copies, <strong>réajustement de note tracé</strong> (auteur, ancienne note, motif, date), relance de correction, publication, export Excel / CSV, statistiques.</li>
-          <li>Espace communautaire d'exercices notés par les enseignants.</li>
+          <li>Le sujet se compose <strong>sur la feuille elle-même</strong>, telle que l'étudiant la recevra, avec le corrigé à l'encre rouge.</li>
+          <li>Banque d'exercices réutilisables et espace communautaire de sujets partagés entre enseignants.</li>
+          <li>Relecture des copies, appréciations, <strong>réajustement de note tracé</strong> (auteur, ancienne note, motif, date) et réclamations des étudiants, question par question.</li>
+          <li>Rattrapage réservé aux étudiants choisis, relevé de notes par matière avec moyennes, export Excel.</li>
+          <li>Classes rejointes par code ou par lien d'invitation.</li>
         </ul>
+        <Picture src={`${CODEVAL_IMG}/notes-classe.webp`} alt="Tableau des notes de la classe avec moyennes et export Excel" caption="Notes et moyennes de la classe, prêtes à exporter (données d'exemple)" />
+
+        <h3>L'IA, en option</h3>
+        <p>
+          Les QCM, les vrais ou faux et les programmes sont corrigés sans IA. L'enseignant peut
+          brancher sa propre clé (Gemini, OpenAI, Anthropic ou Mistral) pour évaluer des réponses
+          rédigées ou préparer un sujet. Aucune note n'est visible avant qu'il ne la publie.
+        </p>
 
         <h3>Côté administration</h3>
         <p>
-          Tableau de bord, gestion des utilisateurs et des classes, ouverture ou fermeture des
-          langages pour toute la plateforme, journal d'audit filtrable.
+          Validation des demandes d'accès des enseignants, gestion des écoles, des utilisateurs et
+          des classes, ouverture ou fermeture des langages, journal d'audit filtrable.
         </p>
 
-        <h3>Transverse</h3>
+        <h3>Sur téléphone</h3>
         <p>
-          Thème clair / sombre, interface responsive, vérification d'e-mail par code à six
-          chiffres, mot de passe oublié, suppression de compte, notifications, SEO (Open Graph,
-          données structurées).
+          CodEval s'installe comme une application depuis le navigateur, sans passer par un store,
+          sur Android, iPhone, iPad et ordinateur.
         </p>
-        <div className="p-gallery">
-          <Picture src={`${CODEVAL_IMG}/landing-dark.webp`} alt="Thème sombre" caption="Thème sombre" />
-          <Picture src={`${CODEVAL_IMG}/landing-mobile.webp`} alt="Version mobile" caption="Version mobile" narrow />
+        <div className="p-phones p-single">
+          <Picture src={`${CODEVAL_IMG}/mobile.webp`} alt="CodEval sur téléphone" caption="Version mobile" />
         </div>
       </section>
 
@@ -232,36 +247,36 @@ export function CodEval() {
         <CodevalLifecycle />
         <h3>Choix techniques</h3>
         <ul>
-          <li><strong>Correction hors de l'API.</strong> Les campagnes de correction sont consommées par un worker distinct et réplicable, pour qu'une correction de 500 copies ne ralentisse pas les étudiants qui composent au même moment.</li>
-          <li><strong>Pas d'infrastructure superflue.</strong> Pas de Redis ni de RabbitMQ : la file de correction est une table PostgreSQL, et la réservation sans attente (<code>SKIP LOCKED</code>) <Cite n={3} /> suffit à faire coexister plusieurs workers.</li>
-          <li><strong>Idempotence.</strong> Le traitement est idempotent par (campagne, participation, exercice) : un worker tué en pleine correction reprend sans produire de doublon. Une relance crée une nouvelle campagne sans écraser l'historique.</li>
-          <li><strong>Exécution de code non fiable isolée.</strong> Le code des étudiants s'exécute dans un bac à sable aux ressources limitées, derrière une interface <code>Sandbox</code> qui permet de changer de niveau d'isolation sans toucher au moteur de correction.</li>
+          <li><strong>Correction hors de l'API.</strong> Les réponses sont corrigées par des workers distincts et réplicables, pour qu'une correction massive ne ralentisse pas les étudiants qui composent au même moment.</li>
+          <li><strong>Une tâche par réponse.</strong> C'est l'architecture proposée dans mon travail de recherche <Cite n={1} /> : lancer une correction dépose une tâche par copie et par exercice, et chaque worker réserve un lot.</li>
+          <li><strong>Pas d'infrastructure superflue.</strong> Pas de Redis ni de RabbitMQ : la file est une table PostgreSQL, et la réservation sans attente (<code>SKIP LOCKED</code>) <Cite n={3} /> suffit à faire coexister plusieurs workers.</li>
+          <li><strong>Reprise après panne.</strong> Chaque tâche réservée porte un bail, prolongé tant que le worker vit. S'il s'arrête, ses tâches reviennent à la file, sans doublon.</li>
+          <li><strong>Des voies séparées.</strong> Le worker qui exécute les programmes n'a ni accès à Internet ni clés secrètes ; celui qui appelle l'IA n'exécute jamais de code étudiant.</li>
           <li><strong>Intégrité des corrigés.</strong> Les bonnes réponses ne quittent jamais le serveur avant la publication des résultats : elles sont retirées de tout ce qui est envoyé à l'étudiant.</li>
-          <li><strong>Copies figées à la clôture.</strong> Chaque participation reçoit un <code>frozen_at</code> et l'API refuse ensuite toute écriture : la correction ne démarre jamais sur une copie encore modifiable.</li>
-          <li><strong>Multi-établissements.</strong> Toutes les données sont rattachées à une organisation et filtrées à chaque requête ; un enseignant ne voit que ses propres évaluations.</li>
+          <li><strong>Copies figées à la clôture.</strong> L'API refuse ensuite toute écriture : la correction ne démarre jamais sur une copie encore modifiable.</li>
+          <li><strong>Multi-établissements.</strong> Les données sont rattachées à une organisation et filtrées à chaque requête ; un enseignant ne voit que ses propres évaluations.</li>
           <li><strong>Traçabilité.</strong> Ajustements de note, opérations sensibles et incidents sont journalisés.</li>
         </ul>
-        <p>Extrait : la réservation d'une campagne par un worker.</p>
-        <Code>{`def claim_next(db) -> CorrectionRun | None:
-    stmt = select(CorrectionRun).where(CorrectionRun.status == RunStatus.PENDING).limit(1)
-    if db.bind.dialect.name == "postgresql":
-        stmt = stmt.with_for_update(skip_locked=True)
-    run = db.scalar(stmt)
-    if run is None:
-        return None
-    run.status = RunStatus.RUNNING
-    run.started_at = utcnow()
-    db.commit()
-    return run`}</Code>
+        <p>Le principe de la réservation d'un lot, simplifié en SQL :</p>
+        <Code>{`UPDATE correction_tasks
+SET status = 'running', worker = :worker, lease_until = :bail
+WHERE id IN (
+  SELECT id FROM correction_tasks
+  WHERE status = 'pending'
+     OR (status = 'running' AND lease_until < now())
+  ORDER BY priority DESC, id
+  LIMIT :lot
+  FOR UPDATE SKIP LOCKED
+)
+RETURNING *;`}</Code>
       </section>
 
       <section>
         <h2>Qualité et déploiement</h2>
         <ul>
-          <li><strong>Tests d'intégration sur PostgreSQL</strong> (mêmes types et mêmes verrous qu'en production) couvrant le parcours complet : inscription, rôles, création d'une évaluation, ouverture de session, sauvegarde, soumission, gel, <strong>correction réelle avec compilation et exécution</strong>, ajustement tracé, relance d'une seconde campagne, export.</li>
-          <li><strong>Lint</strong> ESLint côté frontend, build Vite vérifié.</li>
-          <li><strong>Migrations</strong> Alembic <Cite n={6} />, attente de la base au démarrage, schéma reproductible sur base vide.</li>
-          <li><strong>Déploiement</strong> conteneurisé (Docker) sur un <strong>VPS Contabo</strong>, après migration depuis Render, HTTPS, sauvegardes automatisées.</li>
+          <li><strong>Tests sur PostgreSQL</strong> (mêmes types et mêmes verrous qu'en production) couvrant le parcours complet : rôles, création d'une évaluation, session, sauvegarde, gel, <strong>correction réelle avec compilation et exécution</strong>, ajustement tracé, export.</li>
+          <li><strong>Migrations</strong> Alembic <Cite n={6} />, schéma reproductible sur base vide.</li>
+          <li><strong>Déploiement</strong> conteneurisé (Docker) sur un <strong>VPS Contabo</strong>, après migration depuis Render, HTTPS automatique, sauvegardes automatisées.</li>
           <li><strong>E-mails</strong> transactionnels avec domaine authentifié (SPF / DKIM / DMARC) <Cite n={7} />.</li>
         </ul>
       </section>
@@ -270,10 +285,10 @@ export function CodEval() {
         <h2>Ce que ce projet m'a appris</h2>
         <ul>
           <li>Concevoir un système où <strong>l'intégrité est garantie côté serveur</strong>, pas par l'interface.</li>
-          <li>Faire tourner <strong>du code non fiable</strong> en toute sécurité.</li>
+          <li>Faire tourner <strong>du code non fiable</strong> en limitant ce qu'il peut atteindre.</li>
           <li>Utiliser PostgreSQL comme <strong>file de tâches concurrente</strong> et rendre un traitement <strong>idempotent</strong>.</li>
           <li><strong>Mesurer avant d'optimiser</strong> : le banc de mesure a montré où se trouvait vraiment la limite de passage à l'échelle.</li>
-          <li>Livrer un produit complet seul : modèle de données, API, interface, déploiement, e-mails, documentation.</li>
+          <li><strong>Élargir un produit</strong> d'une matière à toutes, sans réécrire son moteur de correction.</li>
         </ul>
       </section>
 
@@ -835,6 +850,215 @@ export function Finanza() {
       </section>
 
       <References items={FINANZA_REFS} />
+    </ProjectPage>
+  )
+}
+
+const GAZ_IMG = '/files/projets/gazgestion'
+
+const GAZ_REFS = [
+  { text: <>Three.js, documentation.</>, href: 'https://threejs.org/docs/' },
+  { text: <>MDN, Service Worker API (fonctionnement hors ligne).</>, href: 'https://developer.mozilla.org/fr/docs/Web/API/Service_Worker_API' },
+  { text: <>PostgreSQL, documentation de <code>SELECT</code> : clause de verrouillage <code>FOR UPDATE</code>.</>, href: 'https://www.postgresql.org/docs/current/sql-select.html#SQL-FOR-UPDATE-SHARE' },
+  { text: <>Neon, documentation.</>, href: 'https://neon.com/docs' },
+]
+
+export function GazGestion() {
+  return (
+    <ProjectPage
+      title="GazGestion"
+      kicker="PWA · 3D · Mobile first"
+      tagline="Le cahier d'un dépôt de gaz, sur téléphone : on compte ce qui reste le soir, l'application calcule les ventes et la caisse."
+    >
+      <section>
+        <h2>En bref</h2>
+        <Table
+          rows={[
+            ['Point', 'Détail'],
+            ['Problème', "Dans un petit dépôt de gaz, les livraisons, les ventes et l'argent se notent dans un cahier. Difficile de savoir ce qui a été vendu, ce qui reste et ce qu'il devrait y avoir en caisse."],
+            ['Solution', "Une application pour téléphone où l'on compte seulement les bouteilles restantes le soir. Les ventes, l'argent du jour, le stock et la caisse s'en déduisent."],
+            ['Utilisateurs', "Un dépôt familial : plusieurs personnes, chacune sur son téléphone, sans compte à créer."],
+            ['Rôle', 'Conception, design, modélisation 3D et développement, seul'],
+            ['Démo', "Pas de démo publique : l'application est réservée au dépôt. Les captures montrent des données fictives."],
+            ['Période', 'Décembre 2026'],
+          ]}
+        />
+      </section>
+
+      <section>
+        <h2>Une seule saisie par jour</h2>
+        <p>
+          Noter chaque vente au moment où elle se fait est irréaliste quand les clients attendent.
+          L'application part de l'inverse : le soir, on écrit combien de bouteilles il reste, et le
+          reste est calculé.
+        </p>
+        <Table
+          rows={[
+            ['Valeur', 'Calcul'],
+            ['Vendues', 'stock du matin + entrées − reste compté'],
+            ['Argent du jour', "ventes au prix du jour − bouteilles payées au camion"],
+            ['Caisse', "argent de départ + argent de chaque jour depuis"],
+          ]}
+        />
+        <p>
+          Un total impossible, comme plus de bouteilles le soir que le matin sans livraison, est
+          refusé et expliqué. Un nouveau prix ne change jamais les jours passés.
+        </p>
+        <div className="p-phones">
+          <Picture src={`${GAZ_IMG}/journee.webp`} alt="Journée : caisse, argent du jour, bouteilles vendues et stock" caption="Journée" />
+          <Picture src={`${GAZ_IMG}/entrees.webp`} alt="Entrées : saisie d'une livraison, bouteille par bouteille, en 3D" caption="Entrées" />
+          <Picture src={`${GAZ_IMG}/historique.webp`} alt="Historique par année, mois, semaine et jour" caption="Historique" />
+        </div>
+      </section>
+
+      <section>
+        <h2>Des bouteilles en 3D, reconnaissables au premier regard</h2>
+        <p>
+          On choisit une bouteille en la voyant, pas en lisant une liste. Les 17 bouteilles de cinq
+          gammes vendues en Côte d'Ivoire (Pétro Ivoire, Simam, Total, Oryx bleu et Oryx rouge)
+          sont modélisées avec <strong>Three.js</strong> <Cite n={1} />, à partir de cotes relevées
+          sur des photos : pied, soudures, collerette, robinet et logo.
+        </p>
+        <div className="p-phones">
+          <Picture src={`${GAZ_IMG}/fiche.webp`} alt="Bouteille Total B6 en 3D" caption="Vue 3D d'une bouteille" />
+          <Picture src={`${GAZ_IMG}/selection.webp`} alt="Choix des bouteilles vendues dans le dépôt" caption="Choix des bouteilles" />
+          <Picture src={`${GAZ_IMG}/reglages.webp`} alt="Réglages : prix d'achat et gain par bouteille" caption="Prix et marge" />
+        </div>
+      </section>
+
+      <section>
+        <h2>Fonctionnalités</h2>
+        <ul>
+          <li><strong>Hors ligne</strong> : installée depuis le navigateur, l'application s'ouvre et enregistre sans Internet <Cite n={2} />.</li>
+          <li><strong>Partage en famille</strong> : un code secret suffit pour noter dans le même dépôt depuis plusieurs téléphones.</li>
+          <li><strong>Suivi des modifications</strong> : la personne qui partage voit quel téléphone a changé quoi, et quand.</li>
+          <li><strong>Argent masqué</strong> à chaque ouverture, révélé d'un geste, et mot de passe facultatif.</li>
+          <li><strong>Historique</strong> rangé par année, mois, semaine et jour, avec les totaux à chaque niveau.</li>
+          <li><strong>Copie de secours</strong> à télécharger et à reprendre sur un autre téléphone.</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2>Architecture</h2>
+        <GazGestionArchitecture />
+        <ul>
+          <li><strong>Le téléphone d'abord.</strong> Les données vivent dans l'appareil ; le serveur ne sert qu'au partage.</li>
+          <li><strong>Fusion par petites notes.</strong> Le dépôt est découpé en notes datées et la plus récente gagne. Un comptage par bouteille et par jour ne fait qu'une note : deux personnes qui comptent la même chose ne créent pas de doublon.</li>
+          <li><strong>Aucune note sautée.</strong> Un verrou <code>FOR UPDATE</code> <Cite n={3} /> fait passer les téléphones l'un après l'autre.</li>
+          <li><strong>Secrets.</strong> La base ne connaît que l'empreinte du code de partage. Le mot de passe, dérivé avec PBKDF2, ne quitte jamais le téléphone.</li>
+          <li><strong>Sans framework.</strong> Du JavaScript natif, pour rester léger sur des téléphones modestes. Les calculs sont séparés de l'affichage et testés.</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2>Stack technique</h2>
+        <Table
+          rows={[
+            ['Couche', 'Technologies'],
+            ['Interface', 'JavaScript, HTML, CSS, Three.js, Vite, Service Worker'],
+            ['Serveur', <>Node.js, une seule fonction hébergée chez Neon <Cite n={4} /></>],
+            ['Données', 'localStorage sur le téléphone, PostgreSQL (Neon) pour le partage, PGlite en local'],
+            ['Tests', '25 tests : calculs, fusion, partage, mot de passe'],
+          ]}
+        />
+      </section>
+
+      <References items={GAZ_REFS} />
+    </ProjectPage>
+  )
+}
+
+const VISUALIZER_IMG = '/files/projets/visualizer'
+
+const VISUALIZER_REFS = [
+  { text: <>React Flow, documentation.</>, href: 'https://reactflow.dev/' },
+  { text: <>IETF, RFC 9083 : réponses JSON du protocole RDAP (registres de noms de domaine).</>, href: 'https://www.rfc-editor.org/rfc/rfc9083' },
+  { text: <>GNU Affero General Public License, version 3.</>, href: 'https://www.gnu.org/licenses/agpl-3.0.html' },
+]
+
+export function Visualizer() {
+  return (
+    <ProjectPage
+      title="Visualizer"
+      kicker="Web · Open source · Outil pour développeurs"
+      tagline="Tous ses projets déployés sur un seul écran : architecture, hébergeurs, prix et renouvellements."
+      repo="https://github.com/dagbokady/visualizer"
+      publicSource
+    >
+      <section>
+        <Picture src={`${VISUALIZER_IMG}/projet-3d.webp`} alt="Architecture d'un projet en 3D : domaine, site, API, base de données et services" caption="L'architecture d'un projet, bloc par bloc (projet fictif)" />
+      </section>
+
+      <section>
+        <h2>En bref</h2>
+        <Table
+          rows={[
+            ['Point', 'Détail'],
+            ['Problème', "Un site chez Vercel, une API chez Render, une base chez Neon, un domaine ailleurs : après quelques projets, on ne sait plus ce qui tourne où, combien ça coûte, ni ce qui expire bientôt."],
+            ['Solution', 'Un tableau de bord qui dessine l\'architecture de chaque projet, additionne les prix et annonce les échéances.'],
+            ['Utilisateurs', 'Les développeurs qui ont plusieurs projets en ligne, moi le premier.'],
+            ['Rôle', 'Conception, design et développement, seul'],
+            ['Démo', "Pas de démo en ligne : l'outil est fait pour tourner sur sa propre machine, car il manipule des clés d'accès. Il s'installe en deux commandes. Les captures montrent des projets fictifs."],
+            ['Licence', 'AGPL-3.0 ou ultérieure'],
+            ['Période', 'Décembre 2026'],
+          ]}
+        />
+      </section>
+
+      <section>
+        <h2>Fonctionnalités</h2>
+        <h3>Savoir ce qu'on paie, et quand</h3>
+        <ul>
+          <li><strong>Total par mois et par an</strong>, séparé par devise, sans conversion ni taux inventé.</li>
+          <li><strong>Échéances sous 30 jours</strong> : renouvellements, domaines et fins d'offres gratuites.</li>
+          <li><strong>Prix manquant signalé</strong> : il n'est jamais confondu avec un service gratuit.</li>
+          <li><strong>Abonnement partagé</strong> entre plusieurs projets compté une seule fois.</li>
+        </ul>
+        <Picture src={`${VISUALIZER_IMG}/accueil.webp`} alt="Accueil : total mensuel, échéances sous 30 jours et projets" caption="Accueil : total, échéances et projets" />
+
+        <h3>Voir l'architecture</h3>
+        <ul>
+          <li><strong>Vue 3D</strong> isométrique que l'on fait tourner, et <strong>vue 2D</strong> à blocs déplaçables <Cite n={1} />.</li>
+          <li><strong>Vue d'ensemble</strong> : tous les projets réunis, un socle par hébergeur. Un clic sur un bloc suit son projet.</li>
+        </ul>
+        <Picture src={`${VISUALIZER_IMG}/vue-ensemble.webp`} alt="Vue d'ensemble : tous les projets regroupés par hébergeur" caption="Vue d'ensemble, un socle par hébergeur" />
+        <Picture src={`${VISUALIZER_IMG}/projet-2d.webp`} alt="Le même projet en 2D" caption="Le même projet en 2D" />
+
+        <h3>Remplir sans tout saisir</h3>
+        <ul>
+          <li><strong>Import depuis GitHub</strong> : l'outil lit un dépôt, repère les services utilisés et propose un schéma à valider.</li>
+          <li><strong>Connexions</strong> à Vercel, Render, Supabase, Neon, Cloudflare, Namecheap et Contabo pour lire offres, prix et dates quand le service les donne.</li>
+          <li><strong>Domaines achetés ailleurs</strong> : la date d'expiration vient des registres publics <Cite n={2} />, y compris pour les <code>.ci</code>.</li>
+        </ul>
+        <Picture src={`${VISUALIZER_IMG}/connexions.webp`} alt="Fenêtre de connexion aux hébergeurs" caption="Connexion aux hébergeurs" />
+      </section>
+
+      <section>
+        <h2>Architecture</h2>
+        <VisualizerArchitecture />
+        <ul>
+          <li><strong>Pas de compte, pas de serveur distant.</strong> Les projets restent dans le navigateur, avec export et import en JSON.</li>
+          <li><strong>Un relais local en lecture seule.</strong> Plusieurs hébergeurs refusent les appels venus d'un navigateur : un petit relais, limité à une liste d'adresses de lecture, les transmet.</li>
+          <li><strong>Clés protégées.</strong> Elles ne sont ni affichées ni ajoutées aux exports, et disparaissent à la fermeture de l'onglet, sauf choix contraire.</li>
+          <li><strong>Vrais fichiers <code>.env</code> jamais demandés.</strong> Dans <code>.env.example</code>, seuls les noms des variables sont gardés.</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2>Stack technique</h2>
+        <Table
+          rows={[
+            ['Couche', 'Technologies'],
+            ['Interface', 'React 19, TypeScript, Vite, React Flow, vue 3D dessinée en SVG'],
+            ['Relais', 'Extension Vite en TypeScript, active seulement en local'],
+            ['Données', 'localStorage, export et import JSON'],
+            ['Tests', '45 tests Vitest : échéances, totaux, détection, imports, abonnements partagés'],
+          ]}
+        />
+        <p>Le code est public sous licence AGPL <Cite n={3} /> : toute version modifiée doit aussi partager le sien.</p>
+      </section>
+
+      <References items={VISUALIZER_REFS} />
     </ProjectPage>
   )
 }

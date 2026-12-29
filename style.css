@@ -336,6 +336,13 @@ body { top: 0 !important; }
 
 /* Contenu principal */
 .content section { margin-bottom: 64px; scroll-margin-top: 80px; }
+/* Grand écran : sections resserrées, pour voir la recherche et les projets d'un seul coup d'œil */
+@media (min-width: 861px) {
+  .content section { margin-bottom: 40px; }
+  .content .section-title { margin-bottom: 16px; }
+  .content .paper { margin-bottom: 18px; }
+}
+.whatsapp-link { display: inline-flex; }
 /* Titres de section en texte sur fond blanc, posé sur un filet de la même couleur */
 .section-title {
   display: flex;
@@ -365,6 +372,10 @@ body { top: 0 !important; }
 .paper { margin-bottom: 24px; }
 .paper::marker { color: var(--muted); }
 .venue-tag { color: var(--gold-ink); font-weight: 700; }
+/* Logos des applications et des technologies */
+.app-logo { width: 24px; height: 24px; margin-right: 7px; border-radius: 6px; vertical-align: -6px; }
+.tech-logos { display: inline-flex; align-items: center; gap: 8px; margin-left: 8px; vertical-align: -3px; white-space: nowrap; }
+.tech-logos svg { width: 17px; height: 17px; }
 /* Titre du projet aligné à gauche, seule la description reste justifiée */
 #projects .paper { text-align: left; }
 #projects .project-text { text-align: justify; }
@@ -456,7 +467,8 @@ a.paper-title:hover { color: var(--link); }
 .r-header { margin-bottom: 32px; }
 .r-kicker { color: var(--venue); font-weight: 700; font-size: 12.29px; letter-spacing: .3px; margin-bottom: 8px; }
 .r-header h1 { font-family: 'Times New Roman', Times, 'Liberation Serif', serif; font-size: 28.08px; line-height: 1.25; margin: 0 0 12px; color: #222; }
-.r-subtitle { font-size: 15.79px; color: var(--muted); font-style: italic; text-align: left !important; }
+.r-header h1 .app-logo { width: 34px; height: 34px; margin: 0 12px 0 0; border-radius: 8px; vertical-align: -7px; }
+.r-subtitle { font-size: 15.79px; color: var(--muted); text-align: left !important; }
 .r-author { color: #444; }
 .r-toc {
   background: var(--panel);

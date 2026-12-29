@@ -4,7 +4,7 @@ export const identity = {
   name: 'Christ-Phanuel DAGBO',
   fullName: 'DAGBO Kady Christ-Phanuel',
   photo: '/files/photo.webp',
-  role: 'ソフトウェアエンジニア · フルスタック & クラウド',
+  role: 'ソフトウェアエンジニア · フルスタック & クラウド・DevOps',
   degree: 'ESATIC 修士課程 2年',
   cv: '/files/CV_DAGBO_Christ-Phanuel.pdf',
   schoolLogo: '/files/logos/esatic.jpg',
@@ -12,7 +12,6 @@ export const identity = {
     <>
       <strong>ソフトウェア工学</strong>修士課程（<strong>データエンジニアリング・クラウドコンピューティング</strong>専攻）
     </>,
-    'プログラムの自動評価と、採点システムのスケーラビリティを研究しています。',
   ],
   location: 'コートジボワール、アビジャン',
   email: 'dagbokady@gmail.com',
@@ -38,18 +37,6 @@ export const about = {
       ソフトウェアを設計・開発しています。
     </>
   ),
-  interests: (
-    <>
-      研究テーマは<strong>プログラム自動採点プラットフォームのスケーラビリティ</strong>と、<strong>コード生成プロンプトの品質</strong>です：
-    </>
-  ),
-  topics: [
-    'プログラムの自動評価（テストによる採点）',
-    '単一または複数サーバーでの並列処理とスケールアウト',
-    '永続的なタスクキューと耐障害性',
-    '隔離環境（サンドボックス）でのコード実行',
-    "コード生成プロンプトの評価と明確化",
-  ],
 }
 
 // Du plus récent au moins récent ; `year` est l'année de début, affichée devant le titre
@@ -78,21 +65,19 @@ export const research = [
 
 export const projects = [
   {
-    tag: 'SaaS',
-    title: 'CodEval · プログラミング実技評価プラットフォーム',
+    title: "CodEval · 自動採点のオンライン大学試験",
     url: 'https://codeval.space',
     repo: 'https://github.com/dagbokady/codevalpublic',
     page: '/projets/codeval',
     text: (
       <>
-        オンラインのプログラミング試験プラットフォーム。教員が試験を作成し、学生はプラットフォーム上で解答し、
-        答案は<strong>自動で採点</strong>されます。設計・開発・公開まで<strong>一人で</strong>行い、
-        私の研究テーマでもあります。
+        法学、経済、理科、情報など全科目に対応。教員が問題と解答を用意し、学生はオンラインで受験、
+        答案は<strong>終了と同時に採点</strong>され、最終判断は教員が行います。設計・開発・公開まで
+        <strong>一人で</strong>行い、私の研究テーマでもあります。
       </>
     ),
   },
   {
-    tag: 'Web',
     title: 'EsaticShare · 学習リソース共有プラットフォーム',
     url: 'https://esaticshare.vercel.app',
     repo: 'https://github.com/dagbokady/esaticshare',
@@ -105,7 +90,6 @@ export const projects = [
     ),
   },
   {
-    tag: 'Web',
     title: 'Cantine Vatel · 学校給食管理システム',
     url: 'https://cantine-vatel-ten.vercel.app',
     repo: 'https://github.com/dagbokady/cantine-vatel',
@@ -119,7 +103,29 @@ export const projects = [
     ),
   },
   {
-    tag: '個人',
+    title: 'Visualizer · 公開中プロジェクトの構成とコスト',
+    repo: 'https://github.com/dagbokady/visualizer',
+    page: '/projets/visualizer',
+    text: (
+      <>
+        開発者向けダッシュボード。デプロイした各プロジェクトの構成を<strong>3D・2D</strong>で表示し、
+        ホスティング先、<strong>費用、まもなく切れる期限</strong>を把握できます。GitHub や各ホスティングから取り込み可能。
+        コードは公開、<strong>一人で</strong>設計・開発しました。
+      </>
+    ),
+  },
+  {
+    title: "GazGestion · ガスボンベ販売所の管理（PWA）",
+    page: '/projets/gazgestion',
+    text: (
+      <>
+        家族経営のガス販売所の帳簿をスマートフォンに。夜に残りのボンベを数えるだけで、
+        <strong>販売数・在庫・現金を自動計算</strong>します。<strong>3D</strong> のボンベ表示、オフライン利用、
+        複数端末での共有に対応。<strong>一人で</strong>設計・開発しました。
+      </>
+    ),
+  },
+  {
     title: 'Finanza · 個人向け家計管理アプリ（PWA）',
     repo: 'https://github.com/dagbokady/coffre',
     page: '/projets/finanza',
@@ -132,7 +138,6 @@ export const projects = [
     ),
   },
   {
-    tag: 'クライアント',
     title: "Mc.Johnson & Partners · 建築事務所のコーポレートサイト",
     url: 'https://mc-johnson-partners.com',
     text: (

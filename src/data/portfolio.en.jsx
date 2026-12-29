@@ -5,7 +5,7 @@ export const identity = {
   name: 'Christ-Phanuel DAGBO',
   fullName: 'DAGBO Kady Christ-Phanuel',
   photo: '/files/photo.webp',
-  role: 'Software Engineer · Full-stack & Cloud',
+  role: 'Software Engineer · Full-stack, Cloud & DevOps',
   degree: "Master's student @ ESATIC",
   cv: '/files/CV_DAGBO_Christ-Phanuel.pdf',
   schoolLogo: '/files/logos/esatic.jpg',
@@ -14,7 +14,6 @@ export const identity = {
       Master's in <strong>Software Engineering</strong>, specialising in{' '}
       <strong>Data Engineering and Cloud Computing</strong>
     </>,
-    'Research on automated code assessment and scaling grading systems.',
   ],
   location: 'Abidjan, Ivory Coast',
   email: 'dagbokady@gmail.com',
@@ -39,19 +38,6 @@ export const about = {
       real needs and build software that is <strong>reliable, fast and user-focused</strong>.
     </>
   ),
-  interests: (
-    <>
-      My research focuses on <strong>scaling automated programming assessment platforms</strong> and on the{' '}
-      <strong>quality of code generation prompts</strong>:
-    </>
-  ),
-  topics: [
-    'Automated program assessment (test-based grading)',
-    'Parallelism and scaling, on one or several servers',
-    'Persistent task queues and fault tolerance',
-    'Isolated code execution (sandboxing)',
-    "Assessing and clarifying code generation prompts",
-  ],
 }
 
 // Du plus récent au moins récent ; `year` est l'année de début, affichée devant le titre
@@ -80,22 +66,20 @@ export const research = [
 
 export const projects = [
   {
-    tag: 'SaaS',
-    title: 'CodEval · Practical programming assessment platform',
+    title: "CodEval · Online university exams, graded automatically",
     url: 'https://codeval.space',
     repo: 'https://github.com/dagbokady/codevalpublic',
     page: '/projets/codeval',
     text: (
       <>
-        An online programming exam platform: the teacher sets the exam, students write their code
-        directly on the platform, and their work is{' '}
-        <strong>graded automatically</strong>. Designed, built and deployed{' '}
+        Law, economics, science or computing: the teacher prepares the paper and its answer key,
+        students take the exam online, and every script is <strong>graded as soon as it closes</strong>,
+        with the teacher having the final say. Designed, built and deployed{' '}
         <strong>on my own</strong>, it is also the subject of my research work.
       </>
     ),
   },
   {
-    tag: 'Web',
     title: 'EsaticShare · Academic resource sharing platform',
     url: 'https://esaticshare.vercel.app',
     repo: 'https://github.com/dagbokady/esaticshare',
@@ -109,7 +93,6 @@ export const projects = [
     ),
   },
   {
-    tag: 'Web',
     title: 'Cantine Vatel · School canteen management',
     url: 'https://cantine-vatel-ten.vercel.app',
     repo: 'https://github.com/dagbokady/cantine-vatel',
@@ -123,7 +106,31 @@ export const projects = [
     ),
   },
   {
-    tag: 'Personal',
+    title: 'Visualizer · Architecture and costs of your live projects',
+    repo: 'https://github.com/dagbokady/visualizer',
+    page: '/projets/visualizer',
+    text: (
+      <>
+        A dashboard for developers: the architecture of each deployed project{' '}
+        <strong>in 3D or 2D</strong>, its hosting providers, <strong>what it costs and what expires
+        soon</strong>. Fills itself in from GitHub and the providers. Public code, designed and
+        built <strong>on my own</strong>.
+      </>
+    ),
+  },
+  {
+    title: "GazGestion · Gas bottle depot management (PWA)",
+    page: '/projets/gazgestion',
+    text: (
+      <>
+        A family gas depot's notebook, on a phone: count the bottles left in the evening, and{' '}
+        <strong>sales, stock and cash are worked out automatically</strong>. Bottles in{' '}
+        <strong>3D</strong>, offline use and sharing across several phones. Designed and built{' '}
+        <strong>on my own</strong>.
+      </>
+    ),
+  },
+  {
     title: 'Finanza · Personal budgeting app (PWA)',
     repo: 'https://github.com/dagbokady/coffre',
     page: '/projets/finanza',
@@ -136,7 +143,6 @@ export const projects = [
     ),
   },
   {
-    tag: 'Client',
     title: "Mc.Johnson & Partners · Showcase website for an architecture firm",
     url: 'https://mc-johnson-partners.com',
     text: (

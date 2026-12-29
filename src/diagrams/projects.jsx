@@ -43,15 +43,15 @@ export function CodevalWorkflow() {
       {[T, E, S].map((x) => (
         <line key={x} className="dg-fade" x1={x} y1={67} x2={x} y2={545} stroke="#3a3a3a" strokeOpacity=".45" strokeDasharray="4 5" />
       ))}
-      {self(105, "crée l'évaluation + exercices + jeux de tests")}
+      {self(105, "prépare le sujet et son corrigé")}
       {send(T, E, 160, 'programme la session', "voit l'épreuve à venir")}
-      {send(T, E, 215, 'ouvre la session', 'compose en plein écran (sans exécution)')}
+      {send(T, E, 215, 'ouvre la session', 'compose en plein écran')}
       {send(E, S, 270, 'rend sa copie', 'fige la production')}
       {send(T, S, 325, 'clôture (ou fin du temps)', 'gèle toutes les copies')}
-      {send(T, S, 380, 'lance la correction', 'worker : compile, exécute, note')}
+      {send(T, S, 380, 'lance la correction', 'workers : comparent, exécutent, notent')}
       {self(430, 'relit, ajuste, annote')}
-      {send(T, E, 485, 'publie les résultats', 'consulte sa copie corrigée')}
-      {self(535, 'exporte (Excel / CSV)')}
+      {send(T, E, 485, 'publie les résultats', 'consulte sa copie, peut réclamer')}
+      {self(535, 'exporte (Excel)')}
     </Diagram>
   )
 }
@@ -67,11 +67,13 @@ export function CodevalArchitecture() {
       <Box x={300} y={140} w={340} h={66} tone="api" title="API FastAPI" lines={['+ planificateur']} />
       <Aside x={690} y={168} lines={['autorisation à chaque requête,', 'ouverture des sessions programmées']} />
       <Edge points={[[470, 206], [470, 260]]} both flow="db" />
-      <Box x={300} y={260} w={340} h={60} tone="db" title="PostgreSQL 17" />
-      <Aside x={690} y={294} lines={['données + file de correction (une table)']} />
-      <Edge points={[[470, 380], [470, 320]]} flow="worker" label="SELECT … FOR UPDATE SKIP LOCKED" lx={482} ly={356} anchor="start" />
-      <Box x={300} y={380} w={340} h={70} tone="worker" title="Worker(s) de correction" lines={['réplicables']} />
-      <Aside x={690} y={419} lines={['compile, exécute en bac à sable, note']} />
+      <Box x={300} y={260} w={340} h={60} tone="db" title="PostgreSQL (Supabase)" />
+      <Aside x={690} y={294} lines={['données + file de tâches (une table)']} />
+      <Edge points={[[381, 380], [381, 320]]} flow="worker" />
+      <Edge points={[[558, 380], [558, 320]]} flow="worker" label="SELECT … FOR UPDATE SKIP LOCKED" lx={570} ly={356} anchor="start" />
+      <Box x={300} y={380} w={163} h={70} tone="worker" title="Worker code" lines={['bac à sable']} />
+      <Box x={477} y={380} w={163} h={70} tone="worker" title="Worker IA" lines={['en option']} />
+      <Aside x={690} y={411} lines={['réplicables, voies séparées :', 'pas d\'Internet côté bac à sable']} />
     </Diagram>
   )
 }
@@ -141,6 +143,41 @@ export function CantineVatelArchitecture() {
       <Edge points={[[835, 145], [835, 180]]} flow="neutral" />
       <Box x={560} y={330} w={280} h={70} tone="db" title="PostgreSQL" lines={['SQLAlchemy 2 · Alembic']} />
       <Edge points={[[700, 260], [700, 330]]} flow="db" label="FOR UPDATE" lx={760} ly={300} />
+    </Diagram>
+  )
+}
+
+export function GazGestionArchitecture() {
+  return (
+    <Diagram h={330} caption="Architecture de GazGestion">
+      <Group x={20} y={30} w={400} h={270} label="téléphone : PWA" tone="api" />
+      <Box x={40} y={65} w={170} h={80} tone="api" title="Interface" lines={['JavaScript · Three.js']} />
+      <Box x={230} y={65} w={170} h={80} tone="sandbox" title="Service Worker" lines={['hors ligne']} />
+      <Box x={40} y={195} w={170} h={80} tone="db" title="localStorage" lines={['le dépôt complet']} />
+      <Box x={230} y={195} w={170} h={80} tone="queue" title="Fusion" lines={['notes datées']} />
+      <Edge points={[[125, 145], [125, 195]]} both flow="db" />
+      <Edge points={[[210, 235], [230, 235]]} both flow="queue" />
+      <Box x={560} y={195} w={180} h={80} tone="worker" title="Fonction Node.js" lines={['Neon']} />
+      <Box x={810} y={195} w={170} h={80} tone="db" title="PostgreSQL" lines={['notes · journal']} />
+      <Edge points={[[400, 235], [560, 235]]} both flow="worker" label="si partagé" lx={490} ly={225} />
+      <Edge points={[[740, 235], [810, 235]]} both flow="db" />
+    </Diagram>
+  )
+}
+
+export function VisualizerArchitecture() {
+  return (
+    <Diagram h={330} caption="Architecture de Visualizer">
+      <Group x={20} y={30} w={620} h={270} label="ma machine" tone="api" />
+      <Box x={40} y={65} w={260} h={80} tone="api" title="React 19 + TypeScript" lines={['schémas 3D et 2D · totaux']} />
+      <Box x={40} y={195} w={260} h={80} tone="db" title="localStorage" lines={['projets · export JSON']} />
+      <Box x={410} y={195} w={210} h={80} tone="worker" title="Relais local" lines={['lecture seule']} />
+      <Edge points={[[170, 145], [170, 195]]} both flow="db" />
+      <Edge points={[[300, 125], [515, 125], [515, 195]]} flow="worker" label="/relais/…" lx={450} ly={145} />
+      <Box x={740} y={65} w={240} h={80} tone="ext" title="GitHub · Vercel" lines={['appel direct']} />
+      <Box x={740} y={195} w={240} h={80} tone="ext" title="Autres hébergeurs" lines={['Render · Neon · Supabase…', 'registre .ci']} />
+      <Edge points={[[300, 90], [740, 90]]} flow="ext" label="clé en lecture seule" lx={520} ly={81} />
+      <Edge points={[[620, 235], [740, 235]]} flow="ext" />
     </Diagram>
   )
 }

@@ -2,7 +2,7 @@ export const identity = {
   name: 'Christ-Phanuel DAGBO',
   fullName: 'DAGBO Kady Christ-Phanuel',
   photo: '/files/photo.webp',
-  role: 'Ingénieur logiciel · Full-stack & Cloud',
+  role: 'Ingénieur logiciel · Full-stack, Cloud & DevOps',
   degree: 'Étudiant en Master II @ ESATIC',
   cv: '/files/CV_DAGBO_Christ-Phanuel.pdf',
   schoolLogo: '/files/logos/esatic.jpg',
@@ -11,7 +11,6 @@ export const identity = {
       Master II <strong>Génie logiciel</strong> option{' '}
       <strong>Ingénierie Data et Cloud Computing</strong>
     </>,
-    "Recherche sur l'évaluation automatique de code et la montée en charge des systèmes de correction.",
   ],
   location: "Abidjan, Côte d'Ivoire",
   email: 'dagbokady@gmail.com',
@@ -48,20 +47,6 @@ export const about = {
       <strong>fiables, performantes et orientées utilisateur</strong>.
     </>
   ),
-  interests: (
-    <>
-      Ma recherche porte sur la{' '}
-      <strong>montée en charge des plateformes de correction automatique de programmes</strong> et sur la{' '}
-      <strong>qualité des prompts de génération de code</strong> :
-    </>
-  ),
-  topics: [
-    'Évaluation automatique de programmes (correction par tests)',
-    "Parallélisme et passage à l'échelle, sur un ou plusieurs serveurs",
-    'Files de tâches persistantes et tolérance aux pannes',
-    'Exécution de code isolée (sandbox)',
-    "Évaluation et clarification des prompts de génération de code",
-  ],
 }
 
 // Du plus récent au moins récent ; `year` est l'année de début, affichée devant le titre
@@ -90,22 +75,20 @@ export const research = [
 
 export const projects = [
   {
-    tag: 'SaaS',
-    title: "CodEval · Plateforme d'évaluation pratique en programmation",
+    title: "CodEval · Épreuves universitaires en ligne, corrigées automatiquement",
     url: 'https://codeval.space',
     repo: 'https://github.com/dagbokady/codevalpublic',
     page: '/projets/codeval',
     text: (
       <>
-        Plateforme d'examens de programmation en ligne : l'enseignant prépare l'épreuve, les
-        étudiants composent directement sur la plateforme et leurs copies sont{' '}
-        <strong>corrigées et notées automatiquement</strong>. Conçue, développée et mise en ligne{' '}
+        Droit, économie, sciences ou informatique : l'enseignant prépare le sujet et son corrigé,
+        les étudiants composent en ligne et chaque copie est <strong>notée dès la clôture</strong>,
+        sous le contrôle de l'enseignant. Conçue, développée et mise en ligne{' '}
         <strong>seul</strong>, elle est aussi l'objet de mon travail de recherche.
       </>
     ),
   },
   {
-    tag: 'Web',
     title: 'EsaticShare · Plateforme de ressources académiques',
     url: 'https://esaticshare.vercel.app',
     repo: 'https://github.com/dagbokady/esaticshare',
@@ -119,7 +102,6 @@ export const projects = [
     ),
   },
   {
-    tag: 'Web',
     title: 'Cantine Vatel · Gestion de cantine scolaire',
     url: 'https://cantine-vatel-ten.vercel.app',
     repo: 'https://github.com/dagbokady/cantine-vatel',
@@ -133,7 +115,31 @@ export const projects = [
     ),
   },
   {
-    tag: 'Projet perso',
+    title: 'Visualizer · Architecture et coûts de ses projets en ligne',
+    repo: 'https://github.com/dagbokady/visualizer',
+    page: '/projets/visualizer',
+    text: (
+      <>
+        Un tableau de bord pour les développeurs : l'architecture de chaque projet déployé{' '}
+        <strong>en 3D ou en 2D</strong>, ses hébergeurs, <strong>ce qu'il coûte et ce qui expire
+        bientôt</strong>. Se remplit depuis GitHub et les hébergeurs. Code public, conçu et
+        développé <strong>seul</strong>.
+      </>
+    ),
+  },
+  {
+    title: "GazGestion · Gestion d'un dépôt de gaz (PWA)",
+    page: '/projets/gazgestion',
+    text: (
+      <>
+        Le cahier d'un dépôt de gaz familial, sur téléphone : on compte les bouteilles restantes le
+        soir, <strong>les ventes, le stock et la caisse se calculent seuls</strong>. Bouteilles en{' '}
+        <strong>3D</strong>, usage hors ligne et partage entre plusieurs téléphones. Conçue et
+        développée <strong>seul</strong>.
+      </>
+    ),
+  },
+  {
     title: 'Finanza · Gestion de budget personnelle (PWA)',
     repo: 'https://github.com/dagbokady/coffre',
     page: '/projets/finanza',
@@ -147,7 +153,6 @@ export const projects = [
     ),
   },
   {
-    tag: 'Client',
     title: "Mc.Johnson & Partners · Site vitrine d'une agence d'architecture",
     url: 'https://mc-johnson-partners.com',
     text: (

@@ -11,7 +11,7 @@ des pages personnelles de chercheurs.
 
 ## Sections
 
-- **À propos** : présentation, intérêts de recherche, contact
+- **À propos** : présentation, contact
 - **Travaux de recherche** : publications et travaux en cours ; chaque travail a sa propre page
   détaillée (`/recherche/promptqa`, `/recherche/codeval`), avec le PDF à télécharger en fin de page
 - **Projets** : projets réalisés ; chaque projet a sa propre page détaillée (`/projets/...`), avec
@@ -84,9 +84,9 @@ Tout se passe dans [`src/data/portfolio.jsx`](src/data/portfolio.jsx) :
 | Export           | Contenu                                                   |
 | ---------------- | --------------------------------------------------------- |
 | `identity`       | Nom, photo, titre, logo de l'école, bio, liens            |
-| `about`          | Texte de présentation et intérêts de recherche            |
+| `about`          | Texte de présentation                                     |
 | `research`       | Travaux de recherche (titre, lieu, année, liens)          |
-| `projects`       | Projets (étiquette, titre, lien, technologies, texte)     |
+| `projects`       | Projets (titre, lien, texte) ; logos dans `src/data/techs.js` |
 | `experience`     | Expériences (date, poste, structure, logo, description)   |
 | `education`      | Formation                                                 |
 | `skills`         | Compétences par catégorie                                 |

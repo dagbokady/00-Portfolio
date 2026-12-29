@@ -4,7 +4,7 @@ export const identity = {
   name: 'Christ-Phanuel DAGBO',
   fullName: 'DAGBO Kady Christ-Phanuel',
   photo: '/files/photo.webp',
-  role: '软件工程师 · 全栈与云计算',
+  role: '软件工程师 · 全栈与云计算、DevOps',
   degree: 'ESATIC 硕士二年级在读',
   cv: '/files/CV_DAGBO_Christ-Phanuel.pdf',
   schoolLogo: '/files/logos/esatic.jpg',
@@ -12,7 +12,6 @@ export const identity = {
     <>
       <strong>软件工程</strong>硕士，方向为<strong>数据工程与云计算</strong>
     </>,
-    '研究方向：程序自动评测，以及评测系统的扩展能力。',
   ],
   location: '科特迪瓦，阿比让',
   email: 'dagbokady@gmail.com',
@@ -37,18 +36,6 @@ export const about = {
       <strong>可靠、高效、以用户为中心</strong>的软件。
     </>
   ),
-  interests: (
-    <>
-      我的研究聚焦于<strong>程序自动评测平台的扩展能力</strong>与<strong>代码生成提示词的质量</strong>：
-    </>
-  ),
-  topics: [
-    '程序自动评测（基于测试用例的评分）',
-    '单台或多台服务器上的并行处理与横向扩展',
-    '持久化任务队列与容错',
-    '隔离环境（沙箱）中的代码执行',
-    "代码生成提示词的评估与澄清",
-  ],
 }
 
 // Du plus récent au moins récent ; `year` est l'année de début, affichée devant le titre
@@ -77,20 +64,19 @@ export const research = [
 
 export const projects = [
   {
-    tag: 'SaaS',
-    title: 'CodEval · 编程实践考核平台',
+    title: "CodEval · 自动批改的大学在线考试",
     url: 'https://codeval.space',
     repo: 'https://github.com/dagbokady/codevalpublic',
     page: '/projets/codeval',
     text: (
       <>
-        在线编程考试平台：教师布置考试，学生直接在平台上作答，答卷<strong>自动批改并评分</strong>。
+        法律、经济、理科或计算机：教师准备试题和答案，学生在线作答，
+        每份答卷<strong>在考试结束后立即评分</strong>，最终由教师决定。
         由我<strong>独立</strong>设计、开发并上线，也是我研究工作的对象。
       </>
     ),
   },
   {
-    tag: 'Web',
     title: 'EsaticShare · 学习资源共享平台',
     url: 'https://esaticshare.vercel.app',
     repo: 'https://github.com/dagbokady/esaticshare',
@@ -103,7 +89,6 @@ export const projects = [
     ),
   },
   {
-    tag: 'Web',
     title: 'Cantine Vatel · 学校食堂管理系统',
     url: 'https://cantine-vatel-ten.vercel.app',
     repo: 'https://github.com/dagbokady/cantine-vatel',
@@ -116,7 +101,29 @@ export const projects = [
     ),
   },
   {
-    tag: '个人',
+    title: 'Visualizer · 线上项目的架构与成本',
+    repo: 'https://github.com/dagbokady/visualizer',
+    page: '/projets/visualizer',
+    text: (
+      <>
+        面向开发者的仪表盘：以 <strong>3D 或 2D</strong> 展示每个已部署项目的架构、托管商、
+        <strong>费用以及即将到期的服务</strong>。可从 GitHub 和托管商导入。
+        代码公开，由我<strong>独立</strong>设计开发。
+      </>
+    ),
+  },
+  {
+    title: "GazGestion · 煤气瓶销售点管理（PWA）",
+    page: '/projets/gazgestion',
+    text: (
+      <>
+        家庭煤气销售点的手机账本：晚上只需清点剩余气瓶，
+        <strong>销量、库存和现金自动计算</strong>。气瓶以 <strong>3D</strong> 呈现，支持离线使用和多部手机共享。
+        由我<strong>独立</strong>设计开发。
+      </>
+    ),
+  },
+  {
     title: 'Finanza · 个人理财应用（PWA）',
     repo: 'https://github.com/dagbokady/coffre',
     page: '/projets/finanza',
@@ -129,7 +136,6 @@ export const projects = [
     ),
   },
   {
-    tag: '客户',
     title: "Mc.Johnson & Partners · 建筑事务所展示网站",
     url: 'https://mc-johnson-partners.com',
     text: (

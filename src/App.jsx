@@ -1,4 +1,4 @@
-import { lazy, Suspense, useEffect, useRef, useState } from 'react'
+import { Fragment, lazy, Suspense, useEffect, useRef, useState, useSyncExternalStore } from 'react'
 import {
   PAGE_LANGUAGES,
   lang,
@@ -15,6 +15,7 @@ import {
   linksName,
   linksPhoto,
 } from './data/index.js'
+import { APP_LOGOS, LOGOS, TECHS } from './data/techs.js'
 import Education from './Education.jsx'
 
 // Les pages détaillées ne sont chargées que lorsqu'on les ouvre : l'accueil reste léger
@@ -24,6 +25,8 @@ const CodEval = lazy(() => import('./Projects.jsx').then((m) => ({ default: m.Co
 const EsaticShare = lazy(() => import('./Projects.jsx').then((m) => ({ default: m.EsaticShare })))
 const CantineVatel = lazy(() => import('./Projects.jsx').then((m) => ({ default: m.CantineVatel })))
 const Finanza = lazy(() => import('./Projects.jsx').then((m) => ({ default: m.Finanza })))
+const GazGestion = lazy(() => import('./Projects.jsx').then((m) => ({ default: m.GazGestion })))
+const Visualizer = lazy(() => import('./Projects.jsx').then((m) => ({ default: m.Visualizer })))
 
 // Langues proposées : français, anglais, japonais, chinois et russe sont de vraies pages
 // (/, /en, /ja, /zh, /ru) ; espagnol et allemand sont traduits depuis le français par Google Traduction
@@ -54,8 +57,8 @@ const ICONS = {
       <circle cx="12" cy="9" r="2.8" fill="#fff" />
     </>
   ),
-  phone: (
-    <path fill="#34A853" d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.58.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1C10.6 21 3 13.4 3 4c0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02L6.6 10.8Z" />
+  whatsapp: (
+    <path fill="#25D366" d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z" />
   ),
   mail: (
     <g transform="scale(.5)">
@@ -257,15 +260,28 @@ function LanguagePicker() {
 // Adresse de la page, sans barre oblique finale
 const path = window.location.pathname.replace(/\/+$/, '')
 
+// Grand écran : la recherche passe avant les projets. Tablette et téléphone : les projets d'abord.
+// Même seuil que le passage à une seule colonne dans style.css
+const wideScreen = window.matchMedia('(min-width: 861px)')
+const onWideChange = (update) => {
+  wideScreen.addEventListener('change', update)
+  return () => wideScreen.removeEventListener('change', update)
+}
+const useResearchFirst = () => useSyncExternalStore(onWideChange, () => wideScreen.matches)
+const worksOrder = (researchFirst) => (researchFirst ? ['research', 'projects'] : ['projects', 'research'])
+
 // Sur une page détaillée, les liens ramènent aux sections de la page d'accueil
 function TopNav({ home }) {
   const base = home ? '' : '/'
+  const researchFirst = useResearchFirst()
+  const byId = Object.fromEntries(ui.nav.map((item) => [item.id, item]))
+  const nav = ['about', ...worksOrder(researchFirst), 'experience'].map((id) => byId[id])
   return (
     <nav className="topnav">
       <div className="topnav-inner">
         <div className="topnav-links">
           <a href={`${base}#top`} className="brand">{ui.home}</a>
-          {ui.nav.map((item) => (
+          {nav.map((item) => (
             <a key={item.id} href={`${base}#${item.id}`}>{item.label}</a>
           ))}
           <a href="/liens">{ui.links}</a>
@@ -380,8 +396,10 @@ function Sidebar() {
             <a href={`mailto:${identity.email}`}>{ui.email}</a>
           </li>
           <li>
-            <Icon name="phone" />
-            <a href={`tel:${identity.phone.replace(/\s/g, '')}`}>{identity.phone}</a> · <a href={`https://wa.me/${identity.phone.replace(/\D/g, '')}`} {...external('https://wa.me/')}>WhatsApp</a>
+            <a className="whatsapp-link" href={`https://wa.me/${identity.phone.replace(/\D/g, '')}`} {...external('https://wa.me/')} aria-label="WhatsApp" title="WhatsApp">
+              <Icon name="whatsapp" />
+            </a>
+            <a href={`tel:${identity.phone.replace(/\s/g, '')}`}>{identity.phone}</a>
           </li>
           {identity.links.map((link) => (
             <li key={link.href}>
@@ -495,8 +513,59 @@ function ProjectMenu({ project }) {
   )
 }
 
+const projectName = (project) => project.title.split(' · ')[0]
+
+// Logo de l'application ; décoratif, le nom du projet est écrit juste à côté
+function AppLogo({ project }) {
+  const file = APP_LOGOS[projectName(project)]
+  return file ? <img className="app-logo" src={`/files/logos/projets/${file}.webp`} alt="" width="24" height="24" /> : null
+}
+
+// Logos des technologies, derrière le titre du projet
+function TechLogos({ project }) {
+  const techs = TECHS[projectName(project)] ?? []
+  return (
+    <span className="tech-logos notranslate" translate="no">
+      {techs.map((id) => (
+        <svg key={id} viewBox="0 0 24 24" role="img" aria-label={LOGOS[id].name} fill={LOGOS[id].color}>
+          <title>{LOGOS[id].name}</title>
+          <path d={LOGOS[id].path} />
+        </svg>
+      ))}
+    </span>
+  )
+}
+
 function Home() {
   useSectionReveal()
+  const researchFirst = useResearchFirst()
+  const works = {
+    projects: (
+      <Section id="projects" title={ui.sections.projects}>
+        <ol className="papers">
+          {projects.map((p) => (
+            <li key={p.title} className="paper">
+              <AppLogo project={p} />
+              {p.page ? <a className="project-title" href={p.page}><strong>{p.title}</strong></a> : <strong>{p.title}</strong>}
+              <TechLogos project={p} />
+              <div className="project-text">
+                {p.text} <ProjectMenu project={p} />
+              </div>
+            </li>
+          ))}
+        </ol>
+      </Section>
+    ),
+    research: (
+      <Section id="research" title={ui.sections.research}>
+        <ol className="papers">
+          {research.map((paper) => (
+            <Paper key={paper.title} paper={paper} />
+          ))}
+        </ol>
+      </Section>
+    ),
+  }
   return (
     <>
       <a className="skip-link" href="#main">{ui.skip}</a>
@@ -507,42 +576,16 @@ function Home() {
         <main className="content" id="main">
           <Section id="about" title={ui.sections.about}>
             <p>{about.intro}</p>
-            <p>{about.interests}</p>
-            <ul className="topics">
-              {about.topics.map((topic) => (
-                <li key={topic}>{topic}</li>
-              ))}
-            </ul>
             <p>
               {ui.email} : <a href={`mailto:${identity.email}`}>{identity.email}</a>
               <br />
-              <a href={`tel:${identity.phone.replace(/\s/g, '')}`}>{identity.phone}</a> · <a href={`https://wa.me/${identity.phone.replace(/\D/g, '')}`} {...external('https://wa.me/')}>WhatsApp</a>
+              <a href={`tel:${identity.phone.replace(/\s/g, '')}`}>{identity.phone}</a>
               <br />
               {ui.location} : {identity.location}
             </p>
           </Section>
 
-          <Section id="projects" title={ui.sections.projects}>
-            <ol className="papers">
-              {projects.map((p) => (
-                <li key={p.title} className="paper">
-                  <span className="venue-tag">[{p.tag}]</span>{' '}
-                  {p.page ? <a className="project-title" href={p.page}><strong>{p.title}</strong></a> : <strong>{p.title}</strong>}.
-                  <div className="project-text">
-                    {p.text} <ProjectMenu project={p} />
-                  </div>
-                </li>
-              ))}
-            </ol>
-          </Section>
-
-          <Section id="research" title={ui.sections.research}>
-            <ol className="papers">
-              {research.map((paper) => (
-                <Paper key={paper.title} paper={paper} />
-              ))}
-            </ol>
-          </Section>
+          {worksOrder(researchFirst).map((id) => <Fragment key={id}>{works[id]}</Fragment>)}
 
           <Section id="experience" title={ui.sections.experience}>
             <h3 className="sub-title">{ui.experience}</h3>
@@ -636,6 +679,8 @@ const PAGES = {
   '/projets/esaticshare': EsaticShare,
   '/projets/cantine-vatel': CantineVatel,
   '/projets/finanza': Finanza,
+  '/projets/gazgestion': GazGestion,
+  '/projets/visualizer': Visualizer,
   '/liens': Links,
 }
 
@@ -644,8 +689,7 @@ function App() {
   if (!Page) return <Home />
   return (
     <>
-      {/* La page « Liens » s'affiche seule, sans barre de navigation */}
-      {Page !== Links && <TopNav />}
+      <TopNav />
       <Suspense fallback={null}>
         <Page />
       </Suspense>

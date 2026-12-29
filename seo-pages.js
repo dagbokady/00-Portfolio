@@ -19,6 +19,8 @@ function homeMain(t) {
           <li><a href="/projets/codeval">${t.codeval}</a> (FastAPI, PostgreSQL, Docker, React)</li>
           <li><a href="/projets/esaticshare">${t.esaticshare}</a> (FastAPI, PostgreSQL, JWT, React)</li>
           <li><a href="/projets/cantine-vatel">${t.cantine}</a> (FastAPI, PostgreSQL, React, Tailwind CSS)</li>
+          <li><a href="/projets/visualizer">${t.visualizer}</a> (React, TypeScript, React Flow)</li>
+          <li><a href="/projets/gazgestion">${t.gazgestion}</a> (JavaScript, Three.js, PostgreSQL, PWA)</li>
           <li><a href="/projets/finanza">${t.finanza}</a> (FastAPI, PostgreSQL, React, PWA)</li>
         </ul>
         <h2>${t.research}</h2>
@@ -58,9 +60,11 @@ export const homeLanguages = [
       study: "Master's student in Software Engineering, specialising in Data Engineering and Cloud Computing, at ESATIC. Research on scaling automated programming assessment platforms.",
       cv: 'Download my CV (PDF)',
       projects: 'Projects',
-      codeval: 'CodEval, practical programming assessment platform',
+      codeval: 'CodEval, online university exams graded automatically',
       cantine: 'Cantine Vatel, school canteen management',
       esaticshare: 'EsaticShare, academic resource sharing platform',
+      visualizer: 'Visualizer, architecture and costs of your live projects',
+      gazgestion: 'GazGestion, gas bottle depot management (PWA)',
       finanza: 'Finanza, personal budgeting app (PWA)',
       research: 'Research',
       promptqa: 'PromptQA, a chatbot that assesses and clarifies code generation prompts (in French)',
@@ -89,9 +93,11 @@ export const homeLanguages = [
       study: 'ESATIC ソフトウェア工学修士課程（データエンジニアリング・クラウドコンピューティング専攻）。プログラム自動採点プラットフォームのスケーラビリティを研究。',
       cv: '履歴書をダウンロード（PDF、フランス語）',
       projects: 'プロジェクト',
-      codeval: 'CodEval · プログラミング実技評価プラットフォーム',
+      codeval: 'CodEval · 自動採点のオンライン大学試験',
       cantine: 'Cantine Vatel · 学校給食管理システム',
       esaticshare: 'EsaticShare · 学習リソース共有プラットフォーム',
+      visualizer: 'Visualizer · 公開中プロジェクトの構成とコスト',
+      gazgestion: 'GazGestion · ガスボンベ販売所の管理（PWA）',
       finanza: 'Finanza · 個人向け家計管理アプリ（PWA）',
       research: '研究',
       promptqa: 'PromptQA · コード生成プロンプトを評価・明確化するチャットボット（フランス語）',
@@ -120,9 +126,11 @@ export const homeLanguages = [
       study: 'ESATIC 软件工程硕士在读，方向为数据工程与云计算。研究程序自动评测平台的扩展能力。',
       cv: '下载我的简历（PDF，法语）',
       projects: '项目',
-      codeval: 'CodEval · 编程实践考核平台',
+      codeval: 'CodEval · 自动批改的大学在线考试',
       cantine: 'Cantine Vatel · 学校食堂管理系统',
       esaticshare: 'EsaticShare · 学习资源共享平台',
+      visualizer: 'Visualizer · 线上项目的架构与成本',
+      gazgestion: 'GazGestion · 煤气瓶销售点管理（PWA）',
       finanza: 'Finanza · 个人理财应用（PWA）',
       research: '研究',
       promptqa: 'PromptQA · 评估并澄清代码生成提示词的聊天机器人（法语）',
@@ -151,9 +159,11 @@ export const homeLanguages = [
       study: 'Магистрант ESATIC по программной инженерии, специализация «Инженерия данных и облачные вычисления». Исследую масштабирование платформ автоматической проверки программ.',
       cv: 'Скачать резюме (PDF, на французском)',
       projects: 'Проекты',
-      codeval: 'CodEval · платформа практической оценки по программированию',
+      codeval: 'CodEval · университетские экзамены онлайн с автоматической проверкой',
       cantine: 'Cantine Vatel · управление школьной столовой',
       esaticshare: 'EsaticShare · платформа обмена учебными материалами',
+      visualizer: 'Visualizer · архитектура и расходы проектов в сети',
+      gazgestion: 'GazGestion · учёт на складе газовых баллонов (PWA)',
       finanza: 'Finanza · приложение для личного бюджета (PWA)',
       research: 'Исследования',
       promptqa: 'PromptQA · чат-бот для оценки и уточнения промптов для генерации кода (на французском)',
@@ -188,7 +198,7 @@ export const pages = [
       'Recherche de Christ-Phanuel Dagbo (ESATIC, 2026) : quatre architectures comparées pour la correction automatique de code et une file de tâches PostgreSQL.',
     keywords:
       'correction automatique de programmes, évaluation automatique de code, montée en charge, passage à l\'échelle, file de tâches, PostgreSQL, sandbox, CodEval, recherche ESATIC, mémoire Master génie logiciel, Christ-Phanuel DAGBO',
-    image: '/files/projets/codeval/fonctionnement.webp',
+    image: '/files/projets/codeval/correction.webp',
     datePublished: '2026-09-20',
   },
   {
@@ -196,12 +206,12 @@ export const pages = [
     type: 'SoftwareApplication',
     name: 'CodEval',
     appUrl: 'https://codeval.space',
-    title: "CodEval · Plateforme d'évaluation pratique en programmation · Christ-Phanuel DAGBO",
+    title: "CodEval · Épreuves universitaires en ligne corrigées automatiquement · Christ-Phanuel DAGBO",
     description:
-      "CodEval, plateforme SaaS d'examens de code en ligne créée par Christ-Phanuel Dagbo : correction automatique en sandbox par jeux de tests. FastAPI, React.",
+      "CodEval, plateforme d'épreuves universitaires en ligne créée par Christ-Phanuel Dagbo : toutes matières, copies corrigées dès la clôture. FastAPI, React.",
     keywords:
-      "CodEval, plateforme d'évaluation en programmation, correction automatique, examen de programmation en ligne, sandbox, FastAPI, PostgreSQL, Docker, React, SaaS éducation Côte d'Ivoire, Christ-Phanuel DAGBO",
-    image: '/files/projets/codeval/landing-light.webp',
+      "CodEval, épreuves en ligne, examen universitaire en ligne, QCM, plateforme d'évaluation en programmation, correction automatique, examen de programmation en ligne, sandbox, FastAPI, PostgreSQL, Docker, React, SaaS éducation Côte d'Ivoire, Christ-Phanuel DAGBO",
+    image: '/files/projets/codeval/accueil.webp',
   },
   {
     path: '/projets/cantine-vatel',
@@ -237,6 +247,28 @@ export const pages = [
     keywords:
       "Finanza, gestion de budget, finances personnelles, PWA, épargne, mobile money, FCFA, FastAPI, PostgreSQL, React, TypeScript, Christ-Phanuel DAGBO",
     image: '/files/projets/coffre/accueil.webp',
+  },
+  {
+    path: '/projets/visualizer',
+    type: 'SoftwareApplication',
+    name: 'Visualizer',
+    title: 'Visualizer · Architecture et coûts de ses projets en ligne · Christ-Phanuel DAGBO',
+    description:
+      "Visualizer, outil open source de Christ-Phanuel Dagbo : architecture 3D des projets déployés, hébergeurs, prix et renouvellements. React, TypeScript.",
+    keywords:
+      "Visualizer, architecture logicielle, coût d'hébergement, renouvellement de domaine, tableau de bord développeur, Vercel, Render, Neon, Supabase, open source, AGPL, React, TypeScript, React Flow, Christ-Phanuel DAGBO",
+    image: '/files/projets/visualizer/projet-3d.webp',
+  },
+  {
+    path: '/projets/gazgestion',
+    type: 'SoftwareApplication',
+    name: 'GazGestion',
+    title: "GazGestion · Application de gestion d'un dépôt de gaz (PWA) · Christ-Phanuel DAGBO",
+    description:
+      "GazGestion, PWA créée par Christ-Phanuel Dagbo pour un dépôt de gaz : stock, ventes et caisse calculés, bouteilles en 3D, hors ligne. Three.js.",
+    keywords:
+      "GazGestion, dépôt de gaz, gestion de stock, bouteilles de gaz, caisse, FCFA, Côte d'Ivoire, PWA, hors ligne, Three.js, 3D, JavaScript, PostgreSQL, Neon, Christ-Phanuel DAGBO",
+    image: '/files/projets/gazgestion/journee.webp',
   },
   {
     path: '/liens',
