@@ -329,6 +329,8 @@ function Avatar({ src = identity.photo }) {
     <div className="avatar-wrap">
       <img className="gold-frame" src="/files/cadre-dore.webp" alt="" aria-hidden="true" />
       <img className="avatar" src={src} alt={identity.name} />
+      <span className="gold-shine" aria-hidden="true" />
+      <span className="gold-sparks" aria-hidden="true"><i /><i /><i /><i /></span>
     </div>
   )
 }
@@ -375,11 +377,17 @@ function Sidebar() {
             </li>
           ))}
         </ul>
-        {/* Sur téléphone : le bouton contact passe ici, juste avant « À propos » */}
-        <a className="cta-button cta-primary side-contact" href={contactHref}>
-          <Icon name="mail" />
-          {ui.contact}
-        </a>
+        {/* Sur téléphone : contact et CV passent ici, côte à côte, juste avant « À propos » */}
+        <div className="side-actions">
+          <a className="cta-button cta-primary" href={contactHref}>
+            <Icon name="mail" />
+            {ui.contact}
+          </a>
+          <a className="cta-button cta-primary" href={identity.cv} download>
+            <Icon name="file" />
+            {ui.downloadCv}
+          </a>
+        </div>
       </div>
       {/* Compétences transversales, contacts et CV : sur téléphone, passent en bas de page */}
       <div className="side-footer">

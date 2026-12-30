@@ -3,15 +3,15 @@
   --muted: #5c5c5c;
   --line: #e6e3dc;
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
-  /* Site blanc ; l'or, assorti au cadre de la photo, ne sert qu'aux filets et aux liens. Tout changement de teinte se fait ici. */
-  --accent: #85600f; /* or foncé, lisible en texte sur fond blanc */
-  --accent-hover: #684a08;
-  --gold: #d4ab4b; /* or clair, pour les filets et les bordures */
-  --accent-soft: #fdfaf2; /* survol des boutons */
-  --accent-line: #e6d3a0;
+  /* Site blanc ; l'or, pris dans la couronne de la photo, ne sert qu'aux filets et aux liens. Tout changement de teinte se fait ici. */
+  --accent: #9c5a00; /* ambre profond de la couronne, lisible en texte sur fond blanc */
+  --accent-hover: #7a4300;
+  --gold: #dc9a1c; /* or vif de la couronne, pour les filets et les bordures */
+  --accent-soft: #fff9ec; /* survol des boutons */
+  --accent-line: #f0cf86;
   --panel: #fff;
   --tab: var(--accent);
-  --gold-ink: #7a5a12;
+  --gold-ink: #8f5200;
   --link: var(--accent);
   --venue: var(--accent-hover);
   --nav: #665f58;
@@ -219,6 +219,19 @@ body { top: 0 !important; }
   object-fit: cover;
   object-position: 50% 30%;
 }
+/* Ombre du cadre sur le bord de la photo : elle paraît posée dedans */
+.avatar-wrap::after {
+  content: '';
+  position: absolute;
+  left: 49.94%;
+  top: 50.4%;
+  width: 83.4%;
+  aspect-ratio: 1;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  box-shadow: inset 0 5px 9px rgba(60, 34, 0, .42), inset 0 0 5px rgba(60, 34, 0, .3);
+  pointer-events: none;
+}
 .gold-frame {
   position: absolute;
   inset: 0;
@@ -226,6 +239,57 @@ body { top: 0 !important; }
   height: 100%;
   z-index: 1;
   pointer-events: none;
+  filter: drop-shadow(0 1px 1.5px rgba(74, 44, 0, .4));
+}
+/* Reflet qui glisse sur l'or : l'image du cadre sert de masque, la photo n'est pas touchée */
+.gold-shine {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  overflow: hidden;
+  pointer-events: none;
+  -webkit-mask: url(/files/cadre-dore.webp) center / 100% 100% no-repeat;
+  mask: url(/files/cadre-dore.webp) center / 100% 100% no-repeat;
+}
+.gold-shine::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(115deg, transparent 40%, rgba(255, 240, 170, .6) 50%, transparent 60%);
+  transform: translateX(-100%);
+  animation: gold-shine 6s ease-in-out infinite;
+}
+@keyframes gold-shine {
+  45%, 100% { transform: translateX(100%); }
+}
+/* Éclats : étoiles à quatre branches, posées sur les reliefs et allumées tour à tour */
+.gold-sparks { position: absolute; inset: 0; z-index: 3; pointer-events: none; }
+.gold-sparks i {
+  position: absolute;
+  width: 18px;
+  height: 18px;
+  margin: -9px 0 0 -9px;
+  opacity: 0;
+  filter: drop-shadow(0 0 2px #ffd34d) drop-shadow(0 0 1px #b06a00);
+  animation: gold-spark 6s ease-in-out infinite;
+}
+.gold-sparks i::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: #fffdf0;
+  clip-path: polygon(50% 0, 57% 43%, 100% 50%, 57% 57%, 50% 100%, 43% 57%, 0 50%, 43% 43%);
+}
+.gold-sparks i:nth-child(1) { left: 24%; top: 11%; }
+.gold-sparks i:nth-child(2) { left: 95%; top: 46.5%; animation-delay: 1.6s; }
+.gold-sparks i:nth-child(3) { left: 50%; top: 94.5%; animation-delay: 3.1s; }
+.gold-sparks i:nth-child(4) { left: 6%; top: 60%; animation-delay: 4.5s; }
+@keyframes gold-spark {
+  0%, 18%, 100% { opacity: 0; transform: scale(.2) rotate(-20deg); }
+  9% { opacity: 1; transform: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .gold-shine, .gold-sparks { display: none; }
 }
 .name {
   margin: 24px 0 4px;
@@ -350,7 +414,7 @@ body { top: 0 !important; }
   padding: 0;
   border-bottom: 2px solid transparent;
   /* Filet sous le titre : or à gauche, qui s'efface vers la droite */
-  border-image: linear-gradient(90deg, var(--gold), rgba(168, 132, 44, .45) 70%, rgba(168, 132, 44, 0)) 1;
+  border-image: linear-gradient(90deg, var(--gold), rgba(220, 154, 28, .45) 70%, rgba(220, 154, 28, 0)) 1;
   font-size: 18px;
   line-height: 28px;
   font-weight: 700;
@@ -807,11 +871,12 @@ a.paper-title:hover { color: var(--link); }
 }
 .availability strong { color: var(--accent-hover); }
 .availability-cta { margin-top: 0; }
-.side-contact { display: none; }
+.side-actions { display: none; }
 @media (max-width: 860px) {
   .availability { border-bottom: 2px solid var(--accent-line); }
   .availability-cta { display: none; }
-  .side-contact { display: inline-flex; margin-top: 18px; }
+  .side-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 18px; }
+  .side-actions .cta-button { margin-top: 0; min-height: 44px; }
 }
 @media (max-width: 600px) {
   .availability-inner { padding: 12px 16px; font-size: 14px; }
@@ -827,7 +892,7 @@ a.paper-title:hover { color: var(--link); }
   margin-left: 8px;
   padding: 0 0 1px;
   border: 0;
-  border-bottom: 1px solid rgba(168, 132, 44, .55);
+  border-bottom: 1px solid rgba(220, 154, 28, .55);
   background: none;
   color: var(--tab);
   font: inherit;
