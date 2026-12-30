@@ -47,20 +47,6 @@ const CONTACT_ICON = (
   </svg>
 )
 
-// Chiffres clés sous le titre : [valeur, ce qu'elle compte]
-function KeyFigures({ items }) {
-  return (
-    <dl className="p-figures">
-      {items.map(([value, label]) => (
-        <div key={label}>
-          <dt>{label}</dt>
-          <dd>{value}</dd>
-        </div>
-      ))}
-    </dl>
-  )
-}
-
 // Applications pour téléphone : trois écrans côte à côte en haut de page, coupés en bas
 function PhoneHero({ images }) {
   return (
@@ -134,7 +120,7 @@ const ESATICSHARE_REFS = [
   { text: <>MDN, applications web progressives (manifeste et Service Worker).</>, href: 'https://developer.mozilla.org/fr/docs/Web/Progressive_web_apps' },
 ]
 
-function ProjectPage({ title, tagline, kicker, site, repo, publicSource, figures, hero, children }) {
+function ProjectPage({ title, tagline, kicker, site, repo, publicSource, hero, children }) {
   useEffect(() => {
     const previous = document.title
     document.title = `${title} · ${identity.name}`
@@ -152,7 +138,6 @@ function ProjectPage({ title, tagline, kicker, site, repo, publicSource, figures
         </h1>
         <p className="r-subtitle">{tagline}</p>
         <ProjectLinks site={site} repo={repo} />
-        <KeyFigures items={figures} />
         {hero && <PhoneHero images={hero} />}
       </header>
       {children}
@@ -183,7 +168,6 @@ export function CodEval() {
   return (
     <ProjectPage
       title="CodEval"
-      figures={[["≈ 77 000", "lignes de code"], ["119", "tests côté serveur"], ["26", "migrations de base"], ["3", "rôles"]]}
       kicker="SaaS · Projet personnel · En production"
       tagline="Des épreuves universitaires en ligne, toutes matières, corrigées dès la clôture."
       site="https://codeval.space"
@@ -201,6 +185,113 @@ export function CodEval() {
           <strong>Le code source est privé.</strong> Le dépôt public présente le projet : ce qu'il
           fait, comment il est construit et les choix techniques qui le structurent.
         </aside>
+      </section>
+
+      <section>
+        <h2>Fonctionnalités</h2>
+        <p>
+          Le parcours complet d'une épreuve, vu par l'enseignant puis par l'étudiant. Les noms et
+          les notes des captures sont fictifs.
+        </p>
+
+        <h3>Côté enseignant</h3>
+        <p>
+          <strong>Suivre ses classes.</strong> L'accueil réunit la session en cours, les copies à
+          corriger, l'évolution de la moyenne, l'agenda et les élèves à suivre. Les étudiants
+          rejoignent une classe par code ou par lien d'invitation.
+        </p>
+        <Picture src={`${CODEVAL_IMG}/prof-accueil.webp`} alt="Accueil de l'enseignant : session en direct, évolution de la moyenne, agenda et élèves à suivre" caption="L'accueil de l'enseignant" />
+        <p>
+          <strong>Composer le sujet.</strong> Il s'écrit <strong>sur la feuille elle-même</strong>,
+          telle que l'étudiant la recevra, avec le corrigé à l'encre rouge. Les exercices se
+          rangent dans une banque réutilisable ou se partagent entre enseignants dans un espace
+          communautaire.
+        </p>
+        <Picture src={`${CODEVAL_IMG}/prof-sujet.webp`} alt="Éditeur de sujet : QCM et vrai ou faux avec les bonnes réponses entourées en rouge" caption="Le sujet et son corrigé se préparent au même endroit" />
+        <p>
+          <strong>Surveiller en direct.</strong> Qui compose, qui a rendu, qui a quitté la page :
+          tout se lit pendant l'épreuve, que l'enseignant peut prolonger ou clôturer à tout moment.
+        </p>
+        <Picture src={`${CODEVAL_IMG}/prof-session.webp`} alt="Suivi de session : temps restant, étudiants connectés, sorties détectées et copies rendues" caption="Le suivi de l'épreuve en temps réel" />
+        <p>
+          <strong>Relire et ajuster.</strong> Les notes arrivent dès la clôture. L'enseignant relit
+          chaque copie, écrit ses appréciations et modifie une note si besoin ; chaque{' '}
+          <strong>réajustement est tracé</strong> (auteur, ancienne note, motif, date). Il rend les
+          copies quand il le décide.
+        </p>
+        <Picture src={`${CODEVAL_IMG}/prof-resultats.webp`} alt="Résultats d'un devoir : moyenne, répartition des notes et relevé par exercice" caption="Les résultats d'un devoir, avant la remise des copies" />
+        <Picture src={`${CODEVAL_IMG}/prof-copie.webp`} alt="Copie de langage C corrigée : le programme de l'étudiant et le résultat des jeux de tests" caption="Un programme compilé, lancé et noté sur ses jeux de tests" />
+        <p>
+          <strong>Tenir le relevé.</strong> Notes et moyennes par matière, rattrapage réservé aux
+          étudiants choisis, export Excel.
+        </p>
+        <Picture src={`${CODEVAL_IMG}/notes-classe.webp`} alt="Tableau des notes de la classe avec moyennes et export Excel" caption="Notes et moyennes de la classe, prêtes à exporter" />
+
+        <h3>Côté étudiant</h3>
+        <p>
+          <strong>Retrouver ses épreuves.</strong> En cours, à venir ou terminées, avec le temps
+          restant et les notes publiées.
+        </p>
+        <Picture src={`${CODEVAL_IMG}/etudiant-accueil.webp`} alt="Accueil de l'étudiant : épreuve en cours, épreuve à venir et notes des épreuves terminées" caption="L'accueil de l'étudiant" />
+        <p>
+          <strong>Composer comme dans une salle d'examen.</strong> L'étudiant avance de question en
+          question, avec le temps restant et l'état de l'enregistrement toujours visibles.
+        </p>
+        <Picture src={`${CODEVAL_IMG}/etudiant-epreuve.webp`} alt="Épreuve en cours : une question de biologie, le compte à rebours et l'avancement" caption="L'épreuve, côté étudiant" />
+        <ul>
+          <li><strong>Plein écran, collage bloqué, sorties de page signalées</strong>, selon les règles fixées par l'enseignant. Au-delà du nombre de sorties autorisé, la copie est gelée.</li>
+          <li><strong>Résistance aux coupures</strong> : les réponses restent sur l'appareil et repartent vers le serveur au retour du réseau.</li>
+          <li><strong>Compte à rebours synchronisé sur l'horloge du serveur</strong>, pas sur celle du poste.</li>
+        </ul>
+        <p>
+          <strong>Comprendre sa note.</strong> Une fois les résultats publiés, l'étudiant retrouve
+          sa copie annotée, question par question, avec l'appréciation de l'enseignant et le corrigé.
+        </p>
+        <Picture src={`${CODEVAL_IMG}/etudiant-copie.webp`} alt="Copie de biologie corrigée et notée 16 sur 20" caption="La copie corrigée" />
+        <Picture src={`${CODEVAL_IMG}/etudiant-corrige.webp`} alt="Corrigé du devoir, avec les réponses attendues en vert" caption="Le corrigé, disponible après la publication" />
+        <p>
+          <strong>Contester une question.</strong> L'étudiant explique ce qui mérite d'être relu ;
+          l'enseignant accepte ou refuse, en répondant dans les deux cas.
+        </p>
+        <Picture src={`${CODEVAL_IMG}/etudiant-reclamation.webp`} alt="Fenêtre de réclamation sur une question, avec le motif de l'étudiant" caption="Une réclamation porte sur une question précise" />
+
+        <h3>Des questions pour chaque matière</h3>
+        <Table
+          rows={[
+            ['Type', 'Correction'],
+            ['QCM', 'Choix unique ou multiple, note partielle'],
+            ['Vrai ou faux', "Proportion d'affirmations correctement tranchées"],
+            ['Correspondance', 'Proportion de paires correctement reliées'],
+            ['Réponse rédigée', "Formulations acceptées ou notions attendues, chacune rapportant ses points ; évaluation par IA si l'enseignant l'active"],
+            ['Texte à trous et tableau', 'Chaque case est notée à part, avec une image dans l\'énoncé si besoin'],
+            ['Code en langage C', 'Compilation, exécution en bac à sable et jeux de tests (C++ et Python bientôt ouverts)'],
+            ['Algorithme', "Écrit dans la notation du cours, traduit en Python, puis soumis au même bac à sable et aux mêmes tests"],
+          ]}
+        />
+        <Picture src={`${CODEVAL_IMG}/copie-informatique.webp`} alt="Copie d'algorithmique et langage C corrigée" caption="En informatique, le programme est compilé puis lancé sur les jeux de tests" />
+        <Picture src={`${CODEVAL_IMG}/copie-biologie.webp`} alt="Copie de biologie corrigée, avec un schéma et un texte à trous" caption="En biologie, un schéma et un texte à trous" />
+
+        <h3>L'IA, en option</h3>
+        <p>
+          Les QCM, les vrais ou faux et les programmes sont corrigés sans IA. L'enseignant peut
+          brancher sa propre clé (Gemini, OpenAI, Anthropic ou Mistral) pour évaluer des réponses
+          rédigées ou préparer un sujet. Aucune note n'est visible avant qu'il ne la publie.
+        </p>
+
+        <h3>Côté administration</h3>
+        <p>
+          Validation des demandes d'accès des enseignants, gestion des écoles, des utilisateurs et
+          des classes, ouverture ou fermeture des langages, journal d'audit filtrable.
+        </p>
+
+        <h3>Sur téléphone</h3>
+        <p>
+          CodEval s'installe comme une application depuis le navigateur, sans passer par un store,
+          sur Android, iPhone, iPad et ordinateur.
+        </p>
+        <div className="p-phones p-single">
+          <Picture src={`${CODEVAL_IMG}/mobile.webp`} alt="CodEval sur téléphone" caption="Version mobile" />
+        </div>
       </section>
 
       <section>
@@ -237,65 +328,6 @@ export function CodEval() {
         <h2>Comment ça fonctionne</h2>
         <CodevalWorkflow />
         <Picture src={`${CODEVAL_IMG}/correction.webp`} alt="Correction en cours : les notes apparaissent copie par copie" caption="À la clôture, chaque réponse est comparée au corrigé (données d'exemple)" />
-      </section>
-
-      <section>
-        <h2>Fonctionnalités</h2>
-        <h3>Des questions pour chaque matière</h3>
-        <Table
-          rows={[
-            ['Type', 'Correction'],
-            ['QCM', 'Choix unique ou multiple, note partielle'],
-            ['Vrai ou faux', "Proportion d'affirmations correctement tranchées"],
-            ['Correspondance', 'Proportion de paires correctement reliées'],
-            ['Réponse rédigée', "Formulations acceptées ou notions attendues, chacune rapportant ses points ; évaluation par IA si l'enseignant l'active"],
-            ['Texte à trous et tableau', 'Chaque case est notée à part, avec une image dans l\'énoncé si besoin'],
-            ['Code en langage C', 'Compilation, exécution en bac à sable et jeux de tests (C++ et Python bientôt ouverts)'],
-            ['Algorithme', "Écrit dans la notation du cours, traduit en Python, puis soumis au même bac à sable et aux mêmes tests"],
-          ]}
-        />
-        <Picture src={`${CODEVAL_IMG}/copie-informatique.webp`} alt="Copie d'algorithmique et langage C corrigée" caption="En informatique, le programme est compilé puis lancé sur les jeux de tests" />
-        <Picture src={`${CODEVAL_IMG}/copie-biologie.webp`} alt="Copie de biologie corrigée, avec un schéma et un texte à trous" caption="En biologie, un schéma et un texte à trous" />
-
-        <h3>Une salle d'examen dans le navigateur</h3>
-        <ul>
-          <li><strong>Plein écran obligatoire, collage bloqué, sorties de page signalées</strong>, selon les règles fixées par l'enseignant. Au-delà du nombre de sorties autorisé, la copie est gelée.</li>
-          <li><strong>Résistance aux coupures</strong> : les réponses restent sur l'appareil et repartent vers le serveur au retour du réseau.</li>
-          <li><strong>Compte à rebours synchronisé sur l'horloge du serveur</strong>, pas sur celle du poste.</li>
-          <li><strong>Suivi en direct</strong> côté enseignant : qui compose, qui a rendu, journal des incidents ; prolongation ou clôture à tout moment.</li>
-        </ul>
-
-        <h3>Côté enseignant</h3>
-        <ul>
-          <li>Le sujet se compose <strong>sur la feuille elle-même</strong>, telle que l'étudiant la recevra, avec le corrigé à l'encre rouge.</li>
-          <li>Banque d'exercices réutilisables et espace communautaire de sujets partagés entre enseignants.</li>
-          <li>Relecture des copies, appréciations, <strong>réajustement de note tracé</strong> (auteur, ancienne note, motif, date) et réclamations des étudiants, question par question.</li>
-          <li>Rattrapage réservé aux étudiants choisis, relevé de notes par matière avec moyennes, export Excel.</li>
-          <li>Classes rejointes par code ou par lien d'invitation.</li>
-        </ul>
-        <Picture src={`${CODEVAL_IMG}/notes-classe.webp`} alt="Tableau des notes de la classe avec moyennes et export Excel" caption="Notes et moyennes de la classe, prêtes à exporter (données d'exemple)" />
-
-        <h3>L'IA, en option</h3>
-        <p>
-          Les QCM, les vrais ou faux et les programmes sont corrigés sans IA. L'enseignant peut
-          brancher sa propre clé (Gemini, OpenAI, Anthropic ou Mistral) pour évaluer des réponses
-          rédigées ou préparer un sujet. Aucune note n'est visible avant qu'il ne la publie.
-        </p>
-
-        <h3>Côté administration</h3>
-        <p>
-          Validation des demandes d'accès des enseignants, gestion des écoles, des utilisateurs et
-          des classes, ouverture ou fermeture des langages, journal d'audit filtrable.
-        </p>
-
-        <h3>Sur téléphone</h3>
-        <p>
-          CodEval s'installe comme une application depuis le navigateur, sans passer par un store,
-          sur Android, iPhone, iPad et ordinateur.
-        </p>
-        <div className="p-phones p-single">
-          <Picture src={`${CODEVAL_IMG}/mobile.webp`} alt="CodEval sur téléphone" caption="Version mobile" />
-        </div>
       </section>
 
       <section>
@@ -360,7 +392,6 @@ export function EsaticShare() {
   return (
     <ProjectPage
       title="EsaticShare"
-      figures={[["300+", "utilisateurs"], ["334", "tests automatisés"], ["26", "modèles de données"], ["5", "tâches planifiées"]]}
       kicker="Web · PWA · En production"
       tagline="La plateforme collaborative des étudiants de l'ESATIC (Abidjan, Côte d'Ivoire) : cours, examens, devoirs, emploi du temps, élections, stages et jeux, en un seul endroit."
       site="https://esaticshare.vercel.app"
@@ -387,18 +418,6 @@ export function EsaticShare() {
             ['Mon rôle', 'Initiateur et développeur principal (full-stack) : environ 90 % des 300+ commits, de la conception de la base de données au déploiement. Le reste vient d\'une petite équipe d\'étudiants contributeurs.'],
             ['Période', "Mars 2026 à aujourd'hui, en développement actif"],
             ['Production', 'Frontend sur Vercel, API sur Render, base PostgreSQL, fichiers sur Cloudflare R2'],
-          ]}
-        />
-        <h3>Quelques chiffres</h3>
-        <Table
-          rows={[
-            ['Indicateur', 'Valeur'],
-            ['Lignes de code (hors dépendances)', '~46 000 (backend ~17,5k · frontend ~24k · tests ~4,5k)'],
-            ['Routeurs API (FastAPI)', '26'],
-            ['Modèles de données (SQLAlchemy)', '26'],
-            ['Pages et composants React', '21 pages · ~50 composants'],
-            ['Tests automatisés (pytest)', '334 tests dans 39 fichiers'],
-            ['Tâches de fond planifiées', '5 (rappels, veille emploi, élections, migration annuelle, palmarès)'],
           ]}
         />
       </section>
@@ -587,7 +606,6 @@ export function CantineVatel() {
   return (
     <ProjectPage
       title="Cantine Vatel"
-      figures={[["6", "rôles, un espace chacun"], ["2", "modes de service"], ["28", "tests automatisés"], ["1", "seul développeur"]]}
       kicker="Web · Hackathon · Mobile first"
       tagline="Zéro file, zéro gaspillage, zéro risque allergique : une seule plateforme pour gérer la cantine d'un établissement, du primaire au lycée."
       site="https://cantine-vatel-ten.vercel.app"
@@ -809,7 +827,6 @@ export function Finanza() {
   return (
     <ProjectPage
       title="Finanza"
-      figures={[["3", "scénarios de projection"], ["6", "mois projetés"], ["2", "formats d'export, CSV et JSON"], ["1", "service pour l'API et l'application"]]}
       hero={[
         [`${FINANZA_IMG}/accueil.webp`, "Accueil : patrimoine, mois en cours et poches"],
         [`${FINANZA_IMG}/coffres.webp`, "Coffres : progression de chaque objectif"],
@@ -932,7 +949,6 @@ export function GazGestion() {
   return (
     <ProjectPage
       title="GazGestion"
-      figures={[["1", "saisie par jour"], ["19", "bouteilles en 3D"], ["29", "tests automatisés"], ["0", "compte à créer"]]}
       hero={[
         [`${GAZ_IMG}/journee.webp`, "Journée : caisse, argent du jour et stock"],
         [`${GAZ_IMG}/fiche.webp`, "Bouteille de gaz en 3D"],
@@ -1051,7 +1067,6 @@ export function Visualizer() {
   return (
     <ProjectPage
       title="Visualizer"
-      figures={[["7", "hébergeurs connectés"], ["2", "vues, 3D et 2D"], ["54", "tests automatisés"], ["0", "compte à créer"]]}
       kicker="Web · Open source · Outil pour développeurs"
       tagline="Tous ses projets déployés sur un seul écran : architecture, hébergeurs, prix et renouvellements."
       site="https://visualizer.dagbokady.workers.dev/"
