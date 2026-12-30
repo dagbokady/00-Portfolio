@@ -630,6 +630,38 @@ a.paper-title:hover { color: var(--link); }
 .p-gallery { display: grid; grid-template-columns: 3fr 1fr; gap: 16px; align-items: start; }
 .p-gallery .r-figure { margin: 0; }
 .p-gallery .r-figure.narrow img { width: 100%; max-height: none; }
+/* Chiffres clés sous le titre d'un projet */
+.p-figures { display: grid; grid-template-columns: repeat(4, 1fr); margin: 28px 0 0; border-block: 1px solid var(--accent-line); }
+.p-figures > div { display: flex; flex-direction: column-reverse; justify-content: flex-end; padding: 14px 16px; border-left: 1px solid var(--line); }
+.p-figures > div:first-child { padding-left: 0; border-left: 0; }
+.p-figures dd { margin: 0; font-size: 26px; font-weight: 700; line-height: 1.2; color: var(--accent); white-space: nowrap; }
+.p-figures dt { margin-top: 2px; font-size: 13px; line-height: 1.35; color: var(--muted); }
+/* Trois écrans de téléphone en haut de page */
+.p-hero { display: grid; grid-template-columns: repeat(3, minmax(0, 210px)); justify-content: center; gap: 28px; height: 400px; margin-top: 24px; padding: 28px 24px 0; overflow: hidden; border: 1px solid var(--line); border-radius: 10px; background: var(--accent-soft); }
+.p-hero img { width: 100%; height: auto; border-radius: 18px; box-shadow: 0 0 0 1px var(--line), 0 10px 24px rgba(74, 44, 0, .14); }
+.p-hero img:nth-child(2) { margin-top: 24px; }
+/* Bas de page : contact, puis projet suivant */
+.p-contact { border-color: var(--accent); background: var(--accent); color: #fff; }
+.p-contact:hover { background: var(--accent-hover); }
+.r-download .p-email { margin: 10px 0 20px; font-size: 14px; }
+.p-next { display: flex; align-items: center; gap: 16px; margin: 0 0 24px; padding: 16px 20px; border: 1px solid var(--gold); border-radius: 10px; color: var(--ink); text-decoration: none; transition: background .15s; }
+.p-next:hover { background: var(--accent-soft); }
+.p-next img { border-radius: 9px; }
+.p-next-text { display: flex; flex-direction: column; min-width: 0; line-height: 1.4; }
+.p-next-text small { font-size: 12px; font-weight: 700; color: var(--accent); }
+.p-next-text strong { font-size: 18px; }
+.p-next-text span { font-size: 14px; color: var(--muted); }
+.p-next-arrow { margin-left: auto; font-size: 22px; color: var(--accent); }
+.p-back { display: block; margin: 0 0 24px; text-align: center; }
+@media (max-width: 600px) {
+  .p-figures { grid-template-columns: 1fr 1fr; }
+  .p-figures > div { padding: 12px 0 12px 16px; }
+  .p-figures > div:nth-child(odd) { padding-left: 0; border-left: 0; }
+  .p-figures > div:nth-child(n+3) { border-top: 1px solid var(--line); }
+  .p-hero { gap: 10px; height: 230px; padding: 16px 12px 0; }
+  .p-hero img { border-radius: 10px; }
+  .p-hero img:nth-child(2) { margin-top: 12px; }
+}
 /* Captures d'écran de téléphone côte à côte */
 .p-phones { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 14px; margin: 16px 0 24px; align-items: start; }
 .p-phones .r-figure { margin: 0; }

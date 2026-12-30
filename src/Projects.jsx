@@ -1,6 +1,6 @@
 // Pages détaillées des projets : contenu public de chaque projet (repris de son dépôt vitrine)
 import { useEffect } from 'react'
-import { identity } from './data/portfolio.jsx'
+import { identity, projects } from './data/portfolio.jsx'
 import { APP_LOGOS } from './data/techs.js'
 import { Picture, Table, Code, DocLayout, Cite } from './article.jsx'
 import { CodevalArchitecture, CodevalLifecycle, CodevalWorkflow, EsaticShareArchitecture, CantineVatelArchitecture, GazGestionArchitecture, VisualizerArchitecture } from './diagrams/projects.jsx'
@@ -38,6 +38,54 @@ function ProjectLinks({ site, repo }) {
         </a>
       )}
     </div>
+  )
+}
+
+const CONTACT_ICON = (
+  <svg viewBox="0 0 24 24" aria-hidden="true">
+    <path fill="currentColor" d="M4 5h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2Zm8 7.2L19.2 7H4.8L12 12.2Zm0 2.4L4 8.8V17h16V8.8l-8 5.8Z" />
+  </svg>
+)
+
+// Chiffres clés sous le titre : [valeur, ce qu'elle compte]
+function KeyFigures({ items }) {
+  return (
+    <dl className="p-figures">
+      {items.map(([value, label]) => (
+        <div key={label}>
+          <dt>{label}</dt>
+          <dd>{value}</dd>
+        </div>
+      ))}
+    </dl>
+  )
+}
+
+// Applications pour téléphone : trois écrans côte à côte en haut de page, coupés en bas
+function PhoneHero({ images }) {
+  return (
+    <div className="p-hero">
+      {images.map(([src, alt]) => <img key={src} src={src} alt={alt} width="620" height="1342" />)}
+    </div>
+  )
+}
+
+// Projet suivant, dans l'ordre de la page d'accueil, parmi ceux qui ont une page ; le dernier renvoie au premier
+function NextProject({ title }) {
+  const pages = projects.filter((project) => project.page?.startsWith('/projets/'))
+  const index = pages.findIndex((project) => project.title.startsWith(`${title} · `))
+  const next = pages[(index + 1) % pages.length]
+  const [name, description] = next.title.split(' · ')
+  return (
+    <a className="p-next" href={next.page}>
+      {APP_LOGOS[name] && <img src={`/files/logos/projets/${APP_LOGOS[name]}.webp`} alt="" width="40" height="40" />}
+      <span className="p-next-text">
+        <small>Projet suivant</small>
+        <strong>{name}</strong>
+        <span>{description}</span>
+      </span>
+      <span className="p-next-arrow" aria-hidden="true">→</span>
+    </a>
   )
 }
 
@@ -86,7 +134,7 @@ const ESATICSHARE_REFS = [
   { text: <>MDN, applications web progressives (manifeste et Service Worker).</>, href: 'https://developer.mozilla.org/fr/docs/Web/Progressive_web_apps' },
 ]
 
-function ProjectPage({ title, tagline, kicker, site, repo, publicSource, children }) {
+function ProjectPage({ title, tagline, kicker, site, repo, publicSource, figures, hero, children }) {
   useEffect(() => {
     const previous = document.title
     document.title = `${title} · ${identity.name}`
@@ -104,18 +152,27 @@ function ProjectPage({ title, tagline, kicker, site, repo, publicSource, childre
         </h1>
         <p className="r-subtitle">{tagline}</p>
         <ProjectLinks site={site} repo={repo} />
+        <KeyFigures items={figures} />
+        {hero && <PhoneHero images={hero} />}
       </header>
       {children}
       <div className="r-download">
         <p>
           {publicSource
-            ? 'Le code source complet est public. Démonstration sur demande : '
-            : 'Le code source complet est dans un dépôt privé. Démonstration ou accès en lecture sur demande : '}
-          <a href={`mailto:${identity.email}`}>{identity.email}</a>
+            ? "Une question sur ce projet, ou envie d'une démonstration ? Le code source complet est public."
+            : "Une question sur ce projet, ou envie d'une démonstration ? Le code source est privé, avec accès en lecture sur demande."}
         </p>
+        <div className="p-links">
+          <a className="download-button p-contact" href={`mailto:${identity.email}?subject=${encodeURIComponent(`À propos de ${title}`)}`}>
+            {CONTACT_ICON}
+            Me contacter
+          </a>
+        </div>
+        <p className="p-email">{identity.email}</p>
         <ProjectLinks site={site} repo={repo} />
-        <a className="back-link" href="/#projects">← Retour au portfolio</a>
       </div>
+      <NextProject title={title} />
+      <a className="back-link p-back" href="/#projects">← Retour au portfolio</a>
     </DocLayout>
   )
 }
@@ -126,19 +183,20 @@ export function CodEval() {
   return (
     <ProjectPage
       title="CodEval"
+      figures={[["≈ 77 000", "lignes de code"], ["119", "tests côté serveur"], ["26", "migrations de base"], ["3", "rôles"]]}
       kicker="SaaS · Projet personnel · En production"
       tagline="Des épreuves universitaires en ligne, toutes matières, corrigées dès la clôture."
       site="https://codeval.space"
       repo="https://github.com/dagbokady/codevalpublic"
     >
       <section>
+        <Picture src={`${CODEVAL_IMG}/accueil.webp`} alt="Page d'accueil de CodEval, avec une copie de droit corrigée" caption="Page d'accueil de CodEval" />
         <p>
           Droit, économie, sciences, lettres ou informatique : l'enseignant prépare le sujet et son
           corrigé, CodEval fait passer l'épreuve et note chaque copie. Dès la clôture, les copies
           sont figées puis corrigées question par question ; les programmes, eux, sont compilés et
           exécutés dans un bac à sable. L'enseignant relit, ajuste et garde le dernier mot.
         </p>
-        <Picture src={`${CODEVAL_IMG}/accueil.webp`} alt="Page d'accueil de CodEval, avec une copie de droit corrigée" caption="Page d'accueil de CodEval" />
         <aside className="r-note">
           <strong>Le code source est privé.</strong> Le dépôt public présente le projet : ce qu'il
           fait, comment il est construit et les choix techniques qui le structurent.
@@ -154,8 +212,7 @@ export function CodEval() {
             ['Public', 'Universités et écoles : TD, TP, partiels et rattrapages'],
             ['Stack', 'Python 3.12 · FastAPI · SQLAlchemy 2 · PostgreSQL · Alembic · React 19 · Vite · TanStack Query · CodeMirror'],
             ['Infra', 'VPS Contabo (migré depuis Render) · Docker · Caddy (HTTPS) · base Supabase · e-mails transactionnels'],
-            ['Taille', '≈ 77 000 lignes (Python, JavaScript, CSS) · 26 migrations Alembic · 119 tests côté serveur'],
-            ['Utilisateurs', '3 rôles : administration, enseignant, étudiant'],
+            ['Utilisateurs', 'Administration, enseignants et étudiants'],
           ]}
         />
       </section>
@@ -303,6 +360,7 @@ export function EsaticShare() {
   return (
     <ProjectPage
       title="EsaticShare"
+      figures={[["300+", "utilisateurs"], ["334", "tests automatisés"], ["26", "modèles de données"], ["5", "tâches planifiées"]]}
       kicker="Web · PWA · En production"
       tagline="La plateforme collaborative des étudiants de l'ESATIC (Abidjan, Côte d'Ivoire) : cours, examens, devoirs, emploi du temps, élections, stages et jeux, en un seul endroit."
       site="https://esaticshare.vercel.app"
@@ -339,7 +397,7 @@ export function EsaticShare() {
             ['Routeurs API (FastAPI)', '26'],
             ['Modèles de données (SQLAlchemy)', '26'],
             ['Pages et composants React', '21 pages · ~50 composants'],
-            ['Tests automatisés (pytest)', '326 tests dans 35 fichiers'],
+            ['Tests automatisés (pytest)', '334 tests dans 39 fichiers'],
             ['Tâches de fond planifiées', '5 (rappels, veille emploi, élections, migration annuelle, palmarès)'],
           ]}
         />
@@ -472,7 +530,7 @@ export function EsaticShare() {
       <section>
         <h2>Qualité et workflow</h2>
         <ul>
-          <li><strong>CI GitHub Actions</strong> sur chaque push et chaque PR : côté backend, lint <strong>ruff</strong>, vérification du démarrage de l'app et <strong>326 tests pytest</strong> ; côté frontend, lint <strong>ESLint</strong> (avec les règles des hooks React) et build Vite de production.</li>
+          <li><strong>CI GitHub Actions</strong> sur chaque push et chaque PR : côté backend, lint <strong>ruff</strong>, vérification du démarrage de l'app et <strong>334 tests pytest</strong> ; côté frontend, lint <strong>ESLint</strong> (avec les règles des hooks React) et build Vite de production.</li>
           <li><strong>Prettier</strong> et ESLint côté front, <strong>ruff</strong> côté back.</li>
           <li>Commits conventionnels (<code>feat:</code>, <code>fix:</code>…) et <strong>semantic-release</strong> pour le changelog.</li>
           <li>Déploiement continu : Vercel pour le front, Render (Blueprint <code>render.yaml</code>) pour l'API.</li>
@@ -529,6 +587,7 @@ export function CantineVatel() {
   return (
     <ProjectPage
       title="Cantine Vatel"
+      figures={[["6", "rôles, un espace chacun"], ["2", "modes de service"], ["28", "tests automatisés"], ["1", "seul développeur"]]}
       kicker="Web · Hackathon · Mobile first"
       tagline="Zéro file, zéro gaspillage, zéro risque allergique : une seule plateforme pour gérer la cantine d'un établissement, du primaire au lycée."
       site="https://cantine-vatel-ten.vercel.app"
@@ -750,6 +809,12 @@ export function Finanza() {
   return (
     <ProjectPage
       title="Finanza"
+      figures={[["3", "scénarios de projection"], ["6", "mois projetés"], ["2", "formats d'export, CSV et JSON"], ["1", "service pour l'API et l'application"]]}
+      hero={[
+        [`${FINANZA_IMG}/accueil.webp`, "Accueil : patrimoine, mois en cours et poches"],
+        [`${FINANZA_IMG}/coffres.webp`, "Coffres : progression de chaque objectif"],
+        [`${FINANZA_IMG}/budget.webp`, "Budget : enveloppes du mois"],
+      ]}
       kicker="PWA · Projet personnel · Finances personnelles"
       tagline="Gérer son argent poche par poche : savoir où il se trouve réellement, et à quoi il est destiné."
       repo="https://github.com/dagbokady/coffre"
@@ -867,6 +932,12 @@ export function GazGestion() {
   return (
     <ProjectPage
       title="GazGestion"
+      figures={[["1", "saisie par jour"], ["19", "bouteilles en 3D"], ["29", "tests automatisés"], ["0", "compte à créer"]]}
+      hero={[
+        [`${GAZ_IMG}/journee.webp`, "Journée : caisse, argent du jour et stock"],
+        [`${GAZ_IMG}/fiche.webp`, "Bouteille de gaz en 3D"],
+        [`${GAZ_IMG}/historique.webp`, "Historique d'un mois"],
+      ]}
       kicker="PWA · 3D · Mobile first"
       tagline="Le cahier d'un dépôt de gaz, sur téléphone : on compte ce qui reste le soir, l'application calcule les ventes et la caisse."
     >
@@ -914,8 +985,8 @@ export function GazGestion() {
       <section>
         <h2>Des bouteilles en 3D, reconnaissables au premier regard</h2>
         <p>
-          On choisit une bouteille en la voyant, pas en lisant une liste. Les 17 bouteilles de cinq
-          gammes vendues en Côte d'Ivoire (Pétro Ivoire, Simam, Total, Oryx bleu et Oryx rouge)
+          On choisit une bouteille en la voyant, pas en lisant une liste. Les 19 bouteilles de six
+          gammes vendues en Côte d'Ivoire (Pétro Ivoire, Petroci, Simam, Total, Oryx bleu et Oryx rouge)
           sont modélisées avec <strong>Three.js</strong> <Cite n={1} />, à partir de cotes relevées
           sur des photos : pied, soudures, collerette, robinet et logo.
         </p>
@@ -958,7 +1029,7 @@ export function GazGestion() {
             ['Interface', 'JavaScript, HTML, CSS, Three.js, Vite, Service Worker'],
             ['Serveur', <>Node.js, une seule fonction hébergée chez Neon <Cite n={4} /></>],
             ['Données', 'localStorage sur le téléphone, PostgreSQL (Neon) pour le partage, PGlite en local'],
-            ['Tests', '25 tests : calculs, fusion, partage, mot de passe'],
+            ['Tests', '29 tests : calculs, fusion, partage, mot de passe'],
           ]}
         />
       </section>
@@ -980,6 +1051,7 @@ export function Visualizer() {
   return (
     <ProjectPage
       title="Visualizer"
+      figures={[["7", "hébergeurs connectés"], ["2", "vues, 3D et 2D"], ["54", "tests automatisés"], ["0", "compte à créer"]]}
       kicker="Web · Open source · Outil pour développeurs"
       tagline="Tous ses projets déployés sur un seul écran : architecture, hébergeurs, prix et renouvellements."
       site="https://visualizer.dagbokady.workers.dev/"
