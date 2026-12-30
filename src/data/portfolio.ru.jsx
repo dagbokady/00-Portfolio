@@ -107,6 +107,7 @@ export const projects = [
   },
   {
     title: 'Visualizer · Архитектура и расходы проектов в сети',
+    url: 'https://visualizer.dagbokady.workers.dev/',
     repo: 'https://github.com/dagbokady/visualizer',
     page: '/projets/visualizer',
     text: (

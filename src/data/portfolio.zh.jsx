@@ -102,6 +102,7 @@ export const projects = [
   },
   {
     title: 'Visualizer · 线上项目的架构与成本',
+    url: 'https://visualizer.dagbokady.workers.dev/',
     repo: 'https://github.com/dagbokady/visualizer',
     page: '/projets/visualizer',
     text: (

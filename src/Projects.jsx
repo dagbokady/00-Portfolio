@@ -907,7 +907,7 @@ export function GazGestion() {
         <div className="p-phones">
           <Picture src={`${GAZ_IMG}/journee.webp`} alt="Journée : caisse, argent du jour, bouteilles vendues et stock" caption="Journée" />
           <Picture src={`${GAZ_IMG}/entrees.webp`} alt="Entrées : saisie d'une livraison, bouteille par bouteille, en 3D" caption="Entrées" />
-          <Picture src={`${GAZ_IMG}/historique.webp`} alt="Historique par année, mois, semaine et jour" caption="Historique" />
+          <Picture src={`${GAZ_IMG}/historique.webp`} alt="Historique d'un mois : argent, bouteilles vendues et entrées, puis chaque jour" caption="Historique d'un mois" />
         </div>
       </section>
 
@@ -921,8 +921,8 @@ export function GazGestion() {
         </p>
         <div className="p-phones">
           <Picture src={`${GAZ_IMG}/fiche.webp`} alt="Bouteille Total B6 en 3D" caption="Vue 3D d'une bouteille" />
-          <Picture src={`${GAZ_IMG}/selection.webp`} alt="Choix des bouteilles vendues dans le dépôt" caption="Choix des bouteilles" />
-          <Picture src={`${GAZ_IMG}/reglages.webp`} alt="Réglages : prix d'achat et gain par bouteille" caption="Prix et marge" />
+          <Picture src={`${GAZ_IMG}/selection.webp`} alt="Démarrage guidé : choix des bouteilles vendues, en 3D" caption="Démarrage guidé" />
+          <Picture src={`${GAZ_IMG}/reglages.webp`} alt="Réglages : prix d'achat et bénéfice par bouteille" caption="Prix et bénéfice" />
         </div>
       </section>
 
@@ -982,6 +982,7 @@ export function Visualizer() {
       title="Visualizer"
       kicker="Web · Open source · Outil pour développeurs"
       tagline="Tous ses projets déployés sur un seul écran : architecture, hébergeurs, prix et renouvellements."
+      site="https://visualizer.dagbokady.workers.dev/"
       repo="https://github.com/dagbokady/visualizer"
       publicSource
     >
@@ -998,7 +999,7 @@ export function Visualizer() {
             ['Solution', 'Un tableau de bord qui dessine l\'architecture de chaque projet, additionne les prix et annonce les échéances.'],
             ['Utilisateurs', 'Les développeurs qui ont plusieurs projets en ligne, moi le premier.'],
             ['Rôle', 'Conception, design et développement, seul'],
-            ['Démo', "Pas de démo en ligne : l'outil est fait pour tourner sur sa propre machine, car il manipule des clés d'accès. Il s'installe en deux commandes. Les captures montrent des projets fictifs."],
+            ['Démo', "En ligne, sans compte : saisie à la main, import depuis GitHub et Vercel. Pour lire les autres hébergeurs, l'outil se lance sur sa propre machine en deux commandes. Les captures montrent des projets fictifs."],
             ['Licence', 'AGPL-3.0 ou ultérieure'],
             ['Période', 'Décembre 2026'],
           ]}
@@ -1052,7 +1053,7 @@ export function Visualizer() {
             ['Interface', 'React 19, TypeScript, Vite, React Flow, vue 3D dessinée en SVG'],
             ['Relais', 'Extension Vite en TypeScript, active seulement en local'],
             ['Données', 'localStorage, export et import JSON'],
-            ['Tests', '45 tests Vitest : échéances, totaux, détection, imports, abonnements partagés'],
+            ['Tests', '54 tests Vitest : échéances, totaux, détection, imports, abonnements partagés'],
           ]}
         />
         <p>Le code est public sous licence AGPL <Cite n={3} /> : toute version modifiée doit aussi partager le sien.</p>

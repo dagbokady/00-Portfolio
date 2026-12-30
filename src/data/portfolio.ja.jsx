@@ -104,6 +104,7 @@ export const projects = [
   },
   {
     title: 'Visualizer · 公開中プロジェクトの構成とコスト',
+    url: 'https://visualizer.dagbokady.workers.dev/',
     repo: 'https://github.com/dagbokady/visualizer',
     page: '/projets/visualizer',
     text: (
