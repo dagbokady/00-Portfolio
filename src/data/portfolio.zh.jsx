@@ -66,7 +66,6 @@ export const projects = [
   {
     title: "CodEval · 自动批改的大学在线考试",
     url: 'https://codeval.space',
-    repo: 'https://github.com/dagbokady/codevalpublic',
     page: '/projets/codeval',
     text: (
       <>

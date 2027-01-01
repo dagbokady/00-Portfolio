@@ -171,7 +171,6 @@ export function CodEval() {
       kicker="SaaS · Projet personnel · En production"
       tagline="Des épreuves universitaires en ligne, toutes matières, corrigées dès la clôture."
       site="https://codeval.space"
-      repo="https://github.com/dagbokady/codevalpublic"
     >
       <section>
         <Picture src={`${CODEVAL_IMG}/accueil.webp`} alt="Page d'accueil de CodEval, avec une copie de droit corrigée" caption="Page d'accueil de CodEval" />
@@ -182,7 +181,7 @@ export function CodEval() {
           exécutés dans un bac à sable. L'enseignant relit, ajuste et garde le dernier mot.
         </p>
         <aside className="r-note">
-          <strong>Le code source est privé.</strong> Le dépôt public présente le projet : ce qu'il
+          <strong>Le code source est privé.</strong> Cette page présente le projet : ce qu'il
           fait, comment il est construit et les choix techniques qui le structurent.
         </aside>
       </section>
